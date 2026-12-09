@@ -1,0 +1,9 @@
+loading scripts
+looking for the LF2 installer
+opening the LF2 installer
+starting the network and Lua runtime
+network ready; starting Lua
+creating Lua state
+loading game scripts
+screen=characters menu=0 countdown=150 slots=1:1:0,1:20:0,1:395:0,1:1:0,0:0:0,0:0:0,0:0:0,0:0:0
+Indexed 690 files; 12 Lua frame(s), 10 distinct bitmap resources loaded, 6 sound(s) requested from 2 file(s); 1 music track(s) decoded; music=bgm/main.wma playing.

@@ -1,0 +1,48 @@
+--- a/runtime/bootstrap.lua
++++ b/runtime/bootstrap.lua
+@@ -100,6 +100,45 @@
+     return exported
+ end
+ 
++local catalog = load_module("base/game/catalog")
++local match = load_module("base/game/match")
++local constants = load_module("base/game/constants")
++local fighters = catalog.load()
++local by_id = {}
++for index, fighter in ipairs(fighters) do by_id[fighter.id] = index end
++local function start(id)
++    local state = match.create({mode=constants.modes.versus, difficulty=0, background=1,
++        backgrounds=catalog.backgrounds(), fighters=fighters,
++        slots={[0]={kind="human", fighter=by_id[id], team=1}, [1]={kind="human", fighter=by_id[1], team=2}}})
++    state.items[0].mp = 500
++    return state
++end
++local function step(state, keys, ticks, found)
++    for i=1,ticks do
++        match.step(state, {functions="", [0]=keys, [1]=""})
++        for slot,item in pairs(state.items) do
++            if slot >= 20 then found[item.record.id]=true end
++        end
++        if i==ticks then print("STATE",state.items[0].record.id,state.items[0].frame,state.items[0].mp,keys,ticks) end
++    end
++end
++local firen, spawned = start(7), {}
++step(firen,"",2,spawned)
++step(firen,"f",2,spawned)
++step(firen,"r",2,spawned)
++step(firen,"c",2,spawned)
++step(firen,"",60,spawned)
++for id in pairs(spawned) do print("FIREN_SPAWN",id) end
++local louis, effects = start(6), {}
++louis.items[0].hp=150
++louis.items[0].dark_hp=150
++step(louis,"",2,effects)
++step(louis,"f",2,effects)
++step(louis,"b",2,effects)
++step(louis,"c",2,effects)
++step(louis,"",150,effects)
++print("LOUIS_RESULT",louis.items[0].record.id)
++for id in pairs(effects) do print("LOUIS_SPAWN",id) end
+ local screen = load_module("base/ui/flow")
+ local i18n = load_module("base/i18n/i18n")
+ local state = screen.create(runtime_settings or {menu_seed = 0})

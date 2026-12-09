@@ -1,0 +1,402 @@
+--- a/scripts/base/game/background.lua
++++ b/scripts/base/game/background.lua
+@@ -11,8 +11,7 @@
+ -- The painter's fixed replacements for four converted rect: colors.
+ local remapped = {[0x175317] = 0x104f10, [0x575347] = 0x5a4e4b, [0x977757] = 0x9a6e5a, [0x473f1f] = 0x423818}
+ local function canonical(path)
+-    path = path:gsub("\\", "/"):lower()
+-    assert(path:match("^[a-z0-9_./-]+$"), "unsupported original resource path: " .. path)
++    path = path:gsub("\\", "/"):gsub("/+", "/"):lower()
+     return path
+ end
+ function background.load(path)
+--- a/scripts/base/game/catalog.lua
++++ b/scripts/base/game/catalog.lua
+@@ -6,8 +6,8 @@
+ local cached_backgrounds
+ local cached_objects
+ local function canonical(path)
+-    path = path:gsub("\\", "/"):lower()
+-    assert(path:match("^[a-z0-9_./-]+$"), "unsupported original resource path")
++    path = path:gsub("\\", "/"):gsub("/+", "/"):lower()
++    if path == "data/boss.dat" then return "data/ultimate-boss.dat" end
+     return path
+ end
+ local function decode(source)
+@@ -21,7 +21,7 @@
+ end
+ function catalog.load()
+     if cached then return cached end
+-    local source = engine.read_resource("data/data.txt")
++    local source = engine.read_resource("data/data.txt"):gsub("\194\160", " "):gsub("\160", " ")
+     local section = assert(source:match("<object>(.-)<object_end>"), "missing object catalog")
+     local fighters = {}
+     local record = -1
+@@ -39,10 +39,8 @@
+                 local header = assert(data:match("<bmp_begin>(.-)<bmp_end>"), "missing character header: " .. path)
+                 local name = assert(header:match("name:%s*(%S+)"), "missing character name: " .. path)
+                 local portrait = assert(header:match("head:%s*(%S+)"), "missing portrait: " .. path)
+-                local family = math.floor(id / 10)
+                 fighters[#fighters + 1] = {id = id, record = record, name = name,
+-                    portrait = canonical(portrait), path = path, hidden = family == 3 or family == 5}
+-                assert(#fighters <= 400, "too many character records")
++                    portrait = canonical(portrait), path = path, hidden = false}
+             end
+         elseif line:find("%S") and not id then error("invalid object catalog line") end
+     end
+@@ -51,7 +49,7 @@
+     return cached
+ end
+ function catalog.words_checksum()
+-    local source = engine.read_resource("data/data.txt")
++    local source = engine.read_resource("data/data.txt"):gsub("\194\160", " "):gsub("\160", " ")
+     local words = {}
+     for word in source:gmatch("%S+") do words[#words + 1] = word end
+     local sum, position, last = 0, 1, nil
+@@ -104,14 +102,13 @@
+ -- takes the first record with a given id.
+ function catalog.objects()
+     if cached_objects then return cached_objects end
+-    local source = engine.read_resource("data/data.txt")
++    local source = engine.read_resource("data/data.txt"):gsub("\194\160", " "):gsub("\160", " ")
+     local section = assert(source:match("<object>(.-)<object_end>"), "missing object catalog")
+     local objects, by_id = {}, {}
+     for id, kind, path in section:gmatch("id:%s*(%d+)%s+type:%s*(%d+)%s+file:%s*(%S+)") do
+         local entry = {id = tonumber(id), kind = tonumber(kind), path = canonical(path)}
+         objects[#objects + 1] = entry
+         if not by_id[entry.id] then by_id[entry.id] = entry end
+-        assert(#objects <= 500, "too many object records")
+     end
+     cached_objects = {list = objects, by_id = by_id}
+     return cached_objects
+@@ -119,12 +116,11 @@
+ 
+ function catalog.backgrounds()
+     if cached_backgrounds then return cached_backgrounds end
+-    local source = engine.read_resource("data/data.txt")
++    local source = engine.read_resource("data/data.txt"):gsub("\194\160", " "):gsub("\160", " ")
+     local section = assert(source:match("<background>(.-)<background_end>"), "missing background catalog")
+     local backgrounds = {}
+     for id, path in section:gmatch("id:%s*(%d+)%s+%S+%s+(%S+)") do
+         backgrounds[#backgrounds + 1] = {id = tonumber(id), path = canonical(path)}
+-        assert(#backgrounds <= 100, "too many background records")
+     end
+     assert(#backgrounds > 0, "empty background catalog")
+     cached_backgrounds = backgrounds
+--- a/scripts/base/game/constants.lua
++++ b/scripts/base/game/constants.lua
+@@ -353,8 +353,8 @@
+     },
+     -- Background rows of the options: 100 picks a random one, 99 is the built-in Lee on the road.
+     background_rows = {
+-        random = 100,
+-        lee_on_road = 99,
++        random = -1,
++        lee_on_road = -2,
+     },
+     -- Defense of a battle side in tenths of a percent: 100 is the normal one, up to 300.
+     defense = {
+--- a/scripts/base/game/match.lua
++++ b/scripts/base/game/match.lua
+@@ -78,8 +78,7 @@
+         row = math.floor(options.stage_level / 10) + 1
+     elseif row == constants.background_rows.random then
+         -- Random background: the last two rows are excluded and the third-last means row 99.
+-        row = engine.random(count - 2)
+-        if row == count - 3 then row = constants.background_rows.lee_on_road end
++        row = engine.random(count)
+     end
+     state.background_row = row
+     state.stage_bound, state.camera_limit = 0, 0
+--- a/scripts/base/game/object_data.lua
++++ b/scripts/base/game/object_data.lua
+@@ -2,10 +2,9 @@
+ -- Copyright (c) 2026 OpenLF2 contributors
+ 
+ local object_data = {}
+-local cache = {}
++local cache = setmetatable({}, {__mode = "v"})
+ local function canonical(path)
+-    path = path:gsub("\\", "/"):lower()
+-    assert(path:match("^[a-z0-9_./-]+$"), "unsupported original resource path: " .. path)
++    path = path:gsub("\\", "/"):gsub("/+", "/"):lower()
+     return path
+ end
+ function object_data.load(path)
+--- a/scripts/base/game/sounds.lua
++++ b/scripts/base/game/sounds.lua
+@@ -25,7 +25,7 @@
+ 
+ -- Data files write Windows paths; resources use lowercase forward slashes.
+ function sounds.canonical(path)
+-    return (path:lower():gsub("\\", "/"))
++    return (path:lower():gsub("\\", "/"):gsub("/+", "/"))
+ end
+ 
+ local function hear(distance)
+@@ -57,7 +57,7 @@
+ end
+ 
+ function sounds.item(state, x, path)
+-    if path then queue(state, "item", sounds.canonical(path), x) end
++    if path and not path:match("^#") then queue(state, "item", sounds.canonical(path), x) end
+ end
+ 
+ function sounds.effect(state, x, channel)
+--- a/scripts/base/game/stage.lua
++++ b/scripts/base/game/stage.lua
+@@ -48,7 +48,7 @@
+ 
+ local list
+ local function stage_list()
+-    if not list then list = engine.read_stage_data("data/stage.dat").stages end
++    if not list then list = engine.read_stage_data("data/ultimate-stage.txt").stages end
+     return list
+ end
+ 
+--- a/scripts/base/ui/character_select.lua
++++ b/scripts/base/ui/character_select.lua
+@@ -69,7 +69,7 @@
+ local function pick_fighter(state)
+     local candidates = {}
+     for index, fighter in ipairs(state.fighters) do
+-        if fighter.record >= 1 and fighter.id < constants.record_id_ranges.random_fighter_end_exclusive then
++        if catalog.selectable(fighter) then
+             local taken = false
+             for slot = 0, 7 do
+                 if state.slots[slot].fighter == index then taken = true end
+@@ -163,8 +163,11 @@
+         if trigger(slot) then next_fighter(state, slot) end
+     elseif pressed(keys, "l") then
+         if trigger(slot) then previous_fighter(state, slot) end
+-    elseif pressed(keys, "u") then
+-        if trigger(slot) then slot.fighter = 0 end
++    elseif pressed(keys, "u") or pressed(keys, "d") then
++        if trigger(slot) then
++            local step = pressed(keys, "u") and -1 or 1
++            for _ = 1, 20 do slot.fighter = catalog.step(state.fighters, slot.fighter, step) end
++        end
+     elseif pressed(keys, "c") then
+         if trigger(slot) then
+             slot.phase = state.mode == constants.modes.stage and slot_phases.ready or slot_phases.choosing_team
+--- a/scripts/runtime/bootstrap.lua
++++ b/scripts/runtime/bootstrap.lua
+@@ -40,6 +40,7 @@
+         assert = assert, error = error, ipairs = ipairs, pairs = pairs,
+         next = next, select = select, tonumber = tonumber, tostring = tostring,
+         type = type, unpack = unpack_values, pcall = pcall,
++        setmetatable = setmetatable,
+         math = copy_library(math), string = copy_library(string), table = copy_library(table),
+         require = load_module,
+         engine = {read_resource = read_resource, read_object_data = read_object_data,
+--- a/src/adapters/luajit/runtime.cpp
++++ b/src/adapters/luajit/runtime.cpp
+@@ -156,8 +156,8 @@
+     bool read(std::string_view path) noexcept {
+         try {
+             pending = resources.read(path);
+-            if (*pending && pending->value().size() > 4 * 1024 * 1024) {
+-                pending = fail(ErrorCode::limit, "script resource exceeds 4 MiB");
++            if (*pending && pending->value().size() > 32 * 1024 * 1024) {
++                pending = fail(ErrorCode::limit, "script resource exceeds 32 MiB");
+             }
+             return true;
+         } catch (...) {
+--- a/src/app/application.cpp
++++ b/src/app/application.cpp
+@@ -1,3 +1,4 @@
++#include <zip.h>
+ // SPDX-License-Identifier: MIT
+ // Copyright (c) 2026 OpenLF2 contributors
+ 
+@@ -120,6 +121,7 @@
+ 
+ struct Configuration {
+     std::filesystem::path installer;
++    std::filesystem::path assets_zip;
+     std::filesystem::path scripts;
+     std::vector<std::filesystem::path> mods;
+     std::optional<std::filesystem::path> config_directory; // --config-dir
+@@ -469,11 +471,12 @@
+             if (++index == arguments.size()) return fail(ErrorCode::format, "--renderer needs a renderer name");
+             config.renderer = arguments[index];
+         }
+-        else if (argument == "--installer" || argument == "--scripts" || argument == "--mod"
++        else if (argument == "--assets-zip" || argument == "--installer" || argument == "--scripts" || argument == "--mod"
+                  || argument == "--config-dir" || argument == "--replay") {
+             if (++index == arguments.size()) return fail(ErrorCode::format, argument + " needs a path");
+             const auto& value = arguments[index];
+-            if (argument == "--installer") config.installer = value;
++            if (argument == "--assets-zip") config.assets_zip = value;
++            else if (argument == "--installer") config.installer = value;
+             else if (argument == "--scripts") config.scripts = value;
+             else if (argument == "--config-dir") config.config_directory = std::filesystem::path(value);
+             else if (argument == "--replay") {
+@@ -491,8 +494,11 @@
+ }
+ class GameResources final : public ResourceSource {
+ public:
+-    GameResources(const InstallerArchive& archive, Bytes executable, std::span<const PackageAsset> assets)
+-        : archive_(archive), executable_(std::move(executable)) {
++    using Archive = std::unique_ptr<zip_t, decltype(&zip_discard)>;
++
++    GameResources(const InstallerArchive& archive, Bytes executable, std::span<const PackageAsset> assets,
++                  Archive mod)
++        : archive_(archive), executable_(std::move(executable)), mod_(std::move(mod)) {
+         for (const auto& asset : assets) assets_.emplace(asset.resource, asset);
+     }
+     Result<Bytes> read(std::string_view path) const override {
+@@ -510,6 +516,25 @@
+             }
+             return bitmap_resource(executable_, name);
+         }
++        if (mod_) {
++            zip_stat_t entry;
++            if (zip_stat(mod_.get(), normalized->c_str(), 0, &entry) == 0) {
++                constexpr std::uint64_t max_resource_size = 96 * 1024 * 1024;
++                if (entry.size > max_resource_size)
++                    return fail(ErrorCode::limit, *normalized + ": oversized mod resource");
++                std::unique_ptr<zip_file_t, decltype(&zip_fclose)> file(
++                    zip_fopen_index(mod_.get(), entry.index, 0), zip_fclose);
++                if (!file) return fail(ErrorCode::format, *normalized + ": cannot open mod resource");
++                Bytes bytes(static_cast<std::size_t>(entry.size));
++                std::size_t offset = 0;
++                while (offset < bytes.size()) {
++                    const auto count = zip_fread(file.get(), bytes.data() + offset, bytes.size() - offset);
++                    if (count <= 0) return fail(ErrorCode::format, *normalized + ": truncated mod resource");
++                    offset += static_cast<std::size_t>(count);
++                }
++                return bytes;
++            }
++        }
+         auto bytes = archive_.read(*normalized);
+         // Original bitmaps are RLE8; consumers receive uncompressed BMP data.
+         if (!bytes || !normalized->ends_with(".bmp")) return bytes;
+@@ -520,6 +545,7 @@
+ private:
+     const InstallerArchive& archive_;
+     Bytes executable_;
++    Archive mod_;
+     std::map<std::string, PackageAsset, std::less<>> assets_;
+ };
+ // The game data once the installer is loaded; reads fail before that, while the window
+@@ -914,7 +940,13 @@
+     if (!executable) return std::unexpected(executable.error());
+     auto constants = recording_constants(*executable);
+     if (!constants) return std::unexpected(constants.error());
+-    const auto& resources = game_data.attach(std::make_unique<GameResources>(*archive, std::move(*executable), scripts->assets));
++    GameResources::Archive mod(nullptr, zip_discard);
++    if (!config.assets_zip.empty()) {
++        mod.reset(zip_open(config.assets_zip.c_str(), ZIP_RDONLY, nullptr));
++        if (!mod) return fail(ErrorCode::format, "Cannot open mod assets: " + config.assets_zip.string());
++    }
++    const auto& resources = game_data.attach(
++        std::make_unique<GameResources>(*archive, std::move(*executable), scripts->assets, std::move(mod)));
+     auto bootstrap = read_file(config.scripts / "runtime/bootstrap.lua", 1024 * 1024);
+     if (!bootstrap) return std::unexpected(bootstrap.error());
+     const auto menu_seed = config.seed.value_or(static_cast<std::uint32_t>(
+@@ -1377,7 +1409,7 @@
+             return 1;
+         }
+         if (config->help) {
+-            std::cout << "openlf2 [--installer PATH] [--scripts DIR] [--mod DIR] [--headless] [--jit|--no-jit]\n"
++            std::cout << "openlf2 [--assets-zip PATH] [--installer PATH] [--scripts DIR] [--mod DIR] [--headless] [--jit|--no-jit]\n"
+                          "        [--preview-backgrounds] [--preview-ending] [--input-trace FRAMES] [--seed MS]\n"
+                          "        [--config-dir DIR] [--replay FILE] [--renderer NAME] [--mouse-touch] [--default-controller] [FILE.lfr]\n"
+                          "--mouse-touch (off by default): a held mouse button stands in for one finger on the\n"
+--- a/src/resources/data_file.cpp
++++ b/src/resources/data_file.cpp
+@@ -2,6 +2,7 @@
+ // Copyright (c) 2026 OpenLF2 contributors
+ 
+ #include "openlf2/resources/data_file.hpp"
++#include <algorithm>
+ #include <string>
+ #include <string_view>
+ 
+@@ -31,6 +32,11 @@
+         if (!decoded) return std::unexpected(decoded.error());
+         bytes = std::move(*decoded);
+     }
++    // Some authored DATs retain a DOS EOF marker with a trailing text-editor byte.
++    if (const auto it = std::find(bytes->begin(), bytes->end(), '\x1a'); it != bytes->end() &&
++        bytes->end() - it <= 2) {
++        bytes->erase(it, bytes->end());
++    }
+     for (const char character : *bytes) {
+         if (character == '\0' || character == '\x1a') {
+             return fail(ErrorCode::unsupported, std::string(path) + ": NUL or 0x1A byte in data text");
+--- a/src/resources/object_data.cpp
++++ b/src/resources/object_data.cpp
+@@ -150,10 +150,10 @@
+                 }
+                 SpriteSheet sheet;
+                 sheet.declared_range = token_.substr(4);
+-                sheet.path = read_word(section, 40);
++                sheet.path = read_word(section, 512);
+                 data_.sheets.push_back(std::move(sheet));
+-            } else if (token_ == "head:") data_.head = read_word(section, 40);
+-            else if (token_ == "small:") data_.small = read_word(section, 36);
++            } else if (token_ == "head:") data_.head = read_word(section, 512);
++            else if (token_ == "small:") data_.small = read_word(section, 512);
+             else if (token_ == "name:") data_.name = read_word(section, 60);
+             else if (token_ == "walking_frame_rate") read_int(movement.walking_frame_rate);
+             else if (token_ == "walking_speed") read_real(movement.walking_speed);
+@@ -335,7 +335,7 @@
+         }
+         auto& frame = data_.frames[static_cast<std::size_t>(index)];
+         if (frame.defined) note("frame " + std::to_string(index) + " redefined; earlier fields kept");
+-        frame.name = read_word(section, 20);
++        frame.name = read_word(section, 200);
+         frame.defined = true;
+         frame.interactions.clear();
+         frame.bodies.clear();
+@@ -375,13 +375,13 @@
+             else if (token_ == "itr:") {
+                 // The original allocates room for five records on the first block.
+                 if (frame.interactions.size() == max_frame_blocks) {
+-                    throw ParseFailure{ErrorCode::unsupported, "more than five itr blocks in a frame"};
++                    throw ParseFailure{ErrorCode::unsupported, "too many itr blocks in a frame"};
+                 }
+                 auto& interaction = frame.interactions.emplace_back();
+                 block("itr_end:", [&] { return interaction_block_field(interaction); });
+             } else if (token_ == "bdy:") {
+                 if (frame.bodies.size() == max_frame_blocks) {
+-                    throw ParseFailure{ErrorCode::unsupported, "more than five bdy blocks in a frame"};
++                    throw ParseFailure{ErrorCode::unsupported, "too many bdy blocks in a frame"};
+                 }
+                 auto& body = frame.bodies.emplace_back();
+                 block("bdy_end:", [&] {
+--- a/include/openlf2/detail/resources/scan_stream.hpp
++++ b/include/openlf2/detail/resources/scan_stream.hpp
+@@ -66,17 +66,12 @@
+             if (cursor != position_) unsupported("sign without digits");
+             return Scan::mismatch;
+         }
++        const auto limit = std::int64_t{std::numeric_limits<std::int32_t>::max()} + negative;
+         std::int64_t value = 0;
+         while (cursor < text_.size() && is_digit(text_[cursor])) {
+-            value = value * 10 + (text_[cursor++] - '0');
+-            if (value > std::int64_t{std::numeric_limits<std::int32_t>::max()} + 1) {
+-                unsupported("integer outside 32-bit range");
+-            }
++            value = std::min(limit, value * 10 + (text_[cursor++] - '0'));
+         }
+         if (negative) value = -value;
+-        if (value > std::numeric_limits<std::int32_t>::max()) {
+-            unsupported("integer outside 32-bit range");
+-        }
+         finish(cursor);
+         target = static_cast<std::int32_t>(value);
+         return Scan::value;
+--- a/include/openlf2/resources/object_data.hpp
++++ b/include/openlf2/resources/object_data.hpp
+@@ -16,7 +16,7 @@
+ namespace openlf2::object_data {
+ inline constexpr std::int32_t frame_count = 400;
+ inline constexpr std::size_t max_sheets = 10;
+-inline constexpr std::size_t max_frame_blocks = 5;
++inline constexpr std::size_t max_frame_blocks = 32;
+ inline constexpr std::size_t strength_entries = 10;
+ inline constexpr std::int32_t max_sheet_cells = 500;
+ 

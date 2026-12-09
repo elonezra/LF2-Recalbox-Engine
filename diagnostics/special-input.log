@@ -1,0 +1,11 @@
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)
+loading scripts
+looking for the LF2 installer
+opening the LF2 installer
+starting the network and Lua runtime
+network ready; starting Lua
+creating Lua state
+loading game scripts
+screen=match frame=161 background=99 camera=244 round=0 winner=-1 item0{id=50 frame=0 x=508.100 y=0.000 z=475.100 vx=0.000 vy=0.000 vz=0.000 hp=500 mp=253 facing=0} item1{id=50 frame=0 x=514.100 y=0.000 z=451.100 vx=0.000 vy=0.000 vz=0.000 hp=500 mp=253 facing=0} item50{id=107 frame=64 x=500.000 y=0.000 z=473.000 vx=0.000 vy=0.000 vz=0.000 hp=500 mp=500 facing=0}
+Indexed 690 files; 345 Lua frame(s), 39 distinct bitmap resources loaded, 13 sound(s) requested from 4 file(s); 2 music track(s) decoded; music=bgm/stage4.wma playing.
+exit=0 wall_seconds=2.013 sampled_peak_rss_kib=73824

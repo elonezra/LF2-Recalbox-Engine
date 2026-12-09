@@ -1,0 +1,11 @@
+<system uuid="8cec49bc-ca50-4672-9434-525c146f1df5" name="lf2allinultimate" fullname="Little Fighter All In Ultimate">
+  <descriptor path="%ROOT%/ports/lf2-all-in-ultimate" theme="ports" extensions=".lf2u"
+    extension.types="*=file" port="1" readonly="0" downloader="0"
+    command="/usr/bin/python3 /recalbox/share/roms/ports/lf2-all-in-ultimate/launch.py"/>
+  <properties type="port" pad="mandatory" keyboard="no" mouse="no"
+    lightgun="no" releasedate="2026-04" manufacturer="Kazama and the Little Fighter 2 community"/>
+  <emulatorList><emulator name="standalone">
+    <core name="lf2allinultimate" priority="1" extensions=".lf2u" netplay="0"
+      softpatching="0" compatibility="medium" speed="high" crt.available="0" video.backend="default"/>
+  </emulator></emulatorList>
+</system>

@@ -1,0 +1,24 @@
+loading scripts
+looking for the LF2 installer
+opening the LF2 installer
+starting the network and Lua runtime
+network ready; starting Lua
+creating Lua state
+loading game scripts
+STATE	7	219	500		2
+STATE	7	110	500	f	2
+STATE	7	110	500	r	2
+STATE	7	235	425	c	2
+STATE	7	0	445		60
+FIREN_SPAWN	210
+STATE	6	219	500		2
+STATE	6	110	500	f	2
+STATE	6	110	500	b	2
+STATE	6	300	100	c	2
+STATE	50	0	301		150
+LOUIS_RESULT	50
+LOUIS_SPAWN	218
+LOUIS_SPAWN	204
+LOUIS_SPAWN	217
+screen=launch launch_page=menu p1{name=P1 device=0 keys=38,40,37,39,90,32,88} p2{name=P2 device=0 keys=87,83,65,68,70,71,84} p3{name=3 device=1 keys=38,40,37,39,90,32,88 buttons=0,1,2} p4{name=4 device=2 keys=104,98,97,99,101,103,100 buttons=0,1,3} source=control.txt unlock_characters=false upscaling_filter=linear fullscreen=false show_fps=false record=0
+Indexed 690 files; 3 Lua frame(s), 5 distinct bitmap resources loaded, 0 sound(s) requested from 0 file(s); 1 music track(s) decoded; music=bgm/main.wma playing.

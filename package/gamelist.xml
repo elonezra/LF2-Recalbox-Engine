@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game source="Recalbox" timestamp="0">
+    <path>Little Fighter All In Ultimate.lf2u</path>
+    <name>Little Fighter All In Ultimate</name>
+    <desc>Kazama's Little Fighter 2 community mod, with a large roster and star-rated character portraits. Play local Versus and Stage Mode on the native OpenLF2 engine.</desc>
+    <image>./media/ultimate.png</image>
+    <genre>Beat ’em up</genre>
+    <players>1-4</players>
+    <developer>Kazama and the Little Fighter 2 community</developer>
+  </game>
+</gameList>

@@ -1,0 +1,12 @@
+Input trace scenario roster-navigation
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8)
+loading scripts
+looking for the LF2 installer
+opening the LF2 installer
+starting the network and Lua runtime
+network ready; starting Lua
+creating Lua state
+loading game scripts
+screen=characters menu=0 countdown=150 slots=1:395:0,0:0:0,0:0:0,0:0:0,0:0:0,0:0:0,0:0:0,0:0:0
+Indexed 690 files; 801 Lua frame(s), 405 distinct bitmap resources loaded, 3 sound(s) requested from 2 file(s); 1 music track(s) decoded; music=bgm/main.wma playing.
+exit=0 wall_seconds=2.022

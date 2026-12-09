@@ -1,0 +1,89 @@
+--- a/runtime/bootstrap.lua
++++ b/runtime/bootstrap.lua
+@@ -100,6 +100,75 @@
+     return exported
+ end
+ 
++local catalog = load_module("base/game/catalog")
++local fighters = catalog.load()
++local objects = catalog.objects().list
++local backgrounds = catalog.backgrounds()
++print("CATALOG", #fighters, #objects, #backgrounds)
++local object_data = load_module("base/game/object_data")
++local path_status = {}
++for _, entry in ipairs(objects) do
++    local ok, data = pcall(object_data.load, entry.path)
++    path_status[entry.path] = ok
++    if ok then
++        for _, note in ipairs(data.diagnostics) do
++            if not note:find("outside every sprite sheet", 1, true) then
++                print("DAT_NOTE", entry.id, entry.path, note)
++            end
++        end
++    else print("DAT_ERROR", entry.id, entry.kind, entry.path, data) end
++end
++local parsed_count = 0
++local portrait_count = 0
++local current = 0
++for _ = 1, #fighters do
++    current = catalog.step(fighters, current, 1)
++    local fighter = assert(fighters[current])
++    if path_status[fighter.path] then parsed_count = parsed_count + 1 end
++    local portrait_ok = pcall(read_resource, fighter.portrait)
++    if portrait_ok then portrait_count = portrait_count + 1 end
++    print("ROSTER", current, fighter.id, fighter.name, path_status[fighter.path], portrait_ok)
++end
++assert(catalog.step(fighters, current, 1) == 0)
++local background_count = 0
++for _, entry in ipairs(backgrounds) do
++    local ok, value = pcall(read_background_data, entry.path)
++    if ok then background_count = background_count + 1
++    else print("BG_ERROR", entry.id, entry.path, value) end
++end
++local ok, stages = pcall(read_stage_data, "data/ultimate-stage.txt")
++if ok then
++    local n = 0
++    for _ in pairs(stages.stages) do n = n + 1 end
++    print("STAGES", n)
++else print("STAGE_ERROR", stages) end
++print("TOTALS", parsed_count, portrait_count, background_count)
++
++local match = load_module("base/game/match")
++local constants = load_module("base/game/constants")
++local started = 0
++local standing = 0
++for number, fighter in ipairs(fighters) do
++    local ok, result = pcall(function()
++        local state = match.create({mode=constants.modes.versus, difficulty=0, background=1,
++            backgrounds=backgrounds, fighters=fighters,
++            slots={[0]={kind="human", fighter=number, team=1}, [1]={kind="human", fighter=15, team=2}}})
++        for step=1, 6 do match.step(state, {functions="", [0]="", [1]=""}) end
++        local value = assert(state.items[0], "fighter was removed during initial frames")
++        local art, rect = object_data.picture(value.record.data, value.frame, value.pic_offset)
++        if art then
++            local bytes = read_resource(art)
++            return #bytes > 54 and bytes:sub(1, 2) == "BM"
++        end
++        return false
++    end)
++    if ok then
++        started = started + 1
++        if result then standing = standing + 1 end
++    end
++    print("MATCH_SMOKE", fighter.id, fighter.name, ok, result)
++end
++print("MATCH_TOTALS", started, standing)
+ local screen = load_module("base/ui/flow")
+ local i18n = load_module("base/i18n/i18n")
+ local state = screen.create(runtime_settings or {menu_seed = 0})
+--- a/base/game/catalog.lua
++++ b/base/game/catalog.lua
+@@ -42,7 +42,7 @@
+                 fighters[#fighters + 1] = {id = id, record = record, name = name,
+                     portrait = canonical(portrait), path = path, hidden = false}
+             end
+-        elseif line:find("%S") and not id then error("invalid object catalog line") end
++        elseif line:find("%S") and not id then error("invalid object catalog line: " .. line) end
+     end
+     assert(#fighters > 0, "empty fighter catalog")
+     cached = fighters
