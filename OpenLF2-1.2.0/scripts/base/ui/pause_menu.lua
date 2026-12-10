@@ -35,15 +35,15 @@ function menu.update(screen,held)
     local function fresh(key) return pressed(keys,key) and not pressed(old,key) end
     if pressed(held.functions or "","1") then return end
     if state.confirm then
-        if fresh("b") or fresh("f") then state.confirm=nil
+        if fresh("b") then state.confirm=nil
         elseif fresh("c") then
             return state.confirm=="restart" and "pause_restart" or "pause_leave"
         end
     elseif state.moves then
-        if fresh("b") or fresh("f") then state.moves=false end
+        if fresh("b") then state.moves=false end
     elseif fresh("l") then state.selection=(state.selection-2)%#entries+1; state.problem=nil
     elseif fresh("r") then state.selection=state.selection%#entries+1; state.problem=nil
-    elseif fresh("b") or fresh("f") then return "pause_resume"
+    elseif fresh("b") then return "pause_resume"
     elseif fresh("c") then
         if state.selection==1 then return "pause_resume"
         elseif state.selection==2 then state.moves=true
@@ -54,8 +54,8 @@ end
 function menu.draw(screen,ctx)
     local state=screen.pause_menu_state
     if not state then return end
-    local confirm=controls.action_label(state.owner,"attack")
-    local cancel=controls.action_label(state.owner,"jump") .. "/" .. controls.action_label(state.owner,"defend")
+    local confirm=controls.menu_label(state.owner,"attack")
+    local cancel=controls.menu_label(state.owner,"jump")
     ctx.fill(12,300,770,112,8,18,39,240)
     ctx.fill(12,300,770,2,80,152,222)
     font.draw(ctx,"PAUSE",397,309,nil,nil,"center")

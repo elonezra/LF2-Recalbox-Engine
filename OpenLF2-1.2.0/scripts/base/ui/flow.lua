@@ -133,8 +133,9 @@ local function route(state, input, context)
             recording.status = {kind = constants.recording_statuses.error, text = i18n.tr("Loading error!  Recording file may be corrupted!!"), count = 0}
         end
     end
+    local menu_input = not state.session and controls.menu_input(input) or input
     if state.wait_release then
-        if not controls.idle(input) then return end
+        if not controls.idle(input) or not controls.idle(menu_input) then return end
         state.wait_release = false
     end
     local routed = {}
@@ -144,7 +145,9 @@ local function route(state, input, context)
         assert(not requested, "multiple screen actions in one update")
         requested = name
     end
-    screen_module(state.active).update(screen_state(state), input, routed)
+    local local_menu = not state.session and state.active ~= "match"
+        and state.active ~= "launch" and state.active ~= "network"
+    screen_module(state.active).update(screen_state(state), local_menu and menu_input or input, routed)
     -- A recording opened from a file manager or the command line owns this window.
     -- F4 and leaving its result screen finish that invocation.
     if state.options.start_screen == "replay" and state.active == "match"

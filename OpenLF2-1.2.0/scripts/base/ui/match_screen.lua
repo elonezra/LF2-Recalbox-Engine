@@ -129,7 +129,7 @@ function screen.update(state, held, context)
     end
     state.view = state.match.last_snapshot
     pause_moves.update(state, held)
-    local action = pause_menu.update(state, held)
+    local action = pause_menu.update(state, controls.menu_input(held))
     if action then context.action(action) end
 end
 

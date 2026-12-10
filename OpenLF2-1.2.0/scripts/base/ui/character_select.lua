@@ -745,9 +745,9 @@ local function draw_browser(state)
     text(state, "Other players wait", 704, 404, 0xc0c0c0, nil, "center")
     fill(state, 12, 462, 770, 74, 32)
     local slot = browser.owner
-    text(state, "D-Pad: Navigate    " .. controls.action_label(slot,"defend") .. ": Next page", 24, 474, white)
-    text(state, controls.action_label(slot,"attack") .. ": Use fighter    " ..
-        controls.action_label(slot,"jump") .. ": Cancel", 24, 502, white)
+    text(state, "D-Pad: Navigate    " .. controls.menu_label(slot,"defend") .. ": Next page", 24, 474, white)
+    text(state, controls.menu_label(slot,"attack") .. ": Use fighter    " ..
+        controls.menu_label(slot,"jump") .. ": Cancel", 24, 502, white)
 end
 
 function selection.update(state, held, context)
@@ -779,10 +779,10 @@ function selection.update(state, held, context)
         local prompts = {}
         for slot = 0, 3 do
             if state.slots[slot].phase == slot_phases.choosing_fighter then
-                prompts[#prompts+1] = "P" .. (slot+1) .. " " .. controls.action_label(slot,"defend")
+                prompts[#prompts+1] = "P" .. (slot+1) .. " " .. controls.menu_label(slot,"defend")
             end
         end
-        if #prompts == 0 then prompts[1] = controls.action_label(0,"defend") end
+        if #prompts == 0 then prompts[1] = controls.menu_label(0,"defend") end
         text(state, table.concat(prompts," / ") .. ": A-Z fighter browser",
             397, 522, white, nil, "center")
     end
