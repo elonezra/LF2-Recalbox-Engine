@@ -1,4 +1,4 @@
--- Run from repo root with LuaJIT. Fake catalog, real shared selection logic.
+-- Shared browser regression, synthetic 395-fighter catalog.
 package.path="OpenLF2-1.2.0/scripts/?.lua;"..package.path
 local roster={}
 for i=1,395 do roster[i]={id=i,name=string.format("Fighter%03d",396-i),portrait="pe/rface"} end
@@ -6,31 +6,51 @@ package.preload["base/game/catalog"]=function() return {
  load=function()return roster end,backgrounds=function()return {} end,selectable=function()return true end} end
 package.preload["base/game/background"]=function()return {} end
 package.preload["base/ui/font"]=function()return {gdi_width=function(s)return #s*8 end} end
-package.preload["base/i18n/i18n"]=function()return {} end
+package.preload["base/i18n/i18n"]=function()return {active=function()return false end} end
 package.preload["base/game/sounds"]=function()return {direct=function()end,flush=function()return {} end} end
-package.preload["base/ui/controls"]=function()return {menu_label=function(_,a)return ({attack="A",jump="B",defend="X"})[a] end} end
+package.preload["base/ui/controls"]=function()return {
+ name=function(i)return "P"..(i+1) end,
+ menu_label=function(_,a)return ({attack="A",jump="B",defend="X"})[a] end} end
 package.preload["base/game/music"]=function()return {} end
 engine={random=function()return 0 end}
 local picker=require("base/ui/character_select")
-local ctx={}
+local constants=require("base/game/constants")
+local ctx={action=function()error("unexpected route")end}
+local function input(p1,p2,p3,p4)
+ return {[0]=p1 or "",[1]=p2 or "",[2]=p3 or "",[3]=p4 or "",[4]="",[5]="",[6]="",[7]=""}
+end
 local function press(s,p1,p2)
- return picker.update_campaign(s,{[0]=p1 or "",[1]=p2 or ""},ctx)
+ return picker.update_campaign(s,input(p1,p2),ctx)
 end
 local s=picker.create_campaign(1)
-assert(#s.browser.entries==396 and s.browser.position==2)
-assert(s.browser.entries[2]==395)
-press(s,"c");assert(not s.campaign_ids) -- held entry cannot choose
-press(s,"");press(s,"f");assert(s.browser.position==42)
-press(s,"");press(s,"d");assert(s.browser.position==46)
+assert(#s.browsers[0].entries==396 and s.browsers[0].position==2)
+press(s,"c");assert(not s.campaign_ids)
+press(s,"");press(s,"f");assert(s.browsers[0].position==42)
+press(s,"");press(s,"d");assert(s.browsers[0].position==46)
 press(s,"");local ids=press(s,"c");assert(#ids==1 and ids[1]==351)
 local two=picker.create_campaign(2)
-press(two,"");press(two,"c");assert(two.browser.owner==1)
-press(two,"c","");assert(not two.campaign_ids)
-press(two,"","");press(two,"","r")
-press(two,"","");local duo=press(two,"","c")
-assert(#duo==2 and duo[1]==395 and duo[2]==394)
+assert(two.browsers[0] and two.browsers[1])
+press(two,"","");press(two,"f","r")
+assert(two.browsers[0].position==22 and two.browsers[1].position==3)
+press(two,"","");press(two,"c","d")
+assert(two.browsers[0].ready and two.browsers[1].position==5 and not two.campaign_ids)
+press(two,"","");press(two,"b","f")
+assert(not two.browsers[0].ready and two.browsers[1].position==25)
+press(two,"","");local duo=press(two,"c","c")
+assert(#duo==2 and duo[1]==375 and duo[2]==372)
 local cancel=picker.create_campaign(2)
-press(cancel,"");press(cancel,"c");press(cancel,"")
-press(cancel,"b");assert(cancel.browser.owner==0)
-press(cancel,"");local _,back=press(cancel,"b");assert(back)
-print("campaign picker fixture passed")
+press(cancel,"","");local _,back=press(cancel,"","b");assert(back)
+local regular=picker.create({mode="versus"})
+local function ordinary(p1,p2,p3,p4)picker.update(regular,input(p1,p2,p3,p4),ctx)end
+ordinary();ordinary("c","c");ordinary();ordinary("f","f")
+assert(regular.browsers[0] and regular.browsers[1])
+ordinary();ordinary("r","f")
+assert(regular.browsers[0].position==2 and regular.browsers[1].position==21)
+ordinary();ordinary("c","r")
+assert(regular.browsers[0].ready and regular.browsers[1].position==22)
+ordinary();ordinary("","c")
+assert(not regular.browsers and regular.slots[0].fighter==395 and regular.slots[1].fighter==375)
+ordinary();ordinary("f");ordinary();ordinary("","f")
+assert(regular.browsers[0] and regular.browsers[1])
+ordinary();ordinary("b","c");assert(not regular.browsers)
+print("shared multiplayer picker fixture passed")
