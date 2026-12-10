@@ -238,7 +238,47 @@ local function start_phase(state, run)
     end
 end
 
+-- Campaign phases are finite authored waves, not stock Stage corridors.
+-- Count living enemies, not lingering corpses, and never enter stock GO/shutter logic.
+local function custom_update(state, run)
+    local display = {}
+    if run.result ~= 0 or run.custom_error then return display end
+    run.marked = {}
+    if run.phase == -1 or run.phase_done == 1 then
+        if run.phase+1 >= run.custom.phase_count then
+            run.result = 1
+            return display
+        end
+        local ok, problem = pcall(start_phase, state, run)
+        if not ok then
+            run.custom_error = tostring(problem)
+            return display
+        end
+        for _, runtime in ipairs(run.runtime[run.phase] or {}) do
+            if runtime.count ~= runtime.total then
+                run.custom_error = "Campaign enemy spawn incomplete"
+                return display
+            end
+        end
+        run.phase_done = 0
+        run.go = 0
+    end
+    local alive = false
+    for index = constants.first_spawned_slot, constants.item_slots - 1 do
+        local value = state.items[index]
+        if value and value.hp > 0 and value.record.kind == record_kinds.character
+            and value.team == constants.teams.enemies then alive=true; break end
+    end
+    if not alive then
+        run.phase_done = 1
+        if run.phase+1 >= run.custom.phase_count then run.result = 1 end
+    end
+    stage.status(state, run, display)
+    return display
+end
+
 function stage.update(state, run)
+    if run.custom then return custom_update(state,run) end
     local display = {}
     run.marked = {}
     local group = cdiv(run.id, 10)

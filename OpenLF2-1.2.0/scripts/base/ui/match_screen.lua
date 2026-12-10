@@ -120,6 +120,7 @@ function screen.update(state, held, context)
             local value = state.match.items[slot]
             if value and value.human and value.hp > 0 then alive = true end
         end
+        if run.custom_error then context.action("campaign_wave_error"); return end
         if result == "finished" then context.action("campaign_abandon"); return end
         if not alive then context.action("campaign_defeat"); return end
         if run.result == 1 then context.action("campaign_victory"); return end

@@ -199,7 +199,7 @@ local function route(state, input, context)
         end
         state.wait_release = true
     elseif (requested == "campaign_victory" or requested == "campaign_defeat" or
-            requested == "campaign_abandon") and state.active == "match" and state.campaigns then
+            requested == "campaign_abandon" or requested == "campaign_wave_error") and state.active == "match" and state.campaigns then
         speed.fast = false
         music.play("bgm/main.wma")
         require("base/ui/campaign_screen").battle_result(state.campaigns, requested)

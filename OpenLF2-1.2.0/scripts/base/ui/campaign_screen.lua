@@ -147,6 +147,8 @@ function screen.battle_result(state,result)
     elseif result=="campaign_defeat" then
         campaign.battle_result(state.session,"defeat")
         page(state,"defeat")
+    elseif result=="campaign_wave_error" then
+        screen.fail(state,"Enemy wave could not load. Checkpoint preserved.")
     else page(state,"list") end
 end
 function screen.update(state,held,ctx)
