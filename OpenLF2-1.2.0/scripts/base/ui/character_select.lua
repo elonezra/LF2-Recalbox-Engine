@@ -158,6 +158,27 @@ local function empty_slot(state, index, slot, keys, col, row, all_empty)
     end
 end
 
+-- Shared alphabetic browser: ordinary character selection and Campaign use identical roster/navigation.
+local function open_browser(state,index)
+    local slot=state.slots[index]
+    local entries,sorted={0},{}
+    for i,fighter in ipairs(state.fighters) do
+        if catalog.selectable(fighter) then sorted[#sorted+1]=i end
+    end
+    table.sort(sorted,function(a,b)
+        local an,bn=state.fighters[a].name:lower(),state.fighters[b].name:lower()
+        if an==bn then return a<b end
+        return an<bn
+    end)
+    local position=1
+    for _,i in ipairs(sorted) do
+        entries[#entries+1]=i
+        if i==slot.fighter then position=#entries end
+    end
+    if state.campaign_count and slot.fighter==0 and #entries>1 then position=2 end
+    state.browser={owner=index,entries=entries,position=position,latched=true}
+end
+
 local function fighter_slot(state, index, slot, keys)
     if pressed(keys, "r") then
         if trigger(slot) then next_fighter(state, slot) end
@@ -180,21 +201,7 @@ local function fighter_slot(state, index, slot, keys)
         end
     elseif pressed(keys, "f") then
         if trigger(slot, state.browser == nil) then
-            local entries, sorted = {0}, {}
-            for i, fighter in ipairs(state.fighters) do
-                if catalog.selectable(fighter) then sorted[#sorted + 1] = i end
-            end
-            table.sort(sorted, function(a, b)
-                local an, bn = state.fighters[a].name:lower(), state.fighters[b].name:lower()
-                if an == bn then return a < b end
-                return an < bn
-            end)
-            local position = 1
-            for _, i in ipairs(sorted) do
-                entries[#entries + 1] = i
-                if i == slot.fighter then position = #entries end
-            end
-            state.browser = {owner = index, entries = entries, position = position, latched = true}
+            open_browser(state,index)
         end
     else
         slot.latched = false
@@ -704,13 +711,14 @@ local function update_browser(state, held)
         local offset = (browser.position - 1) % browser_page_size
         browser.position = math.min(((page + 1) % pages) * browser_page_size + offset + 1, count)
     elseif pressed(keys, "c") or pressed(keys, "b") then
-        if pressed(keys, "c") then
+        local selected=pressed(keys,"c")
+        if selected then
             state.slots[browser.owner].fighter = browser.entries[browser.position]
             sounds.direct(state, "join")
         else sounds.direct(state, "cancel") end
         state.browser = nil
         for index = 0, 7 do state.slots[index].latched = true end
-        return
+        return selected and "selected" or "cancel"
     end
     if delta ~= 0 then browser.position = (browser.position - 1 + delta) % count + 1 end
 end
@@ -721,7 +729,7 @@ local function draw_browser(state)
     local first = page * browser_page_size + 1
     fill(state, 0, 0, constants.screen.width, constants.screen.height, 14)
     fill(state, 12, 12, 770, 68, 32)
-    text(state, "FIGHTER BROWSER", 24, 20, white)
+    text(state, state.campaign_count and "CAMPAIGN | FIGHTER BROWSER" or "FIGHTER BROWSER", 24, 20, white)
     text(state, "Player " .. (browser.owner + 1) .. "  |  A-Z  |  " .. (count - 1) .. " fighters", 24, 44, option_blue)
     text(state, string.format("Page %d / %d", page + 1, math.ceil(count / browser_page_size)), 765, 44, white, nil, "right")
     for offset = 0, browser_page_size - 1 do
@@ -742,12 +750,60 @@ local function draw_browser(state)
     text(state, fit_name(browser_name(state, index), 140), 704, 270, white, nil, "center")
     text(state, fighter and ("ID " .. fighter.id) or "Random fighter", 704, 294, white, nil, "center")
     text(state, string.format("%d / %d", browser.position, count), 704, 322, option_blue, nil, "center")
-    text(state, "Other players wait", 704, 404, 0xc0c0c0, nil, "center")
+    if state.campaign_count then
+        text(state, "Team of "..state.campaign_count, 704, 382, option_blue, nil, "center")
+        text(state, "Pick "..(browser.owner+1).." / "..state.campaign_count,704,404,white,nil,"center")
+    else text(state, "Other players wait", 704, 404, 0xc0c0c0, nil, "center") end
     fill(state, 12, 462, 770, 74, 32)
     local slot = browser.owner
     text(state, "D-Pad: Navigate    " .. controls.menu_label(slot,"defend") .. ": Next page", 24, 474, white)
     text(state, controls.menu_label(slot,"attack") .. ": Use fighter    " ..
         controls.menu_label(slot,"jump") .. ": Cancel", 24, 502, white)
+end
+
+-- Campaign selection is a narrow mode of this same browser: no enemy/team/options
+-- screen, and each local player owns their selection. Save concrete IDs, not Random.
+function selection.create_campaign(count)
+    assert(count==1 or count==2,"Invalid campaign player count")
+    local state=selection.create({mode="stage"})
+    state.campaign_count=count
+    state.campaign_back_latched=true
+    open_browser(state,0)
+    draw_browser(state)
+    return state
+end
+
+function selection.update_campaign(state,held,context)
+    local owner=state.browser.owner
+    local p1_back=pressed(held[0] or "","b")
+    local result
+    if owner>0 and p1_back and not state.campaign_back_latched then
+        result="cancel"
+        sounds.direct(state,"cancel")
+    else result=update_browser(state,held) end
+    state.campaign_back_latched=p1_back
+    if result=="selected" then
+        local slot=state.slots[owner]
+        if slot.fighter==0 then slot.fighter=pick_fighter(state) end
+        if owner+1<state.campaign_count then
+            open_browser(state,owner+1)
+        else
+            local ids={}
+            for index=0,state.campaign_count-1 do
+                local fighter=state.fighters[state.slots[index].fighter]
+                assert(fighter and catalog.selectable(fighter),"Invalid campaign fighter")
+                ids[#ids+1]=fighter.id
+            end
+            state.campaign_ids=ids
+        end
+    elseif result=="cancel" then
+        if owner==0 then state.campaign_cancelled=true
+        else open_browser(state,owner-1) end
+    end
+    state.display={}
+    if state.browser then draw_browser(state) end
+    for _,sound in ipairs(sounds.flush(state)) do context.sound(sound.resource,sound.volume,sound.pan) end
+    return state.campaign_ids,state.campaign_cancelled
 end
 
 function selection.update(state, held, context)

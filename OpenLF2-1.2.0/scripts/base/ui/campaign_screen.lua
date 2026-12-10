@@ -9,6 +9,7 @@ local navigation=require("base/ui/input")
 local controls=require("base/ui/controls")
 local font=require("base/ui/font")
 local definitions=require("base/game/campaign_data")
+local selection=require("base/ui/character_select")
 local screen={}
 
 local function portrait(fighter)
@@ -179,21 +180,14 @@ function screen.update(state,held,ctx)
     elseif state.page=="count" then
         if back then page(state,"start");return end
         if input=="u" or input=="d" then state.player_count=3-state.player_count
-        elseif input=="c" then state.picks={};state.pick_slot=1;state.pick_index=1;page(state,"pick") end
-    elseif state.page=="pick" then
-        if back then page(state,"count");return end
-        if input=="l" then state.pick_index=(state.pick_index-2)%#state.fighters+1
-        elseif input=="r" then state.pick_index=state.pick_index%#state.fighters+1
-        elseif input=="u" then state.pick_index=(state.pick_index-11)%#state.fighters+1
-        elseif input=="d" then state.pick_index=(state.pick_index+9)%#state.fighters+1
         elseif input=="c" then
-            local fighter=state.fighters[state.pick_index]
-            if catalog.selectable(fighter) then
-                state.picks[state.pick_slot]=fighter.id
-                if state.pick_slot==state.player_count then start(state,state.picks)
-                else state.pick_slot=state.pick_slot+1;state.block=true end
-            end
+            state.picker=selection.create_campaign(state.player_count)
+            page(state,"pick")
         end
+    elseif state.page=="pick" then
+        local ids,cancelled=selection.update_campaign(state.picker,held,ctx)
+        if ids then state.picker=nil;start(state,ids)
+        elseif cancelled then state.picker=nil;page(state,"count") end
     elseif state.page=="dialogue" then
         if dialogue.update(state.dialogue,controls.any(held):find("c",1,true)~=nil) then
             local phase=campaign.advance_dialogue(state.session)
@@ -217,6 +211,10 @@ function screen.update(state,held,ctx)
     end
 end
 function screen.draw(state,ctx)
+    if state.page=="pick" then
+        selection.draw(state.picker,ctx)
+        return
+    end
     ctx.viewport(constants.screen.width,constants.screen.height,8,20,43)
     if state.page=="dialogue" then
         background.paint(ctx,state.scene,state.scene_view,0)
@@ -237,16 +235,6 @@ function screen.draw(state,ctx)
         else option(ctx,"New campaign",190,true) end
     elseif state.page=="count" then
         option(ctx,"1 PLAYER",190,state.player_count==1);option(ctx,"2 PLAYERS",234,state.player_count==2)
-    elseif state.page=="pick" then
-        local fighter=state.fighters[state.pick_index]
-        text(ctx,"SELECT PLAYER "..state.pick_slot,397,105,"center")
-        if state.portraits[fighter.id]==nil then state.portraits[fighter.id]=portrait(fighter) or false end
-        local art=state.portraits[fighter.id]
-        if art then ctx.clip(337,145,120,140);ctx.image(art,337,145,true);ctx.clip() end
-        text(ctx,fighter.name,397,300,"center")
-        text(ctx,state.pick_index.." / "..#state.fighters,397,325,"center")
-        text(ctx,"Left / Right: fighter  Up / Down: +/-10",397,410,"center")
-        text(ctx,"A: select   B: back",397,436,"center")
     elseif state.page=="defeat" then
         text(ctx,"MISSION FAILED",397,100,"center")
         for i,label in ipairs({"Retry chapter","Restart campaign","Return to campaigns"}) do option(ctx,label,175+(i-1)*44,state.cursor==i) end
