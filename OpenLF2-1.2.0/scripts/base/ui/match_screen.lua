@@ -12,6 +12,7 @@ local sounds = require("base/game/sounds")
 local rumble = require("base/game/rumble")
 local controls = require("base/ui/controls")
 local options = require("base/game/options")
+local pause_moves = require("base/ui/pause_moves")
 local screen = {}
 local replay_lines, mode_line
 
@@ -116,6 +117,7 @@ function screen.update(state, held, context)
         return
     end
     state.view = state.match.last_snapshot
+    pause_moves.update(state, held)
 end
 
 local function bold_text(context, text, x, y)
@@ -508,6 +510,7 @@ function screen.draw(state, context, window_bounds)
     end
     draw_status(context, current)
     if view.paused then
+        pause_moves.draw(state, context)
         context.image("pe/pause", 360, 288, true)
         return
     end

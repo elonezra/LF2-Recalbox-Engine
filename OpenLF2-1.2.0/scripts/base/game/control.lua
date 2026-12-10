@@ -85,6 +85,65 @@ local sequences = {
     {"down_press", "D", "jump_press", "j", "Dj"},
     {"jump_press", "j", "attack_press", "a", "ja"},
 }
+-- Read-only move discovery. Use the same sequence definitions as the recognizer;
+-- a declared transition is not proof that every gameplay prerequisite is satisfied.
+function control.describe_moves(record)
+    local normal, fields, seen_fields = {}, {}, {}
+    local states = constants.frame_states
+    for id, frame in pairs(record.frames) do
+        if type(id) == "number" and not frame.undefined and
+            (frame.state == states.standing or frame.state == states.walking or
+             frame.state == states.running or frame.state == states.defending) then
+            normal[id] = true
+            local target = frame.hits and frame.hits.d or 0
+            if target ~= 0 and record.frames[math.abs(target)] then
+                normal[math.abs(target)] = true
+            end
+        end
+    end
+    for _, spec in ipairs(sequences) do
+        local field = spec[5]
+        if not seen_fields[field] then
+            local direction = ({R = "L/R", L = "L/R", U = "UP", D = "DOWN", j = "jump"})[spec[2]]
+            fields[#fields + 1] = {field = field, direction = direction,
+                finish = spec[4] == "j" and "jump" or "attack"}
+            seen_fields[field] = true
+        end
+    end
+    local moves, seen = {}, {}
+    for order, spec in ipairs(fields) do
+        for source, frame in pairs(record.frames) do
+            if type(source) == "number" and not frame.undefined then
+                local raw = frame.hits and frame.hits[spec.field]
+                local target = type(raw) == "number" and math.abs(raw) or 0
+                local destination = record.frames[target]
+                if target > 0 and target ~= constants.frame_selectors.return_to_standing and
+                    destination and not destination.undefined then
+                    local key = spec.field .. ":" .. target
+                    local entry = seen[key]
+                    if not entry then
+                        local name = destination.name or ""
+                        if name == "" then name = "Frame " .. target end
+                        entry = {field = spec.field, order = order, frame = target,
+                            name = name, direction = spec.direction, finish = spec.finish,
+                            common = false, sources = {}}
+                        seen[key], moves[#moves + 1] = entry, entry
+                    end
+                    entry.sources[#entry.sources + 1] = source
+                    if normal[source] then entry.common = true end
+                end
+            end
+        end
+    end
+    for _, move in ipairs(moves) do table.sort(move.sources) end
+    table.sort(moves, function(a, b)
+        if a.common ~= b.common then return a.common end
+        if a.order ~= b.order then return a.order < b.order end
+        return a.frame < b.frame
+    end)
+    return moves
+end
+
 -- Whether a chord of defend (d), jump (j) and attack (a) ("da", "dj", "daj") could start
 -- a move for `value`'s fighter in its current frame, whatever the direction: D+A is any of the
 -- Defend, direction, Attack sequences (hit_Fa, hit_Ua, hit_Da), D+J likewise with Jump (hit_Fj,
