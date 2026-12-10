@@ -1,0 +1,154 @@
+-- SPDX-License-Identifier: MIT
+-- Pure campaign session state. Combat, rendering and persistence are adapters.
+local campaign = {}
+
+local function integer(n)
+    return type(n) == "number" and n == math.floor(n)
+end
+
+local function reject(message) return nil, message end
+
+-- Validate references using the actual installed catalogs, not authoring hints.
+-- maps is the engine's 1-based background list; fighters is catalog.load().
+function campaign.validate(definition, maps, fighters)
+    if type(definition) ~= "table" or definition.schema_version ~= 1
+        or type(definition.id) ~= "string" or type(definition.chapters) ~= "table"
+        or #definition.chapters < 1 then return reject("Invalid campaign definition") end
+    local by_id, chapter_ids = {}, {}
+    for index, fighter in ipairs(fighters) do
+        if by_id[fighter.id] then return reject("Duplicate fighter ID: " .. fighter.id) end
+        by_id[fighter.id] = {fighter=fighter, index=index}
+    end
+    local function actor(ref)
+        if type(ref) ~= "table" then return false end
+        if ref.role == "player_1" or ref.role == "player_2" then return true end
+        local entry = by_id[ref.id]
+        return entry and type(ref.name) == "string"
+            and entry.fighter.name:lower():gsub("_", " ") == ref.name:lower():gsub("_", " ")
+    end
+    local function dialogue(lines)
+        if type(lines) ~= "table" or #lines > 100 then return false end
+        for _, line in ipairs(lines) do
+            if not actor(line.speaker) or type(line.text) ~= "string"
+                or #line.text == 0 or #line.text > 1024 then return false end
+        end
+        return true
+    end
+    for index, chapter in ipairs(definition.chapters) do
+        if type(chapter.id) ~= "string" or chapter_ids[chapter.id]
+            or type(chapter.title) ~= "string" then return reject("Invalid chapter identity") end
+        chapter_ids[chapter.id] = index
+        local map = chapter.map
+        if type(map) ~= "table" or not integer(map.resolved_row) or not maps[map.resolved_row]
+            or maps[map.resolved_row].id ~= map.resolved_id
+            or (map.resolved_path and maps[map.resolved_row].path ~= map.resolved_path) then
+            return reject("Unresolved or mismatched map: " .. chapter.title)
+        end
+        if not dialogue(chapter.intro) or not dialogue(chapter.outro) then
+            return reject("Invalid dialogue actor or text: " .. chapter.title)
+        end
+        if type(chapter.waves) ~= "table" or #chapter.waves < 1 or #chapter.waves > 40 then
+            return reject("Invalid waves: " .. chapter.title)
+        end
+        for _, wave in ipairs(chapter.waves) do
+            local solo, coop = 0, 0
+            if type(wave.enemies) ~= "table" or #wave.enemies == 0 then
+                return reject("Empty wave: " .. chapter.title)
+            end
+            for _, enemy in ipairs(wave.enemies) do
+                if not integer(enemy.id) or not actor(enemy)
+                    or not integer(enemy.solo) or not integer(enemy.coop)
+                    or enemy.solo < 1 or enemy.coop < 1 then return reject("Invalid enemy: " .. chapter.title) end
+                solo, coop = solo + enemy.solo, coop + enemy.coop
+            end
+            if solo > 20 or coop > 20 then return reject("Wave exceeds 20 enemies") end
+        end
+        local next_chapter = definition.chapters[index+1]
+        if chapter.next ~= (next_chapter and next_chapter.id or nil) then
+            return reject("Nonlinear chapter link is unsupported in this version")
+        end
+    end
+    return {definition=definition, fighters=by_id}
+end
+
+local function chapter(session) return session.definition.chapters[session.chapter] end
+local function enter(session, index)
+    session.chapter, session.wave, session.phase = index, 1, "intro"
+end
+
+function campaign.create(validated, fighter_ids, saved)
+    if type(fighter_ids) ~= "table" or #fighter_ids < 1 or #fighter_ids > 2 then
+        return reject("Select one or two players")
+    end
+    local roster = {}
+    for index, id in ipairs(fighter_ids) do
+        if not validated.fighters[id] then return reject("Unknown player fighter") end
+        roster[index] = id
+    end
+    local session = {definition=validated.definition, fighters=roster}
+    local start = 1
+    if saved ~= nil then
+        if saved.version ~= 1 or saved.campaign ~= validated.definition.id
+            or not integer(saved.chapter) or not validated.definition.chapters[saved.chapter]
+            or type(saved.fighters) ~= "table" or #saved.fighters ~= #roster then
+            return reject("Invalid campaign checkpoint")
+        end
+        for i, id in ipairs(roster) do
+            if saved.fighters[i] ~= id then return reject("Checkpoint roster changed") end
+        end
+        start = saved.chapter
+    end
+    enter(session, start)
+    return session
+end
+
+function campaign.checkpoint(session)
+    local roster = {}
+    for i, id in ipairs(session.fighters) do roster[i] = id end
+    return {version=1,campaign=session.definition.id,chapter=session.chapter,fighters=roster}
+end
+
+function campaign.current(session) return chapter(session) end
+
+-- Explicit transitions. A wave defeat cannot move the chapter forward.
+function campaign.advance_dialogue(session)
+    if session.phase == "intro" then session.phase = "battle"
+    elseif session.phase == "outro" then
+        if session.definition.chapters[session.chapter+1] then
+            enter(session, session.chapter+1)
+        else session.phase = "complete" end
+    else return reject("No active dialogue") end
+    return session.phase
+end
+
+function campaign.wave_options(session)
+    if session.phase ~= "battle" then return reject("No active battle") end
+    local current = chapter(session)
+    local wave = current.waves[session.wave]
+    local enemies = {}
+    for _, enemy in ipairs(wave.enemies) do
+        enemies[#enemies+1] = {id=enemy.id,count=#session.fighters==1 and enemy.solo or enemy.coop}
+    end
+    return {map_row=current.map.resolved_row,map_id=current.map.resolved_id,
+        enemies=enemies,boss=wave.boss==true,chapter=session.chapter,wave=session.wave}
+end
+
+function campaign.battle_result(session, result)
+    if session.phase ~= "battle" then return reject("No active battle") end
+    if result == "defeat" then session.phase = "defeat"
+    elseif result == "victory" then
+        if session.wave < #chapter(session).waves then session.wave = session.wave+1
+        else session.phase = "outro" end
+    else return reject("Unknown battle result") end
+    return session.phase
+end
+
+function campaign.defeat_choice(session, choice, confirmed)
+    if session.phase ~= "defeat" then return reject("No defeat choice") end
+    if choice == "retry_chapter" then enter(session, session.chapter)
+    elseif choice == "restart_campaign" and confirmed == true then enter(session, 1)
+    elseif choice == "return_to_campaign_menu" and confirmed == true then session.phase = "menu"
+    else return reject("Invalid or unconfirmed choice") end
+    return session.phase
+end
+return campaign

@@ -15,3 +15,9 @@ The first authored campaign is `campaigns/the-shattered-seal.json`. Its classic 
 
 ## QA gates
 Validate all actor and map references against the pinned catalogs, verify every wave in solo and co-op, test each dialogue transition and animation, defeat/retry/restart, save/resume, and controller input latching. Keep this feature separate from the production port. Current draft is not wired into the game; do not expose it as a playable menu entry yet.
+
+## First runtime milestone
+
+The pure Lua campaign session module is now implemented: catalog validation, 1–2 player roster, explicit intro/battle/outro/defeat/complete states, per-wave solo/co-op counts, chapter checkpoint serialization, confirmed campaign restart and retry without losing prior chapters. The separate dialogue component implements UTF-8 character reveal and input latching with a slide/fade portrait panel, but English-only bitmap drawing for now. The compiler turns validated JSON into inert Lua table data and pins the catalog archive hash. It refuses unresolved maps; the first campaign remains intentionally unresolved until the real catalogs are exported.
+
+These modules are registered but not called from the normal UI yet. They do not change ordinary Stage/Versus or production. Remaining integration: call the state machine from flow, use the stage engine for authored waves, resolve actor portraits, connect settings persistence, and expose Campaigns after QA. The dialogue animation is an initial component, not an integrated scene. Fixture: `luajit tests/campaign_fixture.lua`. Hardware/fixture execution has not been verified by this commit.
