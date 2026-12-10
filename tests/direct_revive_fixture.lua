@@ -32,9 +32,22 @@ for i=1,89 do tick("c") end
 assert(b.hp==0 and b.revive_progress==89)
 tick("c")
 assert(b.hp==150 and b.mp==100 and b.frame==0 and b.blink==90)
+-- Repeated revives in the same wave and chapter, no cooldown.
+for repeat_index=1,3 do
+ b.hp=0;b.frame=230
+ assert(tick("c")[0]=="" and b.revive_progress==1)
+ for i=2,89 do tick("c") end
+ assert(b.hp==0 and b.revive_progress==89)
+ tick("c")
+ assert(b.hp==150 and b.mp==100 and b.frame==0)
+end
 b.hp=0;b.frame=230
-assert(tick("c")[0]=="c" and not b.revive_hint)
-state.revive_used={};a.x_int=500
+tick("c");tick("cr");assert(not b.revive_progress)
+local _,intents=match.revive_prepare(state,{[0]="c"})
+a.x_int=a.x_int+1
+match.revive_update(state,intents)
+assert(not b.revive_progress)
+a.x_int=500
 assert(tick("c")[0]=="c" and not b.revive_hint)
 a.x_int=100;b.team=2
 assert(tick("c")[0]=="c")

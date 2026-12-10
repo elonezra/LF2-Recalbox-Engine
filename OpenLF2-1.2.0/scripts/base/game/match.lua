@@ -757,7 +757,6 @@ local function can_revive(state,slot,target_slot)
     local holder,target=state.items[slot],state.items[target_slot]
     if slot==target_slot or not human_fighter(holder) or not human_fighter(target)
         or holder.hp<=0 or target.hp>0 or holder.team~=target.team
-        or (state.revive_used and state.revive_used[target_slot])
         or math.abs(holder.x_int-target.x_int)>65 or math.abs(holder.z_int-target.z_int)>24
         or math.abs(holder.y_int)>5 or math.abs(target.y_int)>5 then return false end
     local fs=constants.frame_states
@@ -786,7 +785,7 @@ function match.revive_prepare(state,held)
         if target~=nil and not claimed[target] and keys:find("c",1,true) and not keys:find("[udlrbf]") then
             local v=state.items[slot]
             claimed[target]=true
-            intents[slot]={target=target,holder=v,victim=state.items[target],hp=v.hp}
+            intents[slot]={target=target,holder=v,victim=state.items[target],hp=v.hp,x=v.x_int,z=v.z_int}
             if not filtered then
                 filtered={}
                 for k,val in pairs(held) do filtered[k]=val end
@@ -806,7 +805,6 @@ function match.revive_cancel(state)
 end
 function match.revive_update(state,intents)
     if not revive_enabled(state) then match.revive_cancel(state);return end
-    state.revive_used=state.revive_used or {}
     local previous=state.revive_channels or {}
     local next_channels={}
     for slot=0,3 do
@@ -821,6 +819,7 @@ function match.revive_update(state,intents)
         local intent=intents[slot]
         if intent and can_revive(state,slot,intent.target)
             and state.items[slot]==intent.holder and state.items[intent.target]==intent.victim
+            and intent.holder.x_int==intent.x and intent.holder.z_int==intent.z
             and intent.holder.hp>=intent.hp and intent.holder.hit_lag==0
             and not intent.holder.hit_this_frame then
             local old=previous[slot]
@@ -840,7 +839,6 @@ function match.revive_update(state,intents)
                 target.blink=90
                 target.revive_flash_until=state.frame_number+60
                 target.revive_hint,target.revive_progress=nil,nil
-                state.revive_used[intent.target]=true
             else
                 intent.progress=progress
                 next_channels[slot]=intent
