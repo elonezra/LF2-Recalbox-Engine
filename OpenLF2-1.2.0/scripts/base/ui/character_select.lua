@@ -158,7 +158,7 @@ local function empty_slot(state, index, slot, keys, col, row, all_empty)
     end
 end
 
-local function fighter_slot(state, slot, keys)
+local function fighter_slot(state, index, slot, keys)
     if pressed(keys, "r") then
         if trigger(slot) then next_fighter(state, slot) end
     elseif pressed(keys, "l") then
@@ -177,6 +177,24 @@ local function fighter_slot(state, slot, keys)
         if trigger(slot) then
             slot.phase = slot_phases.empty
             sounds.direct(state, "cancel")
+        end
+    elseif pressed(keys, "f") then
+        if trigger(slot, state.browser == nil) then
+            local entries, sorted = {0}, {}
+            for i, fighter in ipairs(state.fighters) do
+                if catalog.selectable(fighter) then sorted[#sorted + 1] = i end
+            end
+            table.sort(sorted, function(a, b)
+                local an, bn = state.fighters[a].name:lower(), state.fighters[b].name:lower()
+                if an == bn then return a < b end
+                return an < bn
+            end)
+            local position = 1
+            for _, i in ipairs(sorted) do
+                entries[#entries + 1] = i
+                if i == slot.fighter then position = #entries end
+            end
+            state.browser = {owner = index, entries = entries, position = position, latched = true}
         end
     else
         slot.latched = false
@@ -261,7 +279,7 @@ local function slots_pass(state, held)
         if slot.phase == slot_phases.empty and state.menu == menus.human_slots then empty_slot(state, index, slot, keys, col, row, all_empty) end
         if slot.phase == slot_phases.choosing_fighter then
             draw_fighter(state, slot, col, row, blink_color(state))
-            fighter_slot(state, slot, keys)
+            fighter_slot(state, index, slot, keys)
         end
         if slot.phase == slot_phases.choosing_team then
             draw_fighter(state, slot, col, row, white)
@@ -616,6 +634,7 @@ function selection.reset_all(state)
         if slot.was_random then slot.fighter = 0 end
     end
     state.countdown = idle_countdown
+    state.browser = nil
     state.menu, state.last_menu = menus.human_slots, menus.human_slots
     state.display = {}
     return state
@@ -645,15 +664,118 @@ function selection.match_options(state)
         fighters = state.fighters, backgrounds = state.backgrounds, slots = slots}
 end
 
+-- Optional name grid; one player browses at a time, retaining classic slot semantics.
+local browser_columns, browser_rows = 4, 10
+local browser_page_size = browser_columns * browser_rows
+local function browser_name(state, index)
+    local fighter = state.fighters[index]
+    return fighter and fighter.name or "Random"
+end
+local function fit_name(value, width)
+    local name = value
+    while #name > 100 or font.gdi_width(name) > width do
+        local shorter = name:gsub("[^\128-\191][\128-\191]*$", "")
+        if shorter == name then return "..." end
+        name = shorter
+    end
+    if name == value then return name end
+    while #name > 0 and font.gdi_width(name .. "...") > width do
+        local shorter = name:gsub("[^\128-\191][\128-\191]*$", "")
+        if shorter == name then return "..." end
+        name = shorter
+    end
+    return name .. "..."
+end
+local function update_browser(state, held)
+    local browser = state.browser
+    local keys = held[browser.owner] or ""
+    if keys == "" then browser.latched = false; return end
+    if browser.latched then return end
+    browser.latched = true
+    local count = #browser.entries
+    local delta = 0
+    if pressed(keys, "r") then delta = 1
+    elseif pressed(keys, "l") then delta = -1
+    elseif pressed(keys, "u") then delta = -browser_columns
+    elseif pressed(keys, "d") then delta = browser_columns
+    elseif pressed(keys, "f") then
+        local page = math.floor((browser.position - 1) / browser_page_size)
+        local pages = math.ceil(count / browser_page_size)
+        local offset = (browser.position - 1) % browser_page_size
+        browser.position = math.min(((page + 1) % pages) * browser_page_size + offset + 1, count)
+    elseif pressed(keys, "c") or pressed(keys, "b") then
+        if pressed(keys, "c") then
+            state.slots[browser.owner].fighter = browser.entries[browser.position]
+            sounds.direct(state, "join")
+        else sounds.direct(state, "cancel") end
+        state.browser = nil
+        for index = 0, 7 do state.slots[index].latched = true end
+        return
+    end
+    if delta ~= 0 then browser.position = (browser.position - 1 + delta) % count + 1 end
+end
+local function draw_browser(state)
+    local browser = state.browser
+    local count = #browser.entries
+    local page = math.floor((browser.position - 1) / browser_page_size)
+    local first = page * browser_page_size + 1
+    fill(state, 0, 0, constants.screen.width, constants.screen.height, 14)
+    fill(state, 12, 12, 770, 68, 32)
+    text(state, "FIGHTER BROWSER", 24, 20, white)
+    text(state, "Player " .. (browser.owner + 1) .. "  |  A-Z  |  " .. (count - 1) .. " fighters", 24, 44, option_blue)
+    text(state, string.format("Page %d / %d", page + 1, math.ceil(count / browser_page_size)), 765, 44, white, nil, "right")
+    for offset = 0, browser_page_size - 1 do
+        local position = first + offset
+        if position > count then break end
+        local x = 16 + (offset % browser_columns) * 151
+        local y = 90 + math.floor(offset / browser_columns) * 36
+        local active = position == browser.position
+        fill(state, x, y, 147, 32, active and 92 or 38)
+        if active then fill(state, x, y, 3, 32, 255) end
+        text(state, fit_name(browser_name(state, browser.entries[position]), 134), x + 7, y + 8, active and white or 0xd0d0d0)
+    end
+    fill(state, 626, 90, 156, 356, 28)
+    local index = browser.entries[browser.position]
+    local fighter = state.fighters[index]
+    text(state, "PREVIEW", 704, 102, option_blue, nil, "center")
+    image(state, fighter and fighter.portrait or "pe/rface", 644, 133)
+    text(state, fit_name(browser_name(state, index), 140), 704, 270, white, nil, "center")
+    text(state, fighter and ("ID " .. fighter.id) or "Random fighter", 704, 294, white, nil, "center")
+    text(state, string.format("%d / %d", browser.position, count), 704, 322, option_blue, nil, "center")
+    text(state, "Other players wait", 704, 404, 0xc0c0c0, nil, "center")
+    fill(state, 12, 462, 770, 74, 32)
+    text(state, "D-Pad: Navigate    Defend: Next page", 24, 474, white)
+    text(state, "Attack: Use fighter    Jump: Cancel", 24, 502, white)
+end
+
 function selection.update(state, held, context)
     state.display = {}
     state.held = held
     state.leave = false
     state.blink = (state.blink + 1) % 30
+    if state.browser then
+        update_browser(state, held)
+        if state.browser then draw_browser(state)
+        else
+            fill(state, 0, 0, constants.screen.width, constants.screen.height, 0)
+            image(state, "pe/charmenu", 40, 33)
+        end
+        for _, sound in ipairs(sounds.flush(state)) do context.sound(sound.resource, sound.volume, sound.pan) end
+        return
+    end
     local previous_menu = state.menu
     fill(state, 0, 0, constants.screen.width, constants.screen.height, 0)
     image(state, "pe/charmenu", 40, 33)
     slots_pass(state, held)
+    if state.browser then
+        state.display = {}
+        draw_browser(state)
+        for _, sound in ipairs(sounds.flush(state)) do context.sound(sound.resource, sound.volume, sound.pan) end
+        return
+    end
+    if state.menu == menus.human_slots then
+        text(state, "Defend: A-Z fighter browser", 397, 522, white, nil, "center")
+    end
     state.last_menu = state.menu
     if state.menu == menus.computer_count then computer_count_menu(state, previous_menu) end
     if state.menu == menus.computer_slots or state.menu == menus.options then computer_menu(state, previous_menu) end
