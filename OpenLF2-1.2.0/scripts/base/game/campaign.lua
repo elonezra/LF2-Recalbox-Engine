@@ -56,6 +56,17 @@ function campaign.validate(definition, maps, fighters)
                 local valid, problem = scene.validate(wave.scene, actor)
                 if not valid then return reject(chapter.title .. ": " .. problem) end
             end
+            if wave.allies~=nil then
+                if type(wave.allies)~="table" or #wave.allies>4 then return reject("Invalid wave allies") end
+                local seen={}
+                for _,ally in ipairs(wave.allies) do
+                    if type(ally)~="table" or not integer(ally.id) or not actor(ally)
+                        or not integer(ally.hp) or ally.hp<1 or ally.hp>1000 or seen[ally.id] then
+                        return reject("Invalid or duplicate ally: "..chapter.title)
+                    end
+                    seen[ally.id]=true
+                end
+            end
             local solo, coop = 0, 0
             if type(wave.enemies) ~= "table" or #wave.enemies == 0 then
                 return reject("Empty wave: " .. chapter.title)

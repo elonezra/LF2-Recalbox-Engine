@@ -166,7 +166,14 @@
                 "frames": 12
               }
             ]
-          }
+          },
+          "allies": [
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 260
+            }
+          ]
         },
         {
           "enemies": [
@@ -301,6 +308,13 @@
               "name": "Sorcerer",
               "solo": 1,
               "coop": 2
+            }
+          ],
+          "allies": [
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
             }
           ]
         },
@@ -447,6 +461,18 @@
               "solo": 2,
               "coop": 3
             }
+          ],
+          "allies": [
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            }
           ]
         },
         {
@@ -582,6 +608,13 @@
               "name": "Sorcerer",
               "solo": 2,
               "coop": 3
+            }
+          ],
+          "allies": [
+            {
+              "id": 6,
+              "name": "Louis",
+              "hp": 300
             }
           ]
         },
@@ -726,6 +759,18 @@
               "name": "Knight",
               "solo": 2,
               "coop": 3
+            }
+          ],
+          "allies": [
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
             }
           ]
         },

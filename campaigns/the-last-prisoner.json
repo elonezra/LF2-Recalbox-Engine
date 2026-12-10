@@ -502,7 +502,14 @@
                 "frames": 12
               }
             ]
-          }
+          },
+          "allies": [
+            {
+              "id": 2711,
+              "name": "Gray_Fox",
+              "hp": 260
+            }
+          ]
         }
       ],
       "outro": [
@@ -646,7 +653,14 @@
                 "frames": 12
               }
             ]
-          }
+          },
+          "allies": [
+            {
+              "id": 2711,
+              "name": "Gray_Fox",
+              "hp": 260
+            }
+          ]
         },
         {
           "enemies": [

@@ -108,6 +108,15 @@ def validate(campaign, maps, roster):
         for wave in chapter["waves"]:
             if "scene" in wave:
                 validate_scene(wave["scene"])
+            allies = wave.get("allies", [])
+            if not isinstance(allies, list) or len(allies) > 4:
+                raise ValueError("Invalid wave allies")
+            ally_ids = set()
+            for ally in allies:
+                actor(ally, False)
+                if not integer(ally.get("id"), 0, 1000000) or not integer(ally.get("hp"), 1, 1000) or ally["id"] in ally_ids:
+                    raise ValueError("Invalid or duplicate ally")
+                ally_ids.add(ally["id"])
             if not wave["enemies"]:
                 raise ValueError("Empty wave")
             for enemy in wave["enemies"]:

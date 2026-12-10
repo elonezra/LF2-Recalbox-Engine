@@ -238,6 +238,51 @@ local function start_phase(state, run)
     end
 end
 
+-- Authored allied fighters use ordinary AI and physics, but are not wave enemies.
+-- Once joined (or represented by a human), the ID is remembered for this chapter.
+function stage.join_campaign_allies(state,run,allies)
+    run.joined_allies=run.joined_allies or {}
+    for _,spec in ipairs(allies or {}) do
+        if not run.joined_allies[spec.id] then
+            local leader, represented
+            for slot=0,3 do
+                local v=state.items[slot]
+                if v and v.human then
+                    if v.record.id==spec.id then represented=true end
+                    if v.hp>0 and not leader then leader=v end
+                end
+            end
+            if represented then
+                run.joined_allies[spec.id]=true
+            elseif leader then
+                local index=constants.first_spawned_slot
+                while index<constants.item_slots and state.items[index] do index=index+1 end
+                if index>=constants.item_slots then error("No free campaign ally slot") end
+                local v=objects.place(state,index,spec.id)
+                if not v or v.record.kind~=record_kinds.character then error("Cannot load campaign ally "..spec.id) end
+                local near,far=state.stage.zboundary[1],state.stage.zboundary[2]
+                local count=0
+                for _ in pairs(run.joined_allies) do count=count+1 end
+                local right=state.stage_bound>0 and state.stage_bound or state.stage.width
+                v.x_int=math.floor(math.max(15,math.min(right-15,leader.x_int+55+count*42)))
+                v.z_int=math.floor(math.max(near,math.min(far,leader.z_int+(count%2==0 and 18 or -18))))
+                v.y_int=0
+                v.x,v.y,v.z=v.x_int,0,v.z_int
+                v.vx,v.vy,v.vz=0,0,0
+                v.team,v.owner,v.human=constants.teams.player_one,index,false
+                v.hp,v.dark_hp,v.max_hp,v.mp=spec.hp,spec.hp,spec.hp,constants.points.full
+                v.frame,v.facing,v.blink=0,constants.facings.right,constants.blink.spawn_frames
+                v.campaign_ally_name=spec.name
+                run.joined_allies[spec.id]=true
+                for other=0,constants.item_slots-1 do
+                    local existing=state.items[other]
+                    if existing and existing.pair_rest then existing.pair_rest[index]=0 end
+                end
+            end
+        end
+    end
+end
+
 -- Campaign phases are finite authored waves, not stock Stage corridors.
 -- Count living enemies, not lingering corpses, and never enter stock GO/shutter logic.
 local function custom_update(state, run)
@@ -260,6 +305,8 @@ local function custom_update(state, run)
                 return display
             end
         end
+        local joined, problem=pcall(stage.join_campaign_allies,state,run,phase_data(run,run.phase).allies)
+        if not joined then run.custom_error=tostring(problem);return display end
         run.phase_done = 0
         run.go = 0
     end

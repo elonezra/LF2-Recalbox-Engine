@@ -134,7 +134,7 @@ function screen.match_options(state)
             end
         end
         phases[index-1]={bound=constants.screen.width,music="",when_clear_goto_phase=-1,
-            entry_count=#entries,entries=entries,scene=wave.scene}
+            entry_count=#entries,entries=entries,scene=wave.scene,allies=wave.allies}
     end
     return {mode=constants.modes.stage,difficulty=constants.difficulties.normal,
         background=current.map.resolved_row-1,stage_level=9,backgrounds=state.maps,

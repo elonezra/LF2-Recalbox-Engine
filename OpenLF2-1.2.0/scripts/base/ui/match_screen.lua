@@ -71,6 +71,7 @@ function screen.snapshot(state, snapshot)
             entry.pic_offset, entry.weapon, entry.team = value.pic_offset, value.weapon, value.team
             entry.hp, entry.max_hp, entry.human = value.hp, value.max_hp, value.human
             entry.lives = value.lives
+            entry.campaign_ally_name=value.campaign_ally_name
             advance_sparks(value.sparks, entry.sparks)
             order[count] = entry
         end
@@ -331,7 +332,10 @@ local function draw_item(context, stage, view, entry, bounds, lighting)
     end
     local is_character = entry.record.kind == record_kinds.character
     local label, sheet
-    if entry.index < 20 or (entry.team ~= constants.teams.enemies and is_character) then
+    if entry.campaign_ally_name and entry.team==constants.teams.player_one then
+        label=entry.campaign_ally_name:gsub("_"," ")
+        sheet=label_font(entry.team)
+    elseif entry.index < 20 or (entry.team ~= constants.teams.enemies and is_character) then
         label = entry.index < 8 and controls.name(entry.index) or "Com"
         sheet = label_font(entry.team)
     elseif is_character and entry.team == constants.teams.enemies
