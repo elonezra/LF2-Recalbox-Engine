@@ -1,0 +1,12 @@
+# Production baseline snapshot
+
+Captured on 2026-12-10 from the Raspberry Pi 5 running Recalbox 10.1.2. The installed Ultimate port was read in place. No game process was stopped, launched or attached to. A previous verified 124-file snapshot, including saves and shared settings related to Ultimate, was rechecked in full against the live filesystem. The file set and all byte hashes matched.
+
+- [SHA256SUMS](SHA256SUMS) is relative to the installed Ultimate port directory and hashes the original, unsanitized runtime inputs on the Pi. Listed asset and binary filenames refer to files that stay outside Git.
+- [deployed/](deployed/) contains the two installed Python launch scripts and all 51 deployed Lua scripts. The launchers and 50 Lua files are exact copies. The remaining published Lua file, `runtime/scripts/base/ui/network.lua`, masks the upstream wildcard bind literal to keep address literals out of this snapshot. The deployed file itself was hashed and verified byte-for-byte against the source commit before redaction. This directory is a documentation snapshot.
+- [config/](config/) contains the active configuration and the bundled default with controller slot labels normalized, numeric bindings retained, and window coordinates removed. Device identifiers and raw global EmulationStation input settings stay outside Git.
+- [logs/](logs/) contains allowlisted log entries from the last recorded session. Paths, memory addresses, joystick identities and GUIDs were filtered. The logs historically record a successful native launch and game exit. This capture did not perform live hardware tests.
+- [environment.json](environment.json) records architecture, page size, kernel and runtime library identities. The 30 dynamically resolved files include five bundled libraries and 25 system or loader files. Version API results describe the deployed libraries. SDL headers used for the build and the SDL compatibility library's reported version are separate values.
+- [directory-structure.txt](directory-structure.txt) lists the observed port and saves layout. [PROVENANCE.md](PROVENANCE.md) records source correspondence. [DIFFERENCES.md](DIFFERENCES.md) lists the changes and omissions.
+
+The full restorable backup is stored separately with the complete private settings, assets and binary. It is intentionally outside the repository. Its authenticated storage location is provided privately.

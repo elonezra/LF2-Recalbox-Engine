@@ -1,0 +1,201 @@
+{
+  "recalbox": "10.1.2",
+  "architecture": "aarch64",
+  "page_size_bytes": 16384,
+  "kernel_release": "6.12.25-v8-16k",
+  "loader": "ld-linux-aarch64.so.1",
+  "dependencies": [
+    {
+      "soname": "ld-linux-aarch64.so.1",
+      "resolved_basename": "ld-linux-aarch64.so.1",
+      "origin": "Recalbox system",
+      "sha256": "75eb3e916817af9f304daa5e6fa69ce36bc84ffebfde2bee1b714245d452f13a"
+    },
+    {
+      "soname": "libatomic.so.1",
+      "resolved_basename": "libatomic.so.1.2.0",
+      "origin": "Recalbox system",
+      "sha256": "6dae7bb6970cc7ccc64c0600a02b7d5c4b3958d349c2b55f444f44ada4e38ef7"
+    },
+    {
+      "soname": "libc.so.6",
+      "resolved_basename": "libc.so.6",
+      "origin": "Recalbox system",
+      "sha256": "dd7d15950da47ae150b7516233eb5743fbdd5e66ad6595ec4e8f6d370116db6f"
+    },
+    {
+      "soname": "libdl.so.2",
+      "resolved_basename": "libdl.so.2",
+      "origin": "Recalbox system",
+      "sha256": "2afdea3b412a920d808549940fde14ebbf66b28b52e021b58f1dfd6faf69c4ba"
+    },
+    {
+      "soname": "libgcc_s.so.1",
+      "resolved_basename": "libgcc_s.so.1",
+      "origin": "Recalbox system",
+      "sha256": "9d902c3105e7b602e21d0a7adc8848baf4439d789d9aa8c21271458debf617a0"
+    },
+    {
+      "soname": "libm.so.6",
+      "resolved_basename": "libm.so.6",
+      "origin": "Recalbox system",
+      "sha256": "68c600995a744544aebfd03494ed654ca1cf862dd4d6a62e829ef5a61d53943a"
+    },
+    {
+      "soname": "libpthread.so.0",
+      "resolved_basename": "libpthread.so.0",
+      "origin": "Recalbox system",
+      "sha256": "455a8efec6d53b41b079c9ee76836a93796607aca60e251ea0e47f96f62dc77c"
+    },
+    {
+      "soname": "libSDL3.so.0",
+      "resolved_basename": "libSDL3.so.0",
+      "origin": "bundled",
+      "sha256": "913b61becb1d04f5fda72cd8703737cb869f1743a92d703a4450feb90d9d2766"
+    },
+    {
+      "soname": "libavcodec.so.61",
+      "resolved_basename": "libavcodec.so.61",
+      "origin": "bundled",
+      "sha256": "5117f4635a4b01316f6c75357a93079df089d9e2aec7ef862f2abe56373fb83a"
+    },
+    {
+      "soname": "libavformat.so.61",
+      "resolved_basename": "libavformat.so.61",
+      "origin": "bundled",
+      "sha256": "2c3c6cb5e6d6ea0cfdc8bdf0fd3274e795811671533afd0f5d7623316ffda8d1"
+    },
+    {
+      "soname": "libavutil.so.59",
+      "resolved_basename": "libavutil.so.59",
+      "origin": "bundled",
+      "sha256": "b3d1e9cb09b5a76153f5b6c1a05be517ff5cf694f6067895c637777294ca31f8"
+    },
+    {
+      "soname": "libswresample.so.5",
+      "resolved_basename": "libswresample.so.5",
+      "origin": "bundled",
+      "sha256": "7cfbc17457e32619833330294df3b2d2b0913268d210b6831a5aac12bccc049b"
+    },
+    {
+      "soname": "libbrotlicommon.so.1",
+      "resolved_basename": "libbrotlicommon.so.1.1.0",
+      "origin": "Recalbox system",
+      "sha256": "b3adc716c9dfdbd63cd8fcc2b22059a2985f999fa0bcf856cce9820a9941974b"
+    },
+    {
+      "soname": "libbrotlidec.so.1",
+      "resolved_basename": "libbrotlidec.so.1.1.0",
+      "origin": "Recalbox system",
+      "sha256": "21058662567ee507f90eca8f18f5cdd7ad5ccf58613398f8a64ce0344674c673"
+    },
+    {
+      "soname": "libbz2.so.1.0",
+      "resolved_basename": "libbz2.so.1.0.8",
+      "origin": "Recalbox system",
+      "sha256": "4e551996ff783f40e82c10832b02528e0bdf68050de40cb76f406ae7a9f19b7f"
+    },
+    {
+      "soname": "libcrypto.so.3",
+      "resolved_basename": "libcrypto.so.3",
+      "origin": "Recalbox system",
+      "sha256": "ef9a89bda438ca2836549d9a201a3f51ad799cc9873fdf69e37440f231a6b596"
+    },
+    {
+      "soname": "libcurl.so.4",
+      "resolved_basename": "libcurl.so.4.8.0",
+      "origin": "Recalbox system",
+      "sha256": "f1f858c517a9b022cef2c818a92cd639f4e1ef422fd7074b0a29931cd1b8b226"
+    },
+    {
+      "soname": "libgmp.so.10",
+      "resolved_basename": "libgmp.so.10.5.0",
+      "origin": "Recalbox system",
+      "sha256": "89944a6a5e7a278ba4f722083f6a2367c501323c7783f57306769d83ff6bb617"
+    },
+    {
+      "soname": "libgnutls.so.30",
+      "resolved_basename": "libgnutls.so.30.40.0",
+      "origin": "Recalbox system",
+      "sha256": "14c218c03b6fb0ca124107224435b1e71889c5380ddba36a692ec327888241d6"
+    },
+    {
+      "soname": "libhogweed.so.6",
+      "resolved_basename": "libhogweed.so.6.8",
+      "origin": "Recalbox system",
+      "sha256": "7ad0df24db54a63ba8bfc105729a6499e69c486052bd589d0048f641a5b23349"
+    },
+    {
+      "soname": "libluajit-5.1.so.2",
+      "resolved_basename": "libluajit-5.1.so.2.1.1737090214",
+      "origin": "Recalbox system",
+      "sha256": "b683929228e97a7099f7d1ce224a7f889be8c0aca1b078aceea5f6d295fcd602"
+    },
+    {
+      "soname": "liblzma.so.5",
+      "resolved_basename": "liblzma.so.5.4.6",
+      "origin": "Recalbox system",
+      "sha256": "da62a535b05cf806da5253f1ac090ffa3453b14fded5dfe4ed8f8f294f6d338f"
+    },
+    {
+      "soname": "libnettle.so.8",
+      "resolved_basename": "libnettle.so.8.8",
+      "origin": "Recalbox system",
+      "sha256": "dab4c5248ca07866be5327a36a8f2f6a4db8d4d2e3d8af42b90f49d7398331db"
+    },
+    {
+      "soname": "librtmp.so.1",
+      "resolved_basename": "librtmp.so.1",
+      "origin": "Recalbox system",
+      "sha256": "4151e73799a591d58b75f475721e1b75331d184dfc0281c4ed766a8ee4b66d1c"
+    },
+    {
+      "soname": "libssl.so.3",
+      "resolved_basename": "libssl.so.3",
+      "origin": "Recalbox system",
+      "sha256": "bcdadd82ed79920c10560a54ad6d6ecbbff3f980112279baf05405e38ce8552e"
+    },
+    {
+      "soname": "libtasn1.so.6",
+      "resolved_basename": "libtasn1.so.6.6.3",
+      "origin": "Recalbox system",
+      "sha256": "0046abced44007e6b51f0fe317af488e8cf3b2f2c8a3bc2fbfc83e58d46c95e3"
+    },
+    {
+      "soname": "libunistring.so.5",
+      "resolved_basename": "libunistring.so.5.1.0",
+      "origin": "Recalbox system",
+      "sha256": "38a8625087c4f8ef695976b8f5d45bfedc67fa44217f5d99957ceaed4c920b84"
+    },
+    {
+      "soname": "libz.so.1",
+      "resolved_basename": "libz.so.1.3.1",
+      "origin": "Recalbox system",
+      "sha256": "c57b0ea33abde76926bead2bdb7e4be30eb8afc5b7be03bce898b108de6f362a"
+    },
+    {
+      "soname": "libzip.so.5",
+      "resolved_basename": "libzip.so.5.5",
+      "origin": "Recalbox system",
+      "sha256": "60f7dec6206fa4957e5324cb3549eeaf21f1a675a2429ef835b15ab29b0e118e"
+    },
+    {
+      "soname": "libzstd.so.1",
+      "resolved_basename": "libzstd.so.1.5.5",
+      "origin": "Recalbox system",
+      "sha256": "cd865f067ebff198c1c645881cb42dd9e7372468a4dfe866262ae67cbfc4d424"
+    }
+  ],
+  "library_version_scope": "Runtime SONAME and resolved basename. Vendored library semantic versions require independent build metadata.",
+  "deployed_lua_count": 51,
+  "source_commit": "6c6e5b42f730334a6886a2b2e33783e845921a9d",
+  "runtime_versions_from_library_api": {
+    "libSDL3.so.0": "3.5.0",
+    "libavcodec.so.61": "61.19.101",
+    "libavformat.so.61": "61.7.103",
+    "libavutil.so.59": "59.39.100",
+    "libswresample.so.5": "5.3.100",
+    "libc.so.6": "2.39",
+    "libzip.so.5": "1.10.1"
+  }
+}
