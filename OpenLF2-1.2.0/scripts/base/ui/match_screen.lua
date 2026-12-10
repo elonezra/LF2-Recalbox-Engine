@@ -91,10 +91,43 @@ function screen.snapshot(state, snapshot)
     return snapshot
 end
 
--- Hold the completed wave on screen for 105 normal-speed ticks (~3.5 s).
--- This presentation gate never advances combat, consumes no player input,
--- and is independent of whether the next wave has a cinematic.
-local victory_ticks=105
+-- Result choreography: let fighters fall before displaying the result.
+-- 45–90 animated ticks, then 60 notice ticks (~3.5–5s total at normal speed).
+local notice_ticks=60
+local settle_min,settle_max=45,90
+local function begin_result(state,kind)
+    state.victory_hold={kind=kind,settling=true,elapsed=0,remaining=notice_ticks}
+    speed.fast=false
+end
+local function refresh_view(state)
+    local display=state.view and state.view.stage
+    state.view=state.match.last_snapshot
+    if state.view then state.view.stage=display end
+end
+local function clear_boundary(state)
+    match.campaign_reset(state.match)
+    state.pause_move_state,state.pause_menu_state=nil,nil
+    state.live_move_state=nil
+    state.death_notices={}
+    state.live_strip_visible=false
+    if state.match.capture then state.match.last_snapshot=state.match.capture(state.match);refresh_view(state) end
+end
+local function note_deaths(state)
+    state.death_notices=state.death_notices or {}
+    state.death_seen=state.death_seen or {}
+    for index=0,constants.item_slots-1 do
+        local v=state.match.items[index]
+        if v and v.record.kind==record_kinds.character and (v.human or v.campaign_ally_name) then
+            if v.hp<=0 and state.death_seen[index]~=v then
+                state.death_seen[index]=v
+                state.death_notices[#state.death_notices+1]={label=v.human and ("P"..(index+1)) or v.campaign_ally_name:gsub("_"," "),until_tick=state.match.frame_number+75}
+            elseif v.hp>0 then state.death_seen[index]=nil end
+        elseif not v then state.death_seen[index]=nil end
+    end
+    for i=#state.death_notices,1,-1 do
+        if state.death_notices[i].until_tick<=state.match.frame_number then table.remove(state.death_notices,i) end
+    end
+end
 function screen.update(state, held, context)
     local current=state.match
     local run=current.stage_run
@@ -105,10 +138,23 @@ function screen.update(state, held, context)
                 context.action("campaign_abandon");return
             end
             local hold=state.victory_hold
+            if hold.settling then
+                local settled=match.campaign_settle(current)
+                refresh_view(state)
+                for _,sound in ipairs(sounds.flush(current)) do context.sound(sound.resource,sound.volume,sound.pan) end
+                hold.elapsed=hold.elapsed+1
+                if (settled and hold.elapsed>=settle_min) or hold.elapsed>=settle_max then
+                    hold.settling=false
+                end
+                return
+            end
             hold.remaining=hold.remaining-1
             if hold.remaining>0 then return end
             state.victory_hold=nil
-            if hold.final then context.action("campaign_victory");return end
+            if hold.kind=="defeat" then context.action("campaign_defeat");return end
+            if hold.kind=="chapter" then context.action("campaign_victory");return end
+            clear_boundary(state)
+            state.boundary_release=true
         end
         local menu_held=controls.menu_input(held)
         if state.story_scene then
@@ -119,10 +165,17 @@ function screen.update(state, held, context)
                 if not controls.idle(held) or not controls.idle(menu_held) then return end
                 state.story_scene=nil
                 state.scene_release=nil
+                clear_boundary(state)
+                state.boundary_release=true
             else
                 if story_scene.update(state.story_scene,menu_held) then state.scene_release=true end
                 return
             end
+        end
+        if state.boundary_release then
+            if (held.functions or ""):find("4",1,true) then context.action("campaign_abandon");return end
+            if not controls.idle(held) or not controls.idle(menu_held) then return end
+            state.boundary_release=nil
         end
         local next_phase=run.phase+1
         local phase=run.custom.phases[next_phase]
@@ -130,6 +183,8 @@ function screen.update(state, held, context)
             and (run.phase==-1 or run.phase_done==1) then
             local ok,scene=pcall(story_scene.create,phase.scene,state.start_options,current)
             if not ok then context.action("campaign_scene_error");return end
+            clear_boundary(state)
+            speed.fast=false
             state.story_scene=scene
             state.scenes_seen[next_phase]=true
             return
@@ -168,16 +223,13 @@ function screen.update(state, held, context)
         end
         if run.custom_error then context.action("campaign_wave_error"); return end
         if result == "finished" then context.action("campaign_abandon"); return end
-        if not alive then context.action("campaign_defeat"); return end
-        if run.phase>=0 and (run.result==1 or run.phase_done==1)
-            and state.victory_seen_phase~=run.phase then
-            state.victory_seen_phase=run.phase
-            state.victory_hold={remaining=victory_ticks,final=run.result==1}
-            speed.fast=false
-            -- Refresh the picture after the final combat advance so the fallen
-            -- enemy is shown, retaining the authored stage HUD.
-            local stage_display=state.match.last_snapshot and state.match.last_snapshot.stage
-            state.view=state.match.capture(state.match)
+        note_deaths(state)
+        if not alive or (run.phase>=0 and (run.result==1 or run.phase_done==1)
+            and state.victory_seen_phase~=run.phase) then
+            if alive then state.victory_seen_phase=run.phase end
+            begin_result(state,not alive and "defeat" or (run.result==1 and "chapter" or "wave"))
+            local stage_display=current.last_snapshot and current.last_snapshot.stage
+            state.view=current.capture(current)
             state.view.stage=stage_display
             return
         end
@@ -609,14 +661,26 @@ function screen.draw(state, context, window_bounds)
     draw_status(context, current)
     if state.victory_hold then
         local hold=state.victory_hold
-        local title=hold.final and "CHAPTER CLEARED!" or "WAVE CLEARED!"
-        context.fill(202,194,390,78,8,21,38,224)
-        context.fill(202,194,390,2,112,218,150)
-        font.gdi(context,title,397,207,0xffdf80,nil,"center")
-        font.gdi(context,hold.final and "Victory! Story continues..." or "Victory! Next wave...",397,231,0xe4f7e9,nil,"center")
-        local w=math.floor(386*hold.remaining/victory_ticks)
-        if w>0 then context.fill(204,266,w,3,112,218,150) end
+        if not hold.settling then
+            local defeated=hold.kind=="defeat"
+            local title=defeated and "MISSION FAILED!" or (hold.kind=="chapter" and "CHAPTER CLEARED!" or "WAVE CLEARED!")
+            local r,g,b=112,218,150
+            if defeated then r,g,b=238,100,100 end
+            context.fill(202,194,390,78,8,21,38,224)
+            context.fill(202,194,390,2,r,g,b)
+            font.gdi(context,title,397,207,defeated and 0xffa0a0 or 0xffdf80,nil,"center")
+            font.gdi(context,defeated and "The team has fallen." or (hold.kind=="chapter" and "Victory! Story continues..." or "Victory! Next wave..."),397,231,0xe4f7e9,nil,"center")
+            local w=math.floor(386*hold.remaining/notice_ticks)
+            if w>0 then context.fill(204,266,w,3,r,g,b) end
+        end
         return
+    end
+    if state.death_notices and not view.paused then
+        for i,notice in ipairs(state.death_notices) do
+            if i>3 then break end
+            local label=(notice.label.." DOWN"):sub(1,64)
+            font.gdi(context,label,397,135+(i-1)*18,0xffb2a0,0x162033,"center")
+        end
     end
     if view.paused then
         pause_moves.draw(state, context)

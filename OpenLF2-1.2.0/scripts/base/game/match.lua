@@ -713,6 +713,122 @@ local function heal_item(state, index, value)
     heal(value)
 end
 
+-- Campaign boundary helpers. Do not run combat, AI, stage advancement,
+-- frame opoints, transformation logic, or regeneration during the result beat.
+local function clear_character_input(v)
+    for _,key in ipairs(item.keys) do v.keys[key],v.previous_keys[key]=false,false end
+    for _,field in ipairs({"attack_press","jump_press","defend_press","defend_lock",
+        "right_press","left_press","up_press","down_press","super_window","dash_counter","walk_phase"}) do v[field]=0 end
+    for i=constants.combo_indices.right_attack,constants.combo_indices.jump_attack do
+        v.sequences[i]=constants.combo_states.idle
+    end
+    for i=1,constants.input.history_length do v.key_history[i]=0 end
+end
+local function find_pose(v,state,preferred)
+    if not v.record.frame(preferred).undefined and v.record.frame(preferred).state==state then return preferred end
+    local best
+    for id,frame in pairs(v.record.frames) do
+        if type(id)=="number" and id>=0 and id<constants.frame_limit and not frame.undefined and frame.state==state
+            and (not best or id<best) then best=id end
+    end
+    return best
+end
+local function pose(v,frame)
+    if frame then v.frame,v.previous_frame,v.state_frame,v.frame_at_pass=frame,frame,frame,frame end
+    v.wait_counter=0
+end
+local function stop_motion(v)
+    v.vx,v.vy,v.vz=0,0,0
+    v.impulse_x,v.impulse_y,v.impulse_z=0,0,0
+    v.hit_count,v.hit_lag,v.fall_damage=0,0,0
+    v.catching,v.caught_by,v.catch_timer=0,0,0
+    v.blocked_up,v.blocked_down,v.blocked_left,v.blocked_right=false,false,false,false
+end
+function match.campaign_reset(state)
+    -- Chapter/wave boundary: no stale projectiles, carried weapons or opoint
+    -- objects can resume after the story. Keep every character and its stats.
+    for index=0,item_slots-1 do
+        local v=state.items[index]
+        if v then
+            if v.record.kind~=record_kinds.character then objects.remove(state,index)
+            else
+                clear_character_input(v)
+                stop_motion(v)
+                v.weapon,v.held_item,v.holder=0,0,0
+                v.y,v.y_int=0,0
+                v.timer_b0,v.timer_b8,v.timer_ec=0,0,0
+                v.merge_timer,v.merge_partner=0,-1
+                v.low_mp_until=nil
+                v.sparks={}
+                v.hit_list,v.hit_list_itr,v.hit_list_count={},{},0
+                for other=0,item_slots-1 do v.pair_rest[other]=0 end
+                local fs=constants.frame_states
+                if v.hp>0 then
+                    pose(v,find_pose(v,fs.standing,character_frames.standing))
+                else
+                    pose(v,find_pose(v,fs.lying,character_frames.lying))
+                end
+            end
+        end
+    end
+    state.held=nil
+    state.function_held,state.function_pending={},{}
+    state.function_flags,state.exit_edge,state.demo_exit_down=0,false,false
+    state.pause_request,state.pause_next,state.paused=false,false,false
+    state.sound_queue,state.sound_order,state.direct_sounds,state.rumble_queue=nil,nil,nil,nil
+    combat.reset_lists(state)
+end
+function match.campaign_settle(state)
+    state.frame_number=state.frame_number+1
+    state.counter_12=(state.counter_12+1)%12
+    state.counter_3=(state.counter_3+1)%3
+    state.shake=1-state.shake
+    local settled=true
+    for index=0,item_slots-1 do
+        local v=state.items[index]
+        if v and v.record.kind==record_kinds.character then
+            clear_character_input(v)
+            local fs=constants.frame_states
+            local frame=v.record.frame(v.frame)
+            -- Break grabs so a defeated fighter can fall. No combat state updates.
+            if frame.state==fs.caught or frame.state==fs.catching then
+                v.catching,v.caught_by,v.catch_timer=0,0,0
+                if v.hp>0 then pose(v,find_pose(v,fs.standing,character_frames.standing))
+                else pose(v,find_pose(v,fs.falling,character_frames.falling+6)) end
+                frame=v.record.frame(v.frame)
+            end
+            if v.hp<=0 then
+                v.blink=0
+                if frame.state~=fs.lying and frame.state~=fs.falling and frame.state~=fs.burning and frame.state~=fs.frozen
+                    and v.hit_lag==0 then
+                    local fall=find_pose(v,fs.falling,character_frames.falling+6)
+                    if fall then pose(v,fall);v.y=math.min(-1,v.y);v.y_int=math.min(-1,v.y_int);v.vy=-3
+                    else pose(v,find_pose(v,fs.lying,character_frames.lying));v.y,v.y_int=0,0 end
+                end
+                local hp,dark,mp,spent=v.hp,v.dark_hp,v.mp,v.mp_spent
+                physics.step(state,v)
+                animation.advance(state,v,index)
+                v.hp,v.dark_hp,v.mp,v.mp_spent=hp,dark,mp,spent
+                v.blink=0
+                if v.record.frame(v.frame).state~=fs.lying or v.y_int<0 then settled=false end
+            else
+                -- Finish airborne movement without letting a new hit or move spawn.
+                local hp,dark,mp,spent=v.hp,v.dark_hp,v.mp,v.mp_spent
+                physics.step(state,v)
+                if v.y_int>=0 and v.hit_lag==0 then
+                    stop_motion(v)
+                    pose(v,find_pose(v,fs.standing,character_frames.standing))
+                end
+                v.hp,v.dark_hp,v.mp,v.mp_spent=hp,dark,mp,spent
+            end
+        end
+    end
+    combat.apply_impulses(state)
+    camera.step(state)
+    if state.capture then state.last_snapshot=state.capture(state) end
+    return settled
+end
+
 -- One frame. `held`: per-slot letters (0-7) and F-keys (1-9) in `functions`.
 -- A fresh attack press ends the demo at any time (OpenLF2 extension; the original only listens at its end) and
 -- the summary screen: any player's attack or jump key, or the south button of any controller, even one no player

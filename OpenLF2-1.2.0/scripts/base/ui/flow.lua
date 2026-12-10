@@ -40,6 +40,7 @@ local function gamepad_mode(state)
         local match = state.match.match
         -- Paused or replaying: only the pause button stays, to resume.
         if state.match.story_scene then return "full" end
+        if state.match.victory_hold then return nil end
         if match.replay and not match.replay_ended then return "pause" end
         if state.match.view and state.match.view.paused then return "pause" end
         return "match"
@@ -373,6 +374,9 @@ function flow.diagnostics(state)
         out[#out+1]="paused="..tostring(current.paused)
         local run=current.stage_run
         if run then out[#out+1]="wave="..tostring(run.phase) end
+        if screen.victory_hold then
+            out[#out+1]="result_beat="..screen.victory_hold.kind..":"..(screen.victory_hold.settling and "settling" or "notice")
+        end
         local scene=screen.story_scene
         if scene then out[#out+1]="scene_step="..tostring(scene.index) end
         local players={}
