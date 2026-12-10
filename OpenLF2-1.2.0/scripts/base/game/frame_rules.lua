@@ -92,6 +92,7 @@ end
 -- After each item's physics step (the item may be removed; returns false then).
 function frame_rules.after_physics(state, index, value)
     if state_of(value) == constants.frame_states.lying and value.hp <= 0 and (value.follow >= 0 or value.team == constants.teams.enemies or index >= 20)
+       and not (state.stage_run and state.stage_run.custom and value.campaign_ally_name)
        and value.blink > 0 and value.blink < 5 then
         if value.join_hp > 0 then
             -- A beaten stage enemy with `join:` hp gets up for the players' team 1.

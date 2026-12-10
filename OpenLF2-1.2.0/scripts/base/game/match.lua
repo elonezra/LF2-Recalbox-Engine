@@ -366,7 +366,11 @@ local function read_input(state, held)
         if value then
             if value.record.kind == record_kinds.character then
                 if not scan and ai.prepare then scan = ai.prepare(state) end
-                ai.control(state, index, state.mode, scan)
+                if state.stage_run and state.stage_run.custom and value.campaign_ally_name and value.hp<=0 then
+                    for _,key in ipairs(item.keys) do value.keys[key],value.previous_keys[key]=false,false end
+                else
+                    ai.control(state, index, state.mode, scan)
+                end
             elseif value.record.frame(value.frame).hits.Fa > 0 then
                 objects.update(state, index)
                 scan = nil
@@ -683,6 +687,7 @@ function_keys = function(state)
 end
 
 local function control_item(state, index, value)
+    if state.stage_run and state.stage_run.custom and value.campaign_ally_name and value.hp<=0 then return end
     control.step(state, value)
     frame_rules.after_control(state, index, value)
 end
@@ -753,9 +758,13 @@ end
 local function human_fighter(v)
     return v and v.human and v.record.kind==record_kinds.character
 end
+local function campaign_companion(v)
+    return v and v.record.kind==record_kinds.character and v.campaign_ally_name
+        and v.team==constants.teams.player_one
+end
 local function can_revive(state,slot,target_slot)
     local holder,target=state.items[slot],state.items[target_slot]
-    if slot==target_slot or not human_fighter(holder) or not human_fighter(target)
+    if slot==target_slot or not human_fighter(holder) or not (human_fighter(target) or campaign_companion(target))
         or holder.hp<=0 or target.hp>0 or holder.team~=target.team
         or math.abs(holder.x_int-target.x_int)>65 or math.abs(holder.z_int-target.z_int)>24
         or math.abs(holder.y_int)>5 or math.abs(target.y_int)>5 then return false end
@@ -767,7 +776,7 @@ local function can_revive(state,slot,target_slot)
 end
 local function nearest_downed(state,slot)
     local best,dist
-    for target=0,3 do
+    for target=0,item_slots-1 do
         if can_revive(state,slot,target) then
             local a,b=state.items[slot],state.items[target]
             local d=math.abs(a.x_int-b.x_int)+math.abs(a.z_int-b.z_int)
@@ -798,16 +807,46 @@ function match.revive_prepare(state,held)
 end
 function match.revive_cancel(state)
     state.revive_channels={}
-    for slot=0,3 do
+    for slot=0,item_slots-1 do
         local v=state.items[slot]
         if v then v.revive_hint,v.revive_progress=nil,nil end
     end
 end
+local function revive_fighter(state,target,hp_fraction,mp_fraction)
+    local standing=find_pose(target,constants.frame_states.standing,character_frames.standing)
+    if not standing then return false end
+    clear_character_input(target)
+    stop_motion(target)
+    pose(target,standing)
+    target.y,target.y_int=0,0
+    target.hp=math.max(1,math.floor(target.max_hp*hp_fraction))
+    target.dark_hp=target.hp
+    target.mp=math.floor(points_full*mp_fraction)
+    target.timer_b0,target.timer_b8,target.timer_ec=0,0,0
+    target.heal_timer,target.regen_timer=0,0
+    target.blink=90
+    target.revive_flash_until=state.frame_number+60
+    target.revive_hint,target.revive_progress=nil,nil
+    return true
+end
+
+-- Called after the victory beat, before the next wave or cinematic.
+-- Living allies keep their current HP/MP; fallen named companions rejoin.
+function match.campaign_regroup(state)
+    if not (state.stage_run and state.stage_run.custom) then return 0 end
+    local count=0
+    for slot=0,item_slots-1 do
+        local v=state.items[slot]
+        if campaign_companion(v) and v.hp<=0 and revive_fighter(state,v,0.30,0.20) then count=count+1 end
+    end
+    return count
+end
+
 function match.revive_update(state,intents)
     if not revive_enabled(state) then match.revive_cancel(state);return end
     local previous=state.revive_channels or {}
     local next_channels={}
-    for slot=0,3 do
+    for slot=0,item_slots-1 do
         local v=state.items[slot]
         if v then v.revive_hint,v.revive_progress=nil,nil end
     end
@@ -827,18 +866,7 @@ function match.revive_update(state,intents)
                 and old.progress or 0)+1
             local target=intent.victim
             if progress>=revive_ticks then
-                local standing=find_pose(target,constants.frame_states.standing,character_frames.standing)
-                clear_character_input(target)
-                stop_motion(target)
-                pose(target,standing)
-                target.y,target.y_int=0,0
-                target.hp=math.max(1,math.floor(target.max_hp*0.30))
-                target.dark_hp=target.hp
-                target.mp=math.floor(points_full*0.20)
-                target.timer_b0,target.timer_b8,target.timer_ec=0,0,0
-                target.blink=90
-                target.revive_flash_until=state.frame_number+60
-                target.revive_hint,target.revive_progress=nil,nil
+                revive_fighter(state,target,0.30,0.20)
             else
                 intent.progress=progress
                 next_channels[slot]=intent

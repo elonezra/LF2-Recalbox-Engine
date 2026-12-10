@@ -158,6 +158,8 @@ function screen.update(state, held, context)
             if hold.kind=="defeat" then context.action("campaign_defeat");return end
             if hold.kind=="chapter" then context.action("campaign_victory");return end
             clear_boundary(state)
+            match.campaign_regroup(current)
+            if current.capture then current.last_snapshot=current.capture(current);refresh_view(state) end
             state.boundary_release=true
         end
         local menu_held=controls.menu_input(held)

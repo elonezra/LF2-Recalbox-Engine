@@ -53,6 +53,28 @@ a.x_int=100;b.team=2
 assert(tick("c")[0]=="c")
 b.team=1;tick("c");match.revive_cancel(state)
 assert(not b.revive_progress)
+-- Named allied NPCs use the same unlimited manual revive rules.
+b.hp=500;b.frame=0
+local npc=fighter(0,230,130)
+npc.human=false;npc.campaign_ally_name="Freeze";npc.max_hp=300
+state.items[20]=npc
+local stranger=fighter(0,230,125);stranger.human=false
+state.items[21]=stranger
+for attempt=1,3 do
+ npc.hp=0;npc.frame=230
+ for i=1,89 do assert(tick("c")[0]=="") end
+ assert(npc.hp==0 and npc.revive_progress==89)
+ tick("c");assert(npc.hp==90 and npc.mp==100 and npc.blink==90)
+ assert(stranger.hp==0)
+end
+npc.hp=0;npc.frame=230
+local npc2=fighter(0,230,140);npc2.human=false;npc2.campaign_ally_name="Firen";npc2.max_hp=300
+state.items[22]=npc2
+local living=fighter(42,0,150);living.human=false;living.campaign_ally_name="John"
+state.items[23]=living
 state.stage_run.phase_done=1
 assert(tick("c")[0]=="c")
-print("direct co-op revive fixture passed")
+assert(match.campaign_regroup(state)==2)
+assert(npc.hp==90 and npc2.hp==90 and living.hp==42 and stranger.hp==0)
+assert(match.campaign_regroup(state)==0)
+print("direct co-op and NPC revival fixture passed")

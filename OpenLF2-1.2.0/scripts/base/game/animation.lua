@@ -64,6 +64,11 @@ function animation.advance(match, value, index)
     end
     if frame(value.frame).state == state_lying and value.hp <= 0 then
         -- Defeated and lying: stay down; non-player fighters start blinking out.
+        if match.stage_run and match.stage_run.custom and value.campaign_ally_name then
+            value.blink=0
+            value.wait_counter=0
+            return animation.tail(value)
+        end
         if (value.follow >= 0 or value.team == team_enemies or index > 19) and value.blink < 1 then value.blink = blink_defeated_frames end
         value.wait_counter = 0
     end
