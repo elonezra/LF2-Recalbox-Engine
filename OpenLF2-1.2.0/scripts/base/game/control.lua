@@ -124,8 +124,15 @@ function control.describe_moves(record)
                     if not entry then
                         local name = destination.name or ""
                         if name == "" then name = "Frame " .. target end
+                        local cost = destination.mp
+                        local mp_cost, hp_cost
+                        if type(cost) == "number" then
+                            mp_cost = cmod(cost, move_cost_encoding.hp_radix)
+                            hp_cost = cdiv(cost, move_cost_encoding.hp_radix) * move_cost_encoding.hp_unit
+                        end
                         entry = {field = spec.field, order = order, frame = target,
                             name = name, direction = spec.direction, finish = spec.finish,
+                            mp_cost = mp_cost, hp_cost = hp_cost,
                             common = false, sources = {}}
                         seen[key], moves[#moves + 1] = entry, entry
                     end

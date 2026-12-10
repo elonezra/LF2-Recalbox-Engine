@@ -173,10 +173,12 @@ local function draw_player(ctx, state, slot, value, x, y, w, h)
     bar(ctx, right-79, y+9, 76, value.hp, value.max_hp, {215, 53, 65})
     text(ctx, "MP", right-108, y+23, 24, 0xe0eaff)
     bar(ctx, right-79, y+26, 76, value.mp, constants.points.full, {43, 115, 242})
-    text(ctx, "COMBOS | " .. player.declared .. " declared", x+9, y+24, w-130, 0xb6c9e8)
+    text(ctx, "MP " .. math.floor(value.mp) .. "/" .. constants.points.full ..
+        " | " .. player.declared .. " moves", x+9, y+24, w-130, 0xb6c9e8)
     local art_w = compact and 68 or (w > 500 and 190 or 82)
     local list_right = right - art_w - 5
-    local combo_w = math.min(180, math.floor((list_right-x)*0.56))
+    local cost_w = 61
+    local combo_w = math.min(142, math.floor((list_right-x-cost_w)*0.58))
     for row = 0, rows-1 do
         local index = first+row
         local move = player.moves[index]
@@ -188,7 +190,13 @@ local function draw_player(ctx, state, slot, value, x, y, w, h)
         combo(ctx, slot, move, x+12, ry+3, x+12+combo_w)
         local name = move.name:gsub("_", " ")
         if not move.basic and not move.common then name = "*" .. name end
-        text(ctx, name, x+14+combo_w, ry+4, list_right-x-20-combo_w, 0xe8efff)
+        text(ctx, name, x+14+combo_w, ry+4,
+            list_right-x-20-combo_w-cost_w, 0xe8efff)
+        local cost = move.mp_cost
+        local cost_label = cost ~= nil and ("MP " .. tostring(cost)) or "MP --"
+        local cost_color = cost == nil and 0x9badc7 or
+            (value.mp < cost and 0xff7777 or 0x8bc8ff)
+        text(ctx, cost_label, list_right-cost_w, ry+4, cost_w-3, cost_color)
     end
     local selected = player.moves[player.selected]
     local art_x = list_right + 5
@@ -198,10 +206,15 @@ local function draw_player(ctx, state, slot, value, x, y, w, h)
         text(ctx, "No preview", art_x+3, top+5, art_w-6, 0xa5b8d7)
     end
     if not compact then
-        text(ctx, "DAT moves: unverified | * situational", x+9, y+43, w-18, 0xadc5eb)
+        text(ctx, "Entry MP | red: low MP | * situational", x+9, y+43, w-18, 0xadc5eb)
     end
     local note = string.format("UP/DOWN: %d/%d", player.selected, #player.moves)
-    if selected.frame then note = note .. " | Frame " .. selected.frame end
+    if selected.frame then
+        note = note .. " | Frame " .. selected.frame
+        if selected.hp_cost and selected.hp_cost ~= 0 then
+            note = note .. " | HP " .. selected.hp_cost
+        end
+    end
     text(ctx, note, x+9, y+h-19, w-18, 0xb6c9e8)
 end
 
