@@ -25,4 +25,25 @@ assert(moves[2].field=="Fj" and moves[2].frame==240 and moves[2].common)
 assert(moves[3].field=="ja" and moves[3].frame==300 and moves[3].common)
 assert(moves[4].frame==236 and not moves[4].common)
 assert(#control.describe_moves({frames={}})==0)
-print("pause move discovery fixture passed")
+local function fighter(mp, hp)
+    return {record={frames={[235]={mp=1040}}}, frame=0, mp=mp, hp=hp,
+        human=true, hp_spent=0, mp_spent=0}
+end
+local match = {running=true, frame_number=100}
+local v = fighter(39, 100)
+control.enter_frame(match, v, 235, true)
+assert(v.frame==0 and v.mp==39 and v.low_mp_until==124)
+v = fighter(40,100)
+control.enter_frame(match,v,235,true)
+assert(v.frame==235 and v.mp==0 and v.low_mp_until==nil)
+v = fighter(39,100)
+control.enter_frame(match,v,235)
+assert(v.low_mp_until==nil, "normal inputs must not pulse")
+v = fighter(39,10)
+control.enter_frame(match,v,235,true)
+assert(v.low_mp_until==nil, "do not attribute HP failure solely to MP")
+v = fighter(39,100)
+v.human=false
+control.enter_frame(match,v,235,true)
+assert(v.low_mp_until==nil, "CPU actions must not pulse")
+print("pause move discovery and low MP feedback fixture passed")

@@ -35,7 +35,7 @@ local function clear_presses(value)
     for _, field in ipairs(press_fields) do value[field] = 0 end
 end
 
-function control.enter_frame(match, value, target)
+function control.enter_frame(match, value, target, recognized_combo)
     local turn = false
     if target < 0 then
         target = -target
@@ -60,6 +60,11 @@ function control.enter_frame(match, value, target)
         value.frame = target
         if turn then value.facing = 1 - value.facing end
         clear_presses(value)
+    elseif recognized_combo and value.human and value.mp < mp_cost
+        and value.hp > hp_cost then
+        -- Presentation-only feedback: the recognizer found a valid target,
+        -- and insufficient MP alone prevented entering that frame.
+        value.low_mp_until = (match.frame_number or 0) + 24
     end
 end
 
@@ -194,7 +199,7 @@ local function recognize(match, value, index)
                 return
             end
             if target ~= 0 and value.transform == -1 and value.weapon ~= record_kinds.heavy_item then
-                control.enter_frame(match, value, target)
+                control.enter_frame(match, value, target, true)
                 value.sequences[index] = sequence_idle
                 return
             end
@@ -204,7 +209,7 @@ local function recognize(match, value, index)
                 return
             end
         elseif target ~= 0 and value.weapon ~= record_kinds.heavy_item then
-            control.enter_frame(match, value, target)
+            control.enter_frame(match, value, target, true)
             if spec[6] then value.facing = spec[6] end
             value.sequences[index] = sequence_idle
             return

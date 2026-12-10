@@ -307,6 +307,18 @@ local function draw_status(context, state)
                 end
                 bar(10, 124, 36)
                 bar(0, math.floor(value.mp * 31 / 125), 36)
+                -- Two smooth pulses, only when a recognized combo was rejected for MP.
+                local remaining = (value.low_mp_until or 0) - state.frame_number
+                if value.human and not state.replay and not state.paused and remaining > 0 then
+                    local phase = (24 - remaining) / 24
+                    local alpha = math.floor(75 + 155 * (0.5 - 0.5 * math.cos(phase * 4 * math.pi)))
+                    local x, y = column + 57, row + 36
+                    context.fill(x - 2, y - 2, 128, 2, 255, 67, 67, alpha)
+                    context.fill(x - 2, y + 10, 128, 2, 255, 67, 67, alpha)
+                    context.fill(x - 2, y, 2, 10, 255, 67, 67, alpha)
+                    context.fill(x + 124, y, 2, 10, 255, 67, 67, alpha)
+                    context.fill(x, y, 124, 10, 255, 50, 65, math.floor(alpha / 4))
+                end
             end
             glyphs(context, label_font(value.team), string.char(254), column + 5, row, 8)
         end

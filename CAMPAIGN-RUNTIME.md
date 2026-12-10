@@ -1,0 +1,17 @@
+# Campaign runtime design (authoring contract, not yet playable)
+
+The first authored campaign is `campaigns/the-shattered-seal.json`. Its classic fighter IDs are taken from base/game/constants.lua and must still be resolved against the installed Ultimate catalog. Map selectors are intentionally unresolved until MAP-CATALOG.json exists. No fictional map IDs or power ranks are asserted.
+
+## Runtime requirements
+
+- Replace the Demo title menu entry with Campaigns for local play only. Preserve original Stage mode and network/replay behavior.
+- Use a campaign state machine with explicit states: menu, select players, chapter intro, battle wave, chapter outro, defeat choice, completion. Each transition is authored; gameplay does not run during dialogue.
+- Resolve each character by exact catalog ID and confirm its name, and each map by asset hash plus row and ID. Reject unresolved/ambiguous maps and missing resources with an explanation before starting. Authoring hints are not executable map references.
+- Reuse the real match and stage engines. Custom stage data must be scoped to the campaign run; never mutate the cached stock stage table. Validate wave sizes, HP and spawn bounds; solo/co-op counts are explicit.
+- Dialog renderer: original fighter portrait and name, bottom panel, typewriter reveal, short slide/fade animation, speaker emphasis. Confirm reveals the rest of the current line first, then advances; held buttons must not skip lines. Skip requires confirmation. Dialogue lines and event placement are data-driven, not hardcoded in combat scripts. Handle long text and absent portraits safely. Use English first to match bitmap font limitations.
+- A defeat is all human players down (one in solo). Offer Retry chapter / Restart campaign / Return to campaigns. Retry reconstructs the checkpoint with the initial chapter roster and full chapter starting state; it does not replay earlier chapters. Restart campaign requires confirmation and resets chapter to 1. Preserve completed chapters and chosen fighters in isolated DEV settings using a versioned campaign save section. Save only after validated transitions. Do not write on every frame.
+- Campaign pause restart returns to the chapter checkpoint, never accidentally to a normal Stage or VS menu. Disable unsupported replay/recording or provide a tested format before enabling.
+- No network calls or AI runtime on the Pi. AI authors the data outside the game. Treat campaign JSON as data, not executable code.
+
+## QA gates
+Validate all actor and map references against the pinned catalogs, verify every wave in solo and co-op, test each dialogue transition and animation, defeat/retry/restart, save/resume, and controller input latching. Keep this feature separate from the production port. Current draft is not wired into the game; do not expose it as a playable menu entry yet.

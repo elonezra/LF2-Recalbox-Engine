@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "id": "the-shattered-seal",
+  "title": "The Shattered Seal",
+  "status": "authoring_draft_requires_catalog_and_runtime",
+  "language": "en",
+  "players": {
+    "min": 1,
+    "max": 2,
+    "selection": "any_enabled_fighter"
+  },
+  "estimated_minutes": 35,
+  "premise": "A seal that kept Julian's army imprisoned has shattered. Firen and Freeze each possess half of the key, but neither knows that the other has been framed.",
+  "checkpoint": {
+    "default": "chapter_start",
+    "on_party_defeat": [
+      "retry_chapter",
+      "restart_campaign",
+      "return_to_campaign_menu"
+    ],
+    "checkpoint_on": "chapter_enter",
+    "single_player_loss": "party_defeat",
+    "coop_loss": "all_human_players_defeated",
+    "restore": "initial chapter roster and resources; no partial enemy wave progress",
+    "confirmation_required": [
+      "restart_campaign",
+      "return_to_campaign_menu"
+    ],
+    "persistent_progress": "completed chapters and selected fighters; isolated DEV saves"
+  },
+  "dialogue": {
+    "portrait_source": "fighter_catalog",
+    "style": "typewriter",
+    "advance": "confirm",
+    "first_confirm": "reveal_complete_line",
+    "second_confirm": "next_line",
+    "skip": "hold_cancel_with_confirmation",
+    "pause_combat": true,
+    "animation": [
+      "portrait_slide_in",
+      "box_fade_in",
+      "speaker_highlight",
+      "typewriter_text",
+      "box_fade_out"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "01",
+      "title": "The Silent Village",
+      "map": {
+        "category_hints": [
+          "city",
+          "forest"
+        ],
+        "preferred_name": null,
+        "resolved_row": null,
+        "resolved_id": null
+      },
+      "objective": "Rescue John and clear the raiders.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "You came just in time. The seal beneath the old fortress has broken."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Who did this?"
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "Someone left a trail of ice. But it is too obvious. Find Freeze before the hunters do."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 3,
+              "coop": 5
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 3
+            }
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "Take this seal fragment. It is cold, but it burns. Follow the mountain road."
+        }
+      ],
+      "next": "02"
+    },
+    {
+      "id": "02",
+      "title": "The Frozen Witness",
+      "map": {
+        "category_hints": [
+          "snow_ice",
+          "mountain"
+        ],
+        "resolved_row": null,
+        "resolved_id": null
+      },
+      "objective": "Reach Freeze and survive the ambush.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "They say I broke the seal. Look at this blade. It has Julian's mark."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Then someone wants us fighting each other."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 1,
+              "coop": 2
+            }
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 4
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "Firen has the other half. Do not let him destroy it."
+        }
+      ],
+      "next": "03"
+    },
+    {
+      "id": "03",
+      "title": "A Trial by Fire",
+      "map": {
+        "category_hints": [
+          "desert",
+          "mountain",
+          "fortress"
+        ],
+        "resolved_row": null,
+        "resolved_id": null
+      },
+      "objective": "Defeat the mercenaries before the second fragment is lost.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "Freeze sent you? He stole my brother's trust. Why should I listen?"
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "Because Julian is counting on us to fight."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "Then we fight his army. Not each other."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 2,
+              "coop": 3
+            }
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 38,
+              "name": "Bat",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 1,
+              "coop": 2
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "The fragments are reacting. Julian is already inside the fortress."
+        }
+      ],
+      "next": "04"
+    },
+    {
+      "id": "04",
+      "title": "The Broken Gate",
+      "map": {
+        "category_hints": [
+          "fortress",
+          "interior"
+        ],
+        "resolved_row": null,
+        "resolved_id": null
+      },
+      "objective": "Break through the elite guard and enter the fortress.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 6,
+            "name": "Louis"
+          },
+          "text": "The gate will not hold for long. I will cover the road. You must reach the throne."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Keep the others safe. We will end this."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 3,
+              "coop": 5
+            },
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 2,
+              "coop": 3
+            }
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 38,
+              "name": "Bat",
+              "solo": 1,
+              "coop": 1
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 52,
+            "name": "Julian"
+          },
+          "text": "Bring the fragments to me. I have waited a very long time."
+        }
+      ],
+      "next": "05"
+    },
+    {
+      "id": "05",
+      "title": "The Last Seal",
+      "map": {
+        "category_hints": [
+          "fortress",
+          "interior",
+          "arena"
+        ],
+        "resolved_row": null,
+        "resolved_id": null
+      },
+      "objective": "Defeat Julian and restore the seal.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 52,
+            "name": "Julian"
+          },
+          "text": "You thought you were restoring the seal. Every fragment you carried has brought my power back."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Then we will take it from you."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 2,
+              "coop": 3
+            }
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 52,
+              "name": "Julian",
+              "solo": 1,
+              "coop": 1
+            }
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "The seal is whole again. But its mark has changed."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "Julian was not the one who made it."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "Then our next fight is still waiting."
+        }
+      ],
+      "next": null
+    }
+  ]
+}
