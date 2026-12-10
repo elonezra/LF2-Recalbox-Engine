@@ -70,6 +70,8 @@ function screen.snapshot(state, snapshot)
             entry.pic_offset, entry.weapon, entry.team = value.pic_offset, value.weapon, value.team
             entry.hp, entry.max_hp, entry.human = value.hp, value.max_hp, value.human
             entry.lives = value.lives
+            entry.revive_target=value.revive_target
+            entry.revived=value.revive_flash_until and value.revive_flash_until>state.frame_number
             advance_sparks(value.sparks, entry.sparks)
             order[count] = entry
         end
@@ -294,6 +296,16 @@ local function draw_item(context, stage, view, entry, bounds, lighting)
         local offset = entry.facing == constants.facings.right and frame.bpoint.x - frame.center_x or frame.center_x - frame.bpoint.x
         context.sprite("pe/bars", {0, 20, 1, 3}, offset + entry.draw_offset + entry.x - camera + shake,
             frame.bpoint.y - frame.center_y + entry.z + entry.y, false)
+    end
+    if entry.revive_target~=nil then
+        local x=entry.x-camera
+        local y=entry.z+entry.y-34
+        context.fill(x-7,y,15,15,13,75,44,230)
+        context.fill(x-2,y+2,5,11,111,255,171)
+        context.fill(x-5,y+5,11,5,111,255,171)
+        font.gdi(context,"REVIVE P"..(entry.revive_target+1),x,y-16,0x8affb7,nil,"center")
+    elseif entry.revived then
+        font.gdi(context,"REVIVED!",entry.x-camera,entry.z-68,0x8affb7,nil,"center")
     end
     if entry.lives > 1 then
         -- Remaining lives ("x2"; two digits at most) above the head, in the default font, unclamped.

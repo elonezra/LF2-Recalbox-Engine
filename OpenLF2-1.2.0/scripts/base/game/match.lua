@@ -33,6 +33,7 @@ local ai = require("base/game/ai")
 local objects = require("base/game/objects")
 local grab = require("base/game/grab")
 local weapons = require("base/game/weapons")
+local revive = require("base/game/revive")
 local frame_rules = require("base/game/frame_rules")
 local sounds = require("base/game/sounds")
 local stage = require("base/game/stage")
@@ -86,6 +87,9 @@ function match.create(options)
         state.stage_run = stage.create(options.stage_level)
         state.stage_run.custom = options.campaign_stage
     end
+    -- Legacy .lfr files have no revival feature flag: preserve replay compatibility.
+    state.revive_enabled=options.mode==mode_stage and not options.replay and not options.network
+        and not options.demo and not options.record
     if options.mode == mode_battle then state.battle_run = battle.create(options.battle) end
     state.stage = stage_description(options.backgrounds, row)
     state.view = background.create_state(state.stage)
@@ -819,6 +823,7 @@ function match.step(state, held)
     grab.place_victims(state)
     weapons.check_holders(state)
     weapons.carry(state)
+    revive.update(state)
     camera.step(state)
     -- The original draws here, before the impulses and the frame advance.
     if state.capture then state.last_snapshot = state.capture(state) end

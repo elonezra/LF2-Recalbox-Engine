@@ -781,6 +781,7 @@ end
 
 -- Itr kind 2: picking up enters frame 115 (light, drinks) or 116 (heavy).
 local function pick_up(attacker, victim, v, p)
+    if victim.revive_target~=nil and (not attacker.human or attacker.hp<=0 or attacker.team~=victim.team) then return end
     local kind = victim.record.kind
     if kind == record_kinds.light_item then
         attacker.frame = character_frames.picking_light
@@ -810,6 +811,7 @@ end
 
 -- Itr kind 7 (e.g. rolling over a weapon): picks it up without changing frames.
 local function grab_weapon(attacker, victim, v, p)
+    if victim.revive_target~=nil and (not attacker.human or attacker.hp<=0 or attacker.team~=victim.team) then return end
     link_weapon(attacker, victim, v, p, record_kinds.light_item)
     attacker.weapon = light_code(victim)
     victim.weapon = -record_kinds.light_item

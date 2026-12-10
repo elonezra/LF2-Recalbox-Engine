@@ -384,6 +384,14 @@ function flow.diagnostics(state)
             end
         end
         out[#out+1]="fighters="..table.concat(players,",")
+        if current.revival then
+            local flags={}
+            for slot=0,3 do
+                if current.revival.used[slot] then flags[#flags+1]="P"..(slot+1)..":used"
+                elseif current.revival.pending[slot] then flags[#flags+1]="P"..(slot+1)..":pending" end
+            end
+            out[#out+1]="revive="..table.concat(flags,",")
+        end
     end
     return table.concat(out," ")
 end

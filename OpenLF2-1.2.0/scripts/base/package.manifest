@@ -40,6 +40,7 @@ module=game/ai|game/ai.lua
 module=game/objects|game/objects.lua
 module=game/grab|game/grab.lua
 module=game/weapons|game/weapons.lua
+module=game/revive|game/revive.lua
 module=game/frame_rules|game/frame_rules.lua
 module=game/sounds|game/sounds.lua
 module=game/rumble|game/rumble.lua
