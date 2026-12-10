@@ -61,7 +61,7 @@ function dialogue.draw(state, ctx)
     if state.done then return end
     local line = state.lines[state.index]
     local progress = math.min(1,state.age/8)
-    local y = 386 + math.floor(34*(1-progress))
+    local y = 376 + math.floor(20*(1-progress))
     local alpha = math.floor(235*progress)
     ctx.fill(12,y,770,148,8,20,43,alpha)
     ctx.fill(12,y,770,2,110,167,224,math.floor(255*progress))

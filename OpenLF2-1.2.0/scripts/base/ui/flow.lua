@@ -20,6 +20,7 @@ local touch_gamepad = require("base/ui/touch_gamepad")
 local quit_dialog = require("base/ui/quit_dialog")
 local flow = {}
 local function screen_module(name)
+    if name == "campaigns" then return require("base/ui/campaign_screen") end
     if name == "characters" then return require("base/ui/character_select") end
     if name == "backgrounds" then return require("base/ui/background_preview") end
     if name == "match" then return require("base/ui/match_screen") end
@@ -177,6 +178,31 @@ local function route(state, input, context)
         state.active = "launch"
         state.session = nil
         controls.replace_names(nil)
+    elseif requested == "campaigns" and not state.session then
+        state.campaigns = require("base/ui/campaign_screen").create()
+        state.active = "campaigns"
+        state.wait_release = true
+    elseif requested == "campaign_battle" and state.active == "campaigns" then
+        local campaign_screen = require("base/ui/campaign_screen")
+        local ok, options = pcall(campaign_screen.match_options, state.campaigns)
+        if not ok then campaign_screen.fail(state.campaigns, "Cannot start campaign battle")
+        else
+            local made, battle_screen = pcall(require("base/ui/match_screen").create, options)
+            if made then
+                speed.fast = false
+                state.match = battle_screen
+                state.active = "match"
+            else campaign_screen.fail(state.campaigns, "Cannot load campaign battle assets") end
+        end
+        state.wait_release = true
+    elseif (requested == "campaign_victory" or requested == "campaign_defeat" or
+            requested == "campaign_abandon") and state.active == "match" and state.campaigns then
+        speed.fast = false
+        music.play("bgm/main.wma")
+        require("base/ui/campaign_screen").battle_result(state.campaigns, requested)
+        state.match = nil
+        state.active = "campaigns"
+        state.wait_release = true
     elseif requested == "versus" or requested == "stage" or requested == "battle" then
         -- The previous visit's state carries the values the original keeps in globals.
         state.characters = require("base/ui/character_select").create({mode = requested,

@@ -75,19 +75,29 @@ function match.create(options)
     local count = #options.backgrounds
     if options.mode == mode_stage then
         -- Stage mode: levels 0, 10 ... 50 use background rows 1 to 6; encounters are pending.
-        row = math.floor(options.stage_level / 10) + 1
+        row = options.campaign_stage and options.background or (math.floor(options.stage_level / 10) + 1)
     elseif row == constants.background_rows.random then
         -- Random background: the last two rows are excluded and the third-last means row 99.
         row = engine.random(count)
     end
     state.background_row = row
     state.stage_bound, state.camera_limit = 0, 0
-    if options.mode == mode_stage then state.stage_run = stage.create(options.stage_level) end
+    if options.mode == mode_stage then
+        state.stage_run = stage.create(options.stage_level)
+        state.stage_run.custom = options.campaign_stage
+    end
     if options.mode == mode_battle then state.battle_run = battle.create(options.battle) end
     state.stage = stage_description(options.backgrounds, row)
     state.view = background.create_state(state.stage)
     local width = state.stage.width or constants.screen.width
     local near, far = state.stage.zboundary[1] or 0, state.stage.zboundary[2] or 0
+    if state.stage_run and state.stage_run.custom then
+        assert(width >= constants.screen.width and far > near, "invalid campaign map")
+        for _, phase in pairs(state.stage_run.custom.phases) do
+            phase.bound = width
+            for _, entry in ipairs(phase.entries) do entry.x = math.max(160, math.min(width-160, 480)) end
+        end
+    end
     if options.demo then create_demo(state, options, width, near, far) end
     if options.replay then create_replay(state, options.replay) end
     for slot = 0, 7 do

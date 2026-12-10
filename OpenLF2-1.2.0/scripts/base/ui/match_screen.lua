@@ -112,7 +112,17 @@ function screen.update(state, held, context)
             end
         end
     end
-    if result == "finished" then
+    local run = state.match.stage_run
+    if run and run.custom then
+        local alive = false
+        for slot = 0, 3 do
+            local value = state.match.items[slot]
+            if value and value.human and value.hp > 0 then alive = true end
+        end
+        if result == "finished" then context.action("campaign_abandon"); return end
+        if not alive then context.action("campaign_defeat"); return end
+        if run.result == 1 then context.action("campaign_victory"); return end
+    elseif result == "finished" then
         context.action("round_over")
         return
     end

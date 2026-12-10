@@ -30,7 +30,7 @@ function campaign.validate(definition, maps, fighters)
         if type(lines) ~= "table" or #lines > 100 then return false end
         for _, line in ipairs(lines) do
             if not actor(line.speaker) or type(line.text) ~= "string"
-                or #line.text == 0 or #line.text > 1024 then return false end
+                or #line.text == 0 or #line.text > 240 then return false end
         end
         return true
     end
@@ -88,7 +88,7 @@ function campaign.create(validated, fighter_ids, saved)
     local session = {definition=validated.definition, fighters=roster}
     local start = 1
     if saved ~= nil then
-        if saved.version ~= 1 or saved.campaign ~= validated.definition.id
+        if type(saved) ~= "table" or saved.version ~= 1 or saved.campaign ~= validated.definition.id
             or not integer(saved.chapter) or not validated.definition.chapters[saved.chapter]
             or type(saved.fighters) ~= "table" or #saved.fighters ~= #roster then
             return reject("Invalid campaign checkpoint")

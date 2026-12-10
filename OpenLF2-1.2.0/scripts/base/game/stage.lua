@@ -53,7 +53,9 @@ local function stage_list()
 end
 
 local empty_phase = {bound = -1, music = "", when_clear_goto_phase = -1, entry_count = 0, entries = {}}
-local function stage_data(run) return stage_list()[run.id] or {phase_count = -1, phases = {}} end
+local function stage_data(run)
+    return run.custom or stage_list()[run.id] or {phase_count = -1, phases = {}}
+end
 local function phase_data(run, index) return stage_data(run).phases[index] or empty_phase end
 
 function stage.create(level)
@@ -262,7 +264,7 @@ function stage.update(state, run)
         end
         return display
     end
-    if run.phase == -1 and run.id % 10 == 0 then random_index = -1 end
+    if not run.custom and run.phase == -1 and run.id % 10 == 0 then random_index = -1 end
     local data = stage_data(run)
     local phase = run.phase
     if (phase < data.phase_count - 1 or (phase > -1 and phase_data(run, phase).when_clear_goto_phase ~= -1))
@@ -372,7 +374,7 @@ function stage.update(state, run)
         if run.shutter ~= 0 then
             target = "shutter_out"
         else
-            local next_exists = stage_list()[run.id + 1] ~= nil
+            local next_exists = not run.custom and stage_list()[run.id + 1] ~= nil
             if run.id % 10 ~= 9 and next_exists then
                 local bound = phase_data(run, run.phase).bound
                 local all_done = true
@@ -447,7 +449,10 @@ function stage.status(state, run, display)
             end
         end
     end
-    if run.id < constants.stage_levels.survival_start then
+    if run.custom then
+        display[#display + 1] = {"text", string.format("WAVE %d/%d", math.max(1,run.phase+1),
+            run.custom.phase_count), 350, 110, 0xc8c8c8}
+    elseif run.id < constants.stage_levels.survival_start then
         display[#display + 1] = {"text", string.format("%s %d-%d", i18n.tr("STAGE"), cdiv(run.id, 10) + 1, run.id % 10 + 1),
             360, 110, 0xc8c8c8}
     elseif run.survival >= 0 then

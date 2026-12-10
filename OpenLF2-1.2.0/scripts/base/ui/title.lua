@@ -52,7 +52,11 @@ function title.update(state, held, context)
     end
     if input:find("c", 1, true) then
         if state.selection < constants.title_entries.quit then sounds.direct(state, "ok") end
-        context.action(destinations[state.selection + 1])
+        local destination = destinations[state.selection + 1]
+        if destination == "demo" and not state.replay_disabled then destination = "campaigns" end
+        context.action(destination)
+    elseif input == "b" or input == "f" then
+        if not state.replay_disabled then context.action("launch") end
     end
     for _, sound in ipairs(sounds.flush(state)) do context.sound(sound.resource, sound.volume, sound.pan) end
     -- The key list counts down while shown; a click on the menu area shows it for 450 frames.
@@ -74,6 +78,12 @@ function title.draw(state, context)
     context.sprite(menu_sheet, replay, 257, 366 + offset, true)
     local frame = highlighted[state.selection + 1]
     context.sprite(menu_sheet, frame, frame[5], frame[6] + offset, false)
+    if not state.replay_disabled then
+        local active = state.selection == 5
+        context.fill(244, 338 + offset, 305, 25, active and 35 or 14, active and 75 or 32, active and 135 or 75)
+        font.draw(context, "CAMPAIGNS", 397, 342 + offset, nil, nil, "center")
+        font.draw(context, "Attack: select   Jump / Defend: back", 397, 460 + offset, nil, nil, "center")
+    end
     if state.showing_keys then
         context.sprite("pe/menu_clip5", {0, 389, 530, 200}, 5, 0x27, true)
         local settings = controls.current()
