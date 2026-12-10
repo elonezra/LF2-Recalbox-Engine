@@ -1,0 +1,2374 @@
+{
+  "schema_version": 1,
+  "assets_sha256": "7058bc0e64e30df73025e63ebfdaadaafaf14b7ded632251d6fadb1a8e12d588",
+  "count": 139,
+  "metadata_read_count": 139,
+  "note": "Category hints are inferred from names/paths, not images. Missing ZIP entries may be available through the stock installer fallback.",
+  "maps": [
+    {
+      "row": 1,
+      "id": 4,
+      "path": "bg/sys/hkc/bg.dat",
+      "name": "HK Coliseum",
+      "width_px": 794,
+      "zboundary": [
+        316,
+        442
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 2,
+      "id": 2,
+      "path": "bg/sys/lf/bg.dat",
+      "name": "Lion Forest",
+      "width_px": 3200,
+      "zboundary": [
+        365,
+        505
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 3,
+      "id": 3,
+      "path": "bg/sys/sp/bg.dat",
+      "name": "Stanley Prison",
+      "width_px": 2400,
+      "zboundary": [
+        292,
+        495
+      ],
+      "layer_count": 13,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 4,
+      "id": 5,
+      "path": "bg/sys/gw/bg.dat",
+      "name": "The Great Wall",
+      "width_px": 2400,
+      "zboundary": [
+        326,
+        477
+      ],
+      "layer_count": 7,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 5,
+      "id": 6,
+      "path": "bg/sys/qi/bg.dat",
+      "name": "Queen's Island",
+      "width_px": 2400,
+      "zboundary": [
+        300,
+        510
+      ],
+      "layer_count": 15,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 6,
+      "id": 7,
+      "path": "bg/sys/ft/bg.dat",
+      "name": "Forbidden Tower",
+      "width_px": 2400,
+      "zboundary": [
+        289,
+        510
+      ],
+      "layer_count": 25,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 7,
+      "id": 8,
+      "path": "bg/sys/bc/bg.dat",
+      "name": "Brokeback Clif",
+      "width_px": 1500,
+      "zboundary": [
+        300,
+        510
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 8,
+      "id": 1,
+      "path": "bg/sys/cuhk/bg.dat",
+      "name": "CUHK",
+      "width_px": 1600,
+      "zboundary": [
+        420,
+        510
+      ],
+      "layer_count": 22,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 9,
+      "id": 0,
+      "path": "bg/sys/thv/bg.dat",
+      "name": "Tai Hom Village",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        490
+      ],
+      "layer_count": 19,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 10,
+      "id": 9,
+      "path": "bg/sys/lor/bg.dat",
+      "name": "Lee On Road",
+      "width_px": 2400,
+      "zboundary": [
+        350,
+        470
+      ],
+      "layer_count": 14,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 11,
+      "id": 14,
+      "path": "bg/sys/dck/bg.dat",
+      "name": "Deck",
+      "width_px": 2400,
+      "zboundary": [
+        382,
+        505
+      ],
+      "layer_count": 22,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 12,
+      "id": 10,
+      "path": "bg/template/1/bg.dat",
+      "name": "Template1",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 13,
+      "id": 11,
+      "path": "bg/template/2/bg.dat",
+      "name": "Template2",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 14,
+      "id": 12,
+      "path": "bg/template/3/bg.dat",
+      "name": "Template3",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 15,
+      "id": 1000,
+      "path": "bg/e/014/bg.dat",
+      "name": "HF Coliseum",
+      "width_px": 1018,
+      "zboundary": [
+        351,
+        470
+      ],
+      "layer_count": 26,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 16,
+      "id": 1001,
+      "path": "bg/e/015/bg.dat",
+      "name": "Natura Shrine",
+      "width_px": 1600,
+      "zboundary": [
+        430,
+        505
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 17,
+      "id": 1002,
+      "path": "bg/e/016/bg.dat",
+      "name": "Waterfall early",
+      "width_px": 1208,
+      "zboundary": [
+        450,
+        510
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 18,
+      "id": 1003,
+      "path": "bg/e/017/bg.dat",
+      "name": "Waterfall dusk",
+      "width_px": 1217,
+      "zboundary": [
+        466,
+        510
+      ],
+      "layer_count": 5,
+      "category_hints": [
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 19,
+      "id": 1004,
+      "path": "bg/e/018/bg.dat",
+      "name": "Night Scenery",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 20,
+      "id": 1005,
+      "path": "bg/e/019/bg.dat",
+      "name": "Lee On Roa-dusk",
+      "width_px": 2400,
+      "zboundary": [
+        350,
+        470
+      ],
+      "layer_count": 15,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 21,
+      "id": 1006,
+      "path": "bg/e/020/bg.dat",
+      "name": "Lee On Retro-ad",
+      "width_px": 2400,
+      "zboundary": [
+        350,
+        470
+      ],
+      "layer_count": 20,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 22,
+      "id": 1007,
+      "path": "bg/e/021/bg.dat",
+      "name": "Silicium Highland",
+      "width_px": 3200,
+      "zboundary": [
+        337,
+        505
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 23,
+      "id": 1008,
+      "path": "bg/e/022/bg.dat",
+      "name": "Stone Bridge",
+      "width_px": 2500,
+      "zboundary": [
+        287,
+        363
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 24,
+      "id": 1009,
+      "path": "bg/e/023/bg.dat",
+      "name": "Spirit Trail",
+      "width_px": 1500,
+      "zboundary": [
+        386,
+        511
+      ],
+      "layer_count": 11,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 25,
+      "id": 1010,
+      "path": "bg/e/024/bg.dat",
+      "name": "Sky",
+      "width_px": 2018,
+      "zboundary": [
+        429,
+        510
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 26,
+      "id": 1011,
+      "path": "bg/e/025/bg.dat",
+      "name": "Grassic",
+      "width_px": 933,
+      "zboundary": [
+        390,
+        510
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 27,
+      "id": 1012,
+      "path": "bg/e/026/bg.dat",
+      "name": "Grassic night",
+      "width_px": 920,
+      "zboundary": [
+        410,
+        510
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 28,
+      "id": 1013,
+      "path": "bg/e/027/bg.dat",
+      "name": "C. Exam Arena",
+      "width_px": 2200,
+      "zboundary": [
+        410,
+        510
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "arena"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 29,
+      "id": 1014,
+      "path": "bg/e/028/bg.dat",
+      "name": "Thetismoon",
+      "width_px": 805,
+      "zboundary": [
+        420,
+        496
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 30,
+      "id": 1015,
+      "path": "bg/e/029/bg.dat",
+      "name": "Dragon Statues",
+      "width_px": 960,
+      "zboundary": [
+        445,
+        510
+      ],
+      "layer_count": 20,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 31,
+      "id": 1016,
+      "path": "bg/e/030/bg.dat",
+      "name": "Dojo(LFO)",
+      "width_px": 1018,
+      "zboundary": [
+        307,
+        510
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "arena"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 32,
+      "id": 1017,
+      "path": "bg/e/031/bg.dat",
+      "name": "Campus",
+      "width_px": 1092,
+      "zboundary": [
+        420,
+        510
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 33,
+      "id": 1018,
+      "path": "bg/e/032/bg.dat",
+      "name": "In front of school",
+      "width_px": 2400,
+      "zboundary": [
+        390,
+        510
+      ],
+      "layer_count": 5,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 34,
+      "id": 1019,
+      "path": "bg/e/033/bg.dat",
+      "name": "Cupula",
+      "width_px": 1018,
+      "zboundary": [
+        303,
+        510
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 35,
+      "id": 1020,
+      "path": "bg/e/034/bg.dat",
+      "name": "Beach(Litoral)",
+      "width_px": 1650,
+      "zboundary": [
+        420,
+        510
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 36,
+      "id": 1021,
+      "path": "bg/e/035/bg.dat",
+      "name": "Home",
+      "width_px": 1017,
+      "zboundary": [
+        310,
+        510
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 37,
+      "id": 1022,
+      "path": "bg/e/036/bg.dat",
+      "name": "Miasto",
+      "width_px": 2400,
+      "zboundary": [
+        200,
+        496
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 38,
+      "id": 1023,
+      "path": "bg/e/037/bg.dat",
+      "name": "Aztecs Cascata",
+      "width_px": 1467,
+      "zboundary": [
+        452,
+        510
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 39,
+      "id": 1024,
+      "path": "bg/e/038/bg.dat",
+      "name": "Cidade Proibida",
+      "width_px": 1018,
+      "zboundary": [
+        355,
+        510
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 40,
+      "id": 1025,
+      "path": "bg/e/039/bg.dat",
+      "name": "Gas Station",
+      "width_px": 2033,
+      "zboundary": [
+        435,
+        510
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 41,
+      "id": 1026,
+      "path": "bg/e/040/bg.dat",
+      "name": "Port",
+      "width_px": 1406,
+      "zboundary": [
+        460,
+        510
+      ],
+      "layer_count": 7,
+      "category_hints": [
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 42,
+      "id": 1027,
+      "path": "bg/e/041/bg.dat",
+      "name": "Mount Marti",
+      "width_px": 1500,
+      "zboundary": [
+        300,
+        510
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 43,
+      "id": 1028,
+      "path": "bg/e/042/bg.dat",
+      "name": "Dark Lord Altare",
+      "width_px": 1310,
+      "zboundary": [
+        461,
+        510
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 44,
+      "id": 1029,
+      "path": "bg/e/043/bg.dat",
+      "name": "FT's Throne Hall",
+      "width_px": 1997,
+      "zboundary": [
+        389,
+        501
+      ],
+      "layer_count": 27,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 45,
+      "id": 1030,
+      "path": "bg/e/044/bg.dat",
+      "name": "QI's EmptyThrone",
+      "width_px": 1444,
+      "zboundary": [
+        390,
+        510
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 46,
+      "id": 1031,
+      "path": "bg/e/045/bg.dat",
+      "name": "Magma's Vulcao",
+      "width_px": 1218,
+      "zboundary": [
+        457,
+        495
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 47,
+      "id": 1032,
+      "path": "bg/e/046/bg.dat",
+      "name": "Golden Loong K.",
+      "width_px": 986,
+      "zboundary": [
+        350,
+        510
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 48,
+      "id": 1033,
+      "path": "bg/e/047/bg.dat",
+      "name": "Owlcity Sauce",
+      "width_px": 2400,
+      "zboundary": [
+        326,
+        477
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 49,
+      "id": 1034,
+      "path": "bg/e/048/bg.dat",
+      "name": "Recanto ao Monte",
+      "width_px": 794,
+      "zboundary": [
+        356,
+        510
+      ],
+      "layer_count": 4,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 50,
+      "id": 1035,
+      "path": "bg/e/049/bg.dat",
+      "name": "Vincent's Utopia",
+      "width_px": 1600,
+      "zboundary": [
+        420,
+        510
+      ],
+      "layer_count": 23,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 51,
+      "id": 1036,
+      "path": "bg/e/050/bg.dat",
+      "name": "Opal Street",
+      "width_px": 1333,
+      "zboundary": [
+        350,
+        510
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 52,
+      "id": 1037,
+      "path": "bg/e/051/bg.dat",
+      "name": "Taod's Treehole",
+      "width_px": 2400,
+      "zboundary": [
+        400,
+        510
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 53,
+      "id": 1038,
+      "path": "bg/e/052/bg.dat",
+      "name": "Secret Treasure",
+      "width_px": 790,
+      "zboundary": [
+        470,
+        510
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 54,
+      "id": 1039,
+      "path": "bg/e/053/bg.dat",
+      "name": "Arthur's Rosary",
+      "width_px": 1200,
+      "zboundary": [
+        451,
+        510
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 55,
+      "id": 1040,
+      "path": "bg/e/054/bg.dat",
+      "name": "Peach's Castle",
+      "width_px": 794,
+      "zboundary": [
+        315,
+        460
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "fortress"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 56,
+      "id": 1041,
+      "path": "bg/e/055/bg.dat",
+      "name": "Wispy Woods",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 57,
+      "id": 1042,
+      "path": "bg/e/056/bg.dat",
+      "name": "Green Hills",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 58,
+      "id": 1043,
+      "path": "bg/e/057/bg.dat",
+      "name": "Space vessel",
+      "width_px": 2400,
+      "zboundary": [
+        396,
+        503
+      ],
+      "layer_count": 3,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 59,
+      "id": 1044,
+      "path": "bg/e/058/bg.dat",
+      "name": "Deck",
+      "width_px": 2400,
+      "zboundary": [
+        382,
+        532
+      ],
+      "layer_count": 22,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 60,
+      "id": 1045,
+      "path": "bg/e/059/bg.dat",
+      "name": "Broken Road",
+      "width_px": 2400,
+      "zboundary": [
+        350,
+        510
+      ],
+      "layer_count": 13,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 61,
+      "id": 1046,
+      "path": "bg/e/060/bg.dat",
+      "name": "Top Of Tower",
+      "width_px": 3000,
+      "zboundary": [
+        412,
+        529
+      ],
+      "layer_count": 12,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 62,
+      "id": 1047,
+      "path": "bg/e/061/bg.dat",
+      "name": "Apocalyse",
+      "width_px": 1500,
+      "zboundary": [
+        423,
+        532
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 63,
+      "id": 1048,
+      "path": "bg/e/062/bg.dat",
+      "name": "Stone Road",
+      "width_px": 1600,
+      "zboundary": [
+        338,
+        486
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 64,
+      "id": 1049,
+      "path": "bg/e/063/bg.dat",
+      "name": "Gargoyle Hall",
+      "width_px": 794,
+      "zboundary": [
+        362,
+        488
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 65,
+      "id": 1050,
+      "path": "bg/e/064/bg.dat",
+      "name": "School Coliseum",
+      "width_px": 794,
+      "zboundary": [
+        362,
+        488
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 66,
+      "id": 1051,
+      "path": "bg/e/065/bg.dat",
+      "name": "Plain",
+      "width_px": 1000,
+      "zboundary": [
+        374,
+        523
+      ],
+      "layer_count": 7,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 67,
+      "id": 1052,
+      "path": "bg/e/066/bg.dat",
+      "name": "Devil's Hall",
+      "width_px": 2400,
+      "zboundary": [
+        374,
+        518
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 68,
+      "id": 1053,
+      "path": "bg/e/067/bg.dat",
+      "name": "Freaky Lab",
+      "width_px": 805,
+      "zboundary": [
+        408,
+        516
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 69,
+      "id": 1054,
+      "path": "bg/e/068/bg.dat",
+      "name": "Prison Plant",
+      "width_px": 828,
+      "zboundary": [
+        370,
+        517
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 70,
+      "id": 1055,
+      "path": "bg/e/069/bg.dat",
+      "name": "Shuttle Hall",
+      "width_px": 827,
+      "zboundary": [
+        371,
+        518
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 71,
+      "id": 1056,
+      "path": "bg/e/070/bg.dat",
+      "name": "Kame House",
+      "width_px": 1600,
+      "zboundary": [
+        409,
+        533
+      ],
+      "layer_count": 20,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 72,
+      "id": 1057,
+      "path": "bg/e/071/bg.dat",
+      "name": "Dusk Palm Trees",
+      "width_px": 1978,
+      "zboundary": [
+        398,
+        527
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 73,
+      "id": 1058,
+      "path": "bg/e/072/bg.dat",
+      "name": "Black Prison",
+      "width_px": 2800,
+      "zboundary": [
+        343,
+        525
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 74,
+      "id": 1059,
+      "path": "bg/e/073/bg.dat",
+      "name": "Demotivational",
+      "width_px": 1600,
+      "zboundary": [
+        284,
+        455
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 75,
+      "id": 1060,
+      "path": "bg/e/074/bg.dat",
+      "name": "Broken Road R",
+      "width_px": 2400,
+      "zboundary": [
+        350,
+        510
+      ],
+      "layer_count": 17,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 76,
+      "id": 1061,
+      "path": "bg/e/075/bg.dat",
+      "name": "Point 70599",
+      "width_px": 1504,
+      "zboundary": [
+        441,
+        529
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 77,
+      "id": 1062,
+      "path": "bg/e/076/bg.dat",
+      "name": "District",
+      "width_px": 960,
+      "zboundary": [
+        450,
+        525
+      ],
+      "layer_count": 15,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 78,
+      "id": 1063,
+      "path": "bg/e/077/bg.dat",
+      "name": "Sand Country",
+      "width_px": 1020,
+      "zboundary": [
+        375,
+        475
+      ],
+      "layer_count": 27,
+      "category_hints": [
+        "desert"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 79,
+      "id": 1064,
+      "path": "bg/e/078/bg.dat",
+      "name": "Akatsuki Cave",
+      "width_px": 1000,
+      "zboundary": [
+        335,
+        490
+      ],
+      "layer_count": 13,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 80,
+      "id": 1065,
+      "path": "bg/e/079/bg.dat",
+      "name": "Deepest Forest",
+      "width_px": 1100,
+      "zboundary": [
+        350,
+        470
+      ],
+      "layer_count": 24,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 81,
+      "id": 1066,
+      "path": "bg/e/080/bg.dat",
+      "name": "Oro's Hideout",
+      "width_px": 1500,
+      "zboundary": [
+        350,
+        510
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 82,
+      "id": 1067,
+      "path": "bg/e/081/bg.dat",
+      "name": "City of Rain",
+      "width_px": 1050,
+      "zboundary": [
+        430,
+        520
+      ],
+      "layer_count": 17,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 83,
+      "id": 1068,
+      "path": "bg/e/082/bg.dat",
+      "name": "Snow Country",
+      "width_px": 2040,
+      "zboundary": [
+        390,
+        490
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "snow_ice"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 84,
+      "id": 1069,
+      "path": "bg/e/083/bg.dat",
+      "name": "Forest River",
+      "width_px": 1000,
+      "zboundary": [
+        445,
+        525
+      ],
+      "layer_count": 20,
+      "category_hints": [
+        "forest",
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 85,
+      "id": 1070,
+      "path": "bg/e/084/bg.dat",
+      "name": "Forest of Death",
+      "width_px": 2030,
+      "zboundary": [
+        420,
+        505
+      ],
+      "layer_count": 27,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 86,
+      "id": 1071,
+      "path": "bg/e/085/bg.dat",
+      "name": "Arena",
+      "width_px": 950,
+      "zboundary": [
+        420,
+        525
+      ],
+      "layer_count": 25,
+      "category_hints": [
+        "arena"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 87,
+      "id": 1072,
+      "path": "bg/e/086/bg.dat",
+      "name": "Ichiraku Ramen",
+      "width_px": 750,
+      "zboundary": [
+        425,
+        525
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 88,
+      "id": 1073,
+      "path": "bg/e/087/bg.dat",
+      "name": "Hot Springs",
+      "width_px": 810,
+      "zboundary": [
+        465,
+        525
+      ],
+      "layer_count": 21,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 89,
+      "id": 1074,
+      "path": "bg/e/088/bg.dat",
+      "name": "Ninja Academy",
+      "width_px": 1400,
+      "zboundary": [
+        445,
+        495
+      ],
+      "layer_count": 6,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 90,
+      "id": 1075,
+      "path": "bg/e/089/bg.dat",
+      "name": "Castle Roof",
+      "width_px": 800,
+      "zboundary": [
+        435,
+        525
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "fortress"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 91,
+      "id": 1076,
+      "path": "bg/e/090/bg.dat",
+      "name": "Valley of the End",
+      "width_px": 850,
+      "zboundary": [
+        400,
+        420
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 92,
+      "id": 1077,
+      "path": "bg/e/091/bg.dat",
+      "name": "Grassland",
+      "width_px": 1000,
+      "zboundary": [
+        335,
+        485
+      ],
+      "layer_count": 26,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 93,
+      "id": 1078,
+      "path": "bg/e/092/bg.dat",
+      "name": "Mountain Path",
+      "width_px": 1000,
+      "zboundary": [
+        390,
+        505
+      ],
+      "layer_count": 22,
+      "category_hints": [
+        "mountain"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 94,
+      "id": 1079,
+      "path": "bg/e/093/bg.dat",
+      "name": "The Pit",
+      "width_px": 1701,
+      "zboundary": [
+        457,
+        480
+      ],
+      "layer_count": 11,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 95,
+      "id": 1080,
+      "path": "bg/e/094/bg.dat",
+      "name": "The Soul Chamber",
+      "width_px": 1494,
+      "zboundary": [
+        480,
+        510
+      ],
+      "layer_count": 18,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 96,
+      "id": 1081,
+      "path": "bg/e/095/bg.dat",
+      "name": "Scorpion's Lair",
+      "width_px": 1784,
+      "zboundary": [
+        485,
+        509
+      ],
+      "layer_count": 12,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 97,
+      "id": 1082,
+      "path": "bg/e/096/bg.dat",
+      "name": "Living Forest",
+      "width_px": 1830,
+      "zboundary": [
+        456,
+        510
+      ],
+      "layer_count": 25,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 98,
+      "id": 1083,
+      "path": "bg/e/097/bg.dat",
+      "name": "The Subway",
+      "width_px": 1137,
+      "zboundary": [
+        477,
+        510
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 99,
+      "id": 1084,
+      "path": "bg/e/098/bg.dat",
+      "name": "Jade's Desert",
+      "width_px": 2018,
+      "zboundary": [
+        450,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "desert"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 100,
+      "id": 1085,
+      "path": "bg/e/099/bg.dat",
+      "name": "Wasteland",
+      "width_px": 1065,
+      "zboundary": [
+        440,
+        510
+      ],
+      "layer_count": 13,
+      "category_hints": [
+        "desert"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 101,
+      "id": 9999,
+      "path": "bg/e/r/bg.dat",
+      "name": "  Reserved Random Compatibili",
+      "width_px": 794,
+      "zboundary": [
+        316,
+        442
+      ],
+      "layer_count": 0,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 102,
+      "id": 1086,
+      "path": "bg/e/101/bg.dat",
+      "name": "Kombat Tomb",
+      "width_px": 1355,
+      "zboundary": [
+        479,
+        510
+      ],
+      "layer_count": 29,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 103,
+      "id": 1087,
+      "path": "bg/e/102/bg.dat",
+      "name": "Ice Pit",
+      "width_px": 820,
+      "zboundary": [
+        460,
+        510
+      ],
+      "layer_count": 5,
+      "category_hints": [
+        "snow_ice"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 104,
+      "id": 1088,
+      "path": "bg/e/103/bg.dat",
+      "name": "The Armory",
+      "width_px": 1099,
+      "zboundary": [
+        463,
+        511
+      ],
+      "layer_count": 15,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 105,
+      "id": 1089,
+      "path": "bg/e/104/bg.dat",
+      "name": "The Bell Tower",
+      "width_px": 1405,
+      "zboundary": [
+        405,
+        511
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 106,
+      "id": 1090,
+      "path": "bg/e/105/bg.dat",
+      "name": "The Classroom",
+      "width_px": 794,
+      "zboundary": [
+        370,
+        500
+      ],
+      "layer_count": 1,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 107,
+      "id": 1091,
+      "path": "bg/e/106/bg.dat",
+      "name": "Shining Hotel",
+      "width_px": 2400,
+      "zboundary": [
+        395,
+        490
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 108,
+      "id": 1092,
+      "path": "bg/e/107/bg.dat",
+      "name": "Tube Station",
+      "width_px": 2400,
+      "zboundary": [
+        380,
+        475
+      ],
+      "layer_count": 26,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 109,
+      "id": 1093,
+      "path": "bg/e/108/bg.dat",
+      "name": "London",
+      "width_px": 2400,
+      "zboundary": [
+        410,
+        500
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 110,
+      "id": 1094,
+      "path": "bg/e/109/bg.dat",
+      "name": "Amsterdam",
+      "width_px": 2400,
+      "zboundary": [
+        410,
+        500
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 111,
+      "id": 1095,
+      "path": "bg/e/110/bg.dat",
+      "name": "Hong Kong",
+      "width_px": 2400,
+      "zboundary": [
+        400,
+        500
+      ],
+      "layer_count": 12,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 112,
+      "id": 1096,
+      "path": "bg/e/111/bg.dat",
+      "name": "The Office",
+      "width_px": 2400,
+      "zboundary": [
+        415,
+        500
+      ],
+      "layer_count": 11,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 113,
+      "id": 1097,
+      "path": "bg/e/112/bg.dat",
+      "name": "Pokemon City",
+      "width_px": 2400,
+      "zboundary": [
+        395,
+        485
+      ],
+      "layer_count": 11,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 114,
+      "id": 1098,
+      "path": "bg/e/113/bg.dat",
+      "name": "Starsky Road",
+      "width_px": 45000,
+      "zboundary": [
+        351,
+        500
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "city"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 115,
+      "id": 1099,
+      "path": "bg/e/114/bg.dat",
+      "name": "Sewerage",
+      "width_px": 2200,
+      "zboundary": [
+        311,
+        510
+      ],
+      "layer_count": 29,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 116,
+      "id": 1100,
+      "path": "bg/e/115/bg.dat",
+      "name": "Lava Cavern",
+      "width_px": 2200,
+      "zboundary": [
+        271,
+        470
+      ],
+      "layer_count": 22,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 117,
+      "id": 1101,
+      "path": "bg/e/116/bg.dat",
+      "name": "Night Forest",
+      "width_px": 2200,
+      "zboundary": [
+        311,
+        510
+      ],
+      "layer_count": 5,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 118,
+      "id": 1102,
+      "path": "bg/e/117/bg.dat",
+      "name": "Inverse Tower",
+      "width_px": 2200,
+      "zboundary": [
+        296,
+        495
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "interior"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 119,
+      "id": 1103,
+      "path": "bg/e/118/bg.dat",
+      "name": "Mt. Marti",
+      "width_px": 1500,
+      "zboundary": [
+        306,
+        505
+      ],
+      "layer_count": 4,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 120,
+      "id": 1104,
+      "path": "bg/e/119/bg.dat",
+      "name": "Burning Future",
+      "width_px": 1026,
+      "zboundary": [
+        490,
+        540
+      ],
+      "layer_count": 12,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 121,
+      "id": 1105,
+      "path": "bg/e/120/bg.dat",
+      "name": "Bloody Night",
+      "width_px": 1200,
+      "zboundary": [
+        440,
+        516
+      ],
+      "layer_count": 30,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 122,
+      "id": 1106,
+      "path": "bg/e/121/bg.dat",
+      "name": "Blazes of Sorrow",
+      "width_px": 795,
+      "zboundary": [
+        505,
+        540
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 123,
+      "id": 1107,
+      "path": "bg/e/122/bg.dat",
+      "name": "France",
+      "width_px": 1600,
+      "zboundary": [
+        480,
+        540
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 124,
+      "id": 1108,
+      "path": "bg/e/123/bg.dat",
+      "name": "Gaia Realm",
+      "width_px": 2400,
+      "zboundary": [
+        400,
+        510
+      ],
+      "layer_count": 21,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 125,
+      "id": 1109,
+      "path": "bg/e/124/bg.dat",
+      "name": "Ice Mountain",
+      "width_px": 1600,
+      "zboundary": [
+        370,
+        510
+      ],
+      "layer_count": 8,
+      "category_hints": [
+        "mountain",
+        "snow_ice"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 126,
+      "id": 1110,
+      "path": "bg/e/125/bg.dat",
+      "name": "Lunar Forest",
+      "width_px": 3200,
+      "zboundary": [
+        365,
+        505
+      ],
+      "layer_count": 7,
+      "category_hints": [
+        "forest"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 127,
+      "id": 1111,
+      "path": "bg/e/126/bg.dat",
+      "name": "Moonlit Wilderness",
+      "width_px": 1200,
+      "zboundary": [
+        400,
+        500
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 128,
+      "id": 1112,
+      "path": "bg/e/127/bg.dat",
+      "name": "Oriental gardens",
+      "width_px": 1500,
+      "zboundary": [
+        470,
+        540
+      ],
+      "layer_count": 9,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 129,
+      "id": 1113,
+      "path": "bg/e/128/bg.dat",
+      "name": "Olympia",
+      "width_px": 2500,
+      "zboundary": [
+        425,
+        530
+      ],
+      "layer_count": 16,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 130,
+      "id": 1114,
+      "path": "bg/e/129/bg.dat",
+      "name": "Orochi Cenotaph",
+      "width_px": 1600,
+      "zboundary": [
+        400,
+        525
+      ],
+      "layer_count": 29,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 131,
+      "id": 1115,
+      "path": "bg/e/130/bg.dat",
+      "name": "Relinquo Exuro",
+      "width_px": 1152,
+      "zboundary": [
+        447,
+        517
+      ],
+      "layer_count": 25,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 132,
+      "id": 1116,
+      "path": "bg/e/131/bg.dat",
+      "name": "River Shrine",
+      "width_px": 1048,
+      "zboundary": [
+        418,
+        504
+      ],
+      "layer_count": 14,
+      "category_hints": [
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 133,
+      "id": 1117,
+      "path": "bg/e/132/bg.dat",
+      "name": "Sunset at marina",
+      "width_px": 1000,
+      "zboundary": [
+        448,
+        530
+      ],
+      "layer_count": 2,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 134,
+      "id": 1118,
+      "path": "bg/e/133/bg.dat",
+      "name": "Vallenfyre",
+      "width_px": 1536,
+      "zboundary": [
+        487,
+        512
+      ],
+      "layer_count": 18,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 135,
+      "id": 1119,
+      "path": "bg/e/134/bg.dat",
+      "name": "Violet Bittersweet",
+      "width_px": 815,
+      "zboundary": [
+        470,
+        540
+      ],
+      "layer_count": 27,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 136,
+      "id": 1120,
+      "path": "bg/e/135/bg.dat",
+      "name": "Waldbrand N",
+      "width_px": 1200,
+      "zboundary": [
+        455,
+        540
+      ],
+      "layer_count": 10,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 137,
+      "id": 1121,
+      "path": "bg/e/136/bg.dat",
+      "name": "Waterfall ",
+      "width_px": 1218,
+      "zboundary": [
+        450,
+        540
+      ],
+      "layer_count": 4,
+      "category_hints": [
+        "water"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 138,
+      "id": 1122,
+      "path": "bg/e/137/bg.dat",
+      "name": "WH",
+      "width_px": 1280,
+      "zboundary": [
+        490,
+        550
+      ],
+      "layer_count": 21,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    },
+    {
+      "row": 139,
+      "id": 1123,
+      "path": "bg/e/138/bg.dat",
+      "name": "HK Coliseum",
+      "width_px": 794,
+      "zboundary": [
+        316,
+        442
+      ],
+      "layer_count": 12,
+      "category_hints": [
+        "unknown"
+      ],
+      "visual_review": "not_reviewed",
+      "status": "metadata_read"
+    }
+  ]
+}
