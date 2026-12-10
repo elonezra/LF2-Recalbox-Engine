@@ -687,6 +687,9 @@ function_keys = function(state)
 end
 
 local function control_item(state, index, value)
+    if state.stage_run and state.stage_run.custom and value.campaign_full_mp and value.hp>0 then
+        value.mp=points_full
+    end
     if state.stage_run and state.stage_run.custom and value.campaign_ally_name and value.hp<=0 then return end
     control.step(state, value)
     frame_rules.after_control(state, index, value)

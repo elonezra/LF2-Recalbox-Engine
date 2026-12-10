@@ -1,0 +1,3019 @@
+{
+  "schema_version": 1,
+  "id": "the-missing-milk-truck",
+  "title": "The Missing Milk Truck",
+  "status": "catalog_resolved_dev_untested",
+  "language": "en",
+  "players": {
+    "min": 1,
+    "max": 2,
+    "selection": "any_enabled_fighter"
+  },
+  "estimated_minutes": 65,
+  "premise": "Julian steals the royal milk and beer supply to keep his MP full forever. The classic heroes pursue the truck through the original five stages, questioning every absurd rule along the way.",
+  "checkpoint": {
+    "default": "chapter_start",
+    "on_party_defeat": [
+      "retry_chapter",
+      "restart_campaign",
+      "return_to_campaign_menu"
+    ],
+    "checkpoint_on": "chapter_enter",
+    "single_player_loss": "party_defeat",
+    "coop_loss": "all_human_players_defeated",
+    "restore": "initial chapter roster and resources; no partial enemy wave progress",
+    "confirmation_required": [
+      "restart_campaign",
+      "return_to_campaign_menu"
+    ],
+    "persistent_progress": "completed chapters and selected fighters; isolated DEV saves"
+  },
+  "dialogue": {
+    "portrait_source": "fighter_catalog",
+    "style": "typewriter",
+    "advance": "confirm",
+    "first_confirm": "reveal_complete_line",
+    "second_confirm": "next_line",
+    "skip": "hold_cancel_with_confirmation",
+    "pause_combat": true,
+    "animation": [
+      "portrait_slide_in",
+      "box_fade_in",
+      "speaker_highlight",
+      "typewriter_text",
+      "box_fade_out"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Lion Forest - Why Do You All Look Alike?",
+      "map": {
+        "preferred_name": "Lion Forest",
+        "resolved_row": 2,
+        "resolved_id": 2,
+        "resolved_path": "bg/sys/lf/bg.dat",
+        "category_hints": [
+          "forest"
+        ]
+      },
+      "objective": "Track the stolen milk truck through Lion Forest.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "Emergency! Julian took every milk and beer delivery in the kingdom."
+        },
+        {
+          "speaker": {
+            "id": 9,
+            "name": "Dennis"
+          },
+          "text": "No milk? How are we supposed to refill our health?"
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "We go right. It is the only direction the game respects."
+        },
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "I brought arrows. Unfortunately, none are pointing left."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 6,
+              "coop": 6
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 4,
+              "coop": 4
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 30,
+                  "name": "Bandit"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 30,
+                  "name": "Bandit"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Stop! Have you seen a truck full of milk cartons?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "No idea, mate. I'm on a double shift."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Wait. You are all the same guy. Did your mother run out of names?"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "Genetic discrimination! Get them, lads!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Which one of you is Bandit Number One?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "We rotate. It saves on name tags."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "allies": [
+            {
+              "id": 11,
+              "name": "Davis",
+              "hp": 300
+            },
+            {
+              "id": 9,
+              "name": "Dennis",
+              "hp": 300
+            },
+            {
+              "id": 10,
+              "name": "Woody",
+              "hp": 300
+            },
+            {
+              "id": 4,
+              "name": "Henry",
+              "hp": 300
+            }
+          ],
+          "props": [
+            150,
+            151,
+            122,
+            123
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 3,
+              "coop": 5
+            },
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 32,
+                  "name": "Mark"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "I don't need milk! I eat steroids for breakfast!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "We can tell. Your back is wider than the screen."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "He punches like someone owes him money."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "I think his shirt lost the boss fight before we arrived."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Mind the rocks!"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            150,
+            151,
+            150
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 1,
+              "name": "Deep",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            },
+            {
+              "id": 2,
+              "name": "John",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 1,
+                  "name": "Deep"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Nobody passes. Julian promised me a real sword instead of this plastic one!"
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "My wooden arrows bounce off your plastic sword. Explain that."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "Never question game logic! My purple shield is invincible."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "What about an empty beer bottle?"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "...Please don't test that."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "I am starting to suspect his warranty has exclusions."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Let's find out."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true,
+          "props": [
+            123,
+            151
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 1,
+            "name": "Deep"
+          },
+          "text": "Fine! The truck went to Stanley Prison."
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "My shield is not rated for beverage containers."
+        },
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "Right again, then."
+        }
+      ],
+      "next": "02"
+    },
+    {
+      "id": "02",
+      "title": "Stanley Prison - Who Guards the Guards?",
+      "map": {
+        "preferred_name": "Stanley Prison",
+        "resolved_row": 3,
+        "resolved_id": 3,
+        "resolved_path": "bg/sys/sp/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Find the prison delivery record.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 9,
+            "name": "Dennis"
+          },
+          "text": "Why did the truck stop at a prison?"
+        },
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "Maybe they arrested the milk for being too expensive."
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "Maybe they ran out of maps."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 3,
+              "coop": 5
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 33,
+                  "name": "Jack"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 33,
+                  "name": "Jack"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Hey! You're not the new guards!"
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Do I look like a guard? I'm wearing fighting clothes."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "We don't care. There's no TV in our cells. Let's fight."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "You could have asked for a board game."
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "This is our board game."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "That explains a lot."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "allies": [
+            {
+              "id": 11,
+              "name": "Davis",
+              "hp": 300
+            },
+            {
+              "id": 9,
+              "name": "Dennis",
+              "hp": 300
+            },
+            {
+              "id": 10,
+              "name": "Woody",
+              "hp": 300
+            },
+            {
+              "id": 4,
+              "name": "Henry",
+              "hp": 300
+            }
+          ],
+          "props": [
+            121,
+            101,
+            100,
+            151
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 35,
+              "name": "Monk",
+              "solo": 4,
+              "coop": 6
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 35,
+                  "name": "Monk"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "HA! HO! HIYA! We enforce silence in the prison monastery!"
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "You are literally the only people shouting."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "I give the monastery one star for acoustics."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "Can we have the keys, please?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "HIYA!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "I think that's a no."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            100,
+            122
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            },
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "solo": 2,
+              "coop": 3,
+              "hp": 160
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Ha ha ha! You'll never know which Rudolf is the real Rudolf!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Who cares? They all have health bars. Hit all of them."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "I am the invisible one."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "Your shadow is still on the floor, genius."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Also, you're standing next to yourself."
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "That is a highly advanced ninja technique."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Try it against this crate."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true,
+          "props": [
+            151,
+            151,
+            123
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "The delivery went to the Great Wall. I demand a rematch when the lighting is fixed."
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "We have to RUN to China?"
+        },
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "Unless you find the left arrow."
+        }
+      ],
+      "next": "03"
+    },
+    {
+      "id": "03",
+      "title": "The Great Wall - Temperature Problems",
+      "map": {
+        "preferred_name": "The Great Wall",
+        "resolved_row": 4,
+        "resolved_id": 5,
+        "resolved_path": "bg/sys/gw/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Cross the wall and confront the elemental guards.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "We ran here from prison. On foot. Why?"
+        },
+        {
+          "speaker": {
+            "id": 9,
+            "name": "Dennis"
+          },
+          "text": "Because the game doesn't have a taxi button."
+        },
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "At least the view is nice."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 7,
+              "name": "Firen",
+              "solo": 2,
+              "coop": 3,
+              "hp": 180
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "solo": 2,
+              "coop": 3,
+              "hp": 180
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Burn! This wall belongs to the fire empire!"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "Shut up, you're melting my ice cubes!"
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "They aren't even fighting us. Let's sit down and drink."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "That bottle has been on the Great Wall since 1999."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "The expiry date is probably a patch number."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "Please do not test that theory."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "allies": [
+            {
+              "id": 11,
+              "name": "Davis",
+              "hp": 300
+            },
+            {
+              "id": 9,
+              "name": "Dennis",
+              "hp": 300
+            },
+            {
+              "id": 10,
+              "name": "Woody",
+              "hp": 300
+            },
+            {
+              "id": 4,
+              "name": "Henry",
+              "hp": 300
+            }
+          ],
+          "props": [
+            123,
+            122,
+            150
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 3,
+              "coop": 5
+            },
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 3,
+              "coop": 5
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 34,
+                  "name": "Sorcerer"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Where do all these crates fall from? We're under an open sky!"
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "The game gods are generous. Open one. Maybe there's milk inside."
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Incoming cargo delivery!"
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "I didn't sign for this."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Watch your head."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            150,
+            151,
+            150,
+            151,
+            151,
+            122
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 7,
+              "name": "Firen",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "We guard the gate! No one passes!"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "Stop standing next to me. You're ruining my hair."
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "At least I have a personality. You're a frozen fish."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Everyone, stop fighting. Give them a minute."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "This is the first boss fight where the boss needs couples therapy."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "Do NOT press the fusion keys."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        },
+        {
+          "enemies": [
+            {
+              "id": 51,
+              "name": "Firzen",
+              "solo": 1,
+              "coop": 1,
+              "hp": 650
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 51,
+                  "name": "Firzen"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "OH NO. We pressed the buttons together and fused!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Does that count as one boss or two?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Now we have to explode the whole screen!"
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Together. Terrible idea in this particular case."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "Please stay away from the purple stuff."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 51,
+            "name": "Firzen"
+          },
+          "text": "The next shipment went to Queen's Island. Also, please separate us."
+        },
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "Not our department."
+        },
+        {
+          "speaker": {
+            "id": 9,
+            "name": "Dennis"
+          },
+          "text": "I would like a sandwich that doesn't explode."
+        }
+      ],
+      "next": "04"
+    },
+    {
+      "id": "04",
+      "title": "Queen's Island - The Power Awakens",
+      "map": {
+        "preferred_name": "Queen's Island",
+        "resolved_row": 5,
+        "resolved_id": 6,
+        "resolved_path": "bg/sys/qi/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Break through the royal guard and find the tower route.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "A tropical island. This is finally a vacation."
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "The army disagrees."
+        },
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "Of course it does."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 3,
+              "coop": 5
+            },
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 3,
+              "coop": 5
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 39,
+                  "name": "Justin"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 37,
+                  "name": "Knight"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Brain... milk... mana..."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "They look like the final boss after a ninety-degree wash."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "Respect the royal guard! ...Wait, this armor is heavy."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Do you need help getting up, or should we fight first?"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "A moment, please."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "allies": [
+            {
+              "id": 11,
+              "name": "Davis",
+              "hp": 300
+            },
+            {
+              "id": 9,
+              "name": "Dennis",
+              "hp": 300
+            },
+            {
+              "id": 10,
+              "name": "Woody",
+              "hp": 300
+            },
+            {
+              "id": 4,
+              "name": "Henry",
+              "hp": 300
+            }
+          ],
+          "props": [
+            150,
+            151,
+            122
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 11,
+              "name": "Davis",
+              "solo": 1,
+              "coop": 1,
+              "hp": 200
+            },
+            {
+              "id": 9,
+              "name": "Dennis",
+              "solo": 1,
+              "coop": 1,
+              "hp": 200
+            },
+            {
+              "id": 10,
+              "name": "Woody",
+              "solo": 1,
+              "coop": 1,
+              "hp": 200
+            },
+            {
+              "id": 4,
+              "name": "Henry",
+              "solo": 1,
+              "coop": 1,
+              "hp": 200
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 11,
+                  "name": "Davis"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 9,
+                  "name": "Dennis"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              },
+              {
+                "key": "n2",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 610,
+                "z": 720,
+                "facing": "left"
+              },
+              {
+                "key": "n3",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 565,
+                "z": 930,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n2",
+                "x": 655,
+                "z": 720,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n3",
+                "x": 700,
+                "z": 930,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "I am Davis. I am the REAL hero!"
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "You aren't even on the right team!"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "We are the premium edition."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Does the premium edition include knowing who to hit?"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Hit the ones with the enemy labels. This is getting ridiculous."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "I miss the identical Bandits."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 6,
+              "name": "Louis",
+              "solo": 1,
+              "coop": 1,
+              "hp": 250
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 6,
+                  "name": "Louis"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "My armor limits my true power. Time to unleash the beast!"
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "You could just take it off."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "I have a feeling he won't use the changing room."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Mind the metal pieces!"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        },
+        {
+          "enemies": [
+            {
+              "id": 50,
+              "name": "LouisEX",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 50,
+                  "name": "LouisEX"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "FEEL MY WRATH!"
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "We mostly feel uncomfortable. Get dressed, children play this."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "And why did your armor hit my knee?"
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "It has a surprisingly generous area of effect."
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Where is Julian?"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 50,
+            "name": "LouisEX"
+          },
+          "text": "Forbidden Tower. He is drinking from the final delivery."
+        },
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "Please put your armor back on."
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "Or a normal pair of trousers."
+        }
+      ],
+      "next": "05"
+    },
+    {
+      "id": "05",
+      "title": "Forbidden Tower - The Last Carton",
+      "map": {
+        "preferred_name": "Forbidden Tower",
+        "resolved_row": 6,
+        "resolved_id": 7,
+        "resolved_path": "bg/sys/ft/bg.dat",
+        "category_hints": [
+          "interior"
+        ]
+      },
+      "objective": "Defeat Julian and recover the stolen milk.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "The last carton is in the tower."
+        },
+        {
+          "speaker": {
+            "id": 9,
+            "name": "Dennis"
+          },
+          "text": "I am not drinking anything until I see the expiry date."
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "We have not learned our lesson, but this is a start."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 35,
+              "name": "Monk",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 39,
+                  "name": "Justin"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 30,
+                  "name": "Bandit"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "My computer is starting to lag. Stop inviting friends!"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "The boss promised gift vouchers to whoever wins!"
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "He spent the whole budget on fog machines."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "We were promised overtime."
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "You were cloned. How do you clock in?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Together."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "That word again."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "allies": [
+            {
+              "id": 11,
+              "name": "Davis",
+              "hp": 300
+            },
+            {
+              "id": 9,
+              "name": "Dennis",
+              "hp": 300
+            },
+            {
+              "id": 10,
+              "name": "Woody",
+              "hp": 300
+            },
+            {
+              "id": 4,
+              "name": "Henry",
+              "hp": 300
+            }
+          ],
+          "props": [
+            122,
+            123,
+            150,
+            151
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 68,
+              "name": "Bat",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            },
+            {
+              "id": 50,
+              "name": "LouisEX",
+              "solo": 1,
+              "coop": 1,
+              "hp": 500
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 68,
+                  "name": "Bat"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 50,
+                  "name": "LouisEX"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "My bats will eat you alive!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Where do you keep all those bats? A cave under your cloak?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Don't ask questions. Just run."
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "And you're still not wearing normal trousers."
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "This is my final form. Respect it."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "I respect the laundry budget."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        },
+        {
+          "enemies": [
+            {
+              "id": 52,
+              "name": "Julian",
+              "solo": 1,
+              "coop": 1,
+              "hp": 650,
+              "full_mp": true
+            },
+            {
+              "id": 52,
+              "name": "Julian",
+              "solo": 2,
+              "coop": 2,
+              "hp": 180
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "h",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 400,
+                "facing": "right"
+              },
+              {
+                "key": "p",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 70,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "w",
+                "speaker": {
+                  "id": 10,
+                  "name": "Woody"
+                },
+                "x": 160,
+                "z": 800,
+                "facing": "right"
+              },
+              {
+                "key": "a",
+                "speaker": {
+                  "id": 4,
+                  "name": "Henry"
+                },
+                "x": 170,
+                "z": 200,
+                "facing": "right"
+              },
+              {
+                "key": "n0",
+                "speaker": {
+                  "id": 52,
+                  "name": "Julian"
+                },
+                "x": 700,
+                "z": 300,
+                "facing": "left"
+              },
+              {
+                "key": "n1",
+                "speaker": {
+                  "id": 52,
+                  "name": "Julian"
+                },
+                "x": 655,
+                "z": 510,
+                "facing": "left"
+              },
+              {
+                "key": "n2",
+                "speaker": {
+                  "id": 52,
+                  "name": "Julian"
+                },
+                "x": 610,
+                "z": 720,
+                "facing": "left"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "h",
+                "x": 255,
+                "z": 400,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "p",
+                "x": 205,
+                "z": 660,
+                "frames": 26
+              },
+              {
+                "op": "move",
+                "actor": "n0",
+                "x": 565,
+                "z": 300,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n1",
+                "x": 610,
+                "z": 510,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "n2",
+                "x": 655,
+                "z": 720,
+                "frames": 20
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "You're too late! With endless milk, my MP bar will never empty! MWA HA HA!"
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "You hijacked the country's milk trucks just to spam purple skulls?"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "YES! That is my playstyle. Deal with it!"
+              },
+              {
+                "op": "say",
+                "actor": "a",
+                "text": "Use real combos, you noob!"
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Call your dad a noob! Behold my mirror attack!"
+              },
+              {
+                "op": "say",
+                "actor": "n1",
+                "text": "I am also Julian."
+              },
+              {
+                "op": "say",
+                "actor": "n2",
+                "text": "And I am the budget Julian."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Okay. Time for the cheat."
+              },
+              {
+                "op": "say",
+                "actor": "n0",
+                "text": "Wait! Don't you dare type lf2.net!"
+              },
+              {
+                "op": "say",
+                "actor": "w",
+                "text": "Too late, mate. F6 and F7!"
+              },
+              {
+                "op": "say",
+                "actor": "h",
+                "text": "Just kidding. We are doing this properly."
+              },
+              {
+                "op": "say",
+                "actor": "p",
+                "text": "Together. And absolutely no more milk quests."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true,
+          "props": [
+            122,
+            122,
+            123,
+            151
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 52,
+            "name": "Julian"
+          },
+          "text": "Owww... I concede. Take the milk."
+        },
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "Wait. These cartons expired last week."
+        },
+        {
+          "speaker": {
+            "id": 9,
+            "name": "Dennis"
+          },
+          "text": "You're kidding."
+        },
+        {
+          "speaker": {
+            "id": 52,
+            "name": "Julian"
+          },
+          "text": "Oh. That explains the stomachache since Stage 3."
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "Let's go home. Does anyone remember how to walk left?"
+        },
+        {
+          "speaker": {
+            "id": 4,
+            "name": "Henry"
+          },
+          "text": "Only right. The manual is very clear."
+        },
+        {
+          "speaker": {
+            "id": 11,
+            "name": "Davis"
+          },
+          "text": "Hey! That Bandit took the last beer!"
+        },
+        {
+          "speaker": {
+            "id": 30,
+            "name": "Bandit"
+          },
+          "text": "I am OFF THE CLOCK!"
+        },
+        {
+          "speaker": {
+            "id": 10,
+            "name": "Woody"
+          },
+          "text": "...Right again."
+        }
+      ]
+    }
+  ],
+  "assets_sha256": "7058bc0e64e30df73025e63ebfdaadaafaf14b7ded632251d6fadb1a8e12d588"
+}

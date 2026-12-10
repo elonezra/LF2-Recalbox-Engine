@@ -128,17 +128,22 @@ function screen.match_options(state)
         for _,enemy in ipairs(wave.enemies) do
             local count=#session.fighters==1 and enemy.solo or enemy.coop
             for _=1,count do
-                entries[#entries+1]={id=enemy.id,hp=wave.boss and 500 or 180,
+                entries[#entries+1]={id=enemy.id,hp=enemy.hp or (wave.boss and 500 or 180),full_mp=enemy.full_mp,
                     times=1,reserve=0,join=0,join_reserve=0,act=0,y=0,x=480,ratio=0,
                     kind=constants.stage_entry_kinds.boss}
             end
+        end
+        for _,id in ipairs(wave.props or {}) do
+            entries[#entries+1]={id=id,hp=100,times=1,reserve=0,join=0,join_reserve=0,
+                act=0,y=-300,x=220,ratio=0,kind=constants.stage_entry_kinds.boss,campaign_prop=true}
         end
         phases[index-1]={bound=constants.screen.width,music="",when_clear_goto_phase=-1,
             entry_count=#entries,entries=entries,scene=wave.scene,allies=wave.allies}
     end
     return {mode=constants.modes.stage,difficulty=constants.difficulties.normal,
         background=current.map.resolved_row-1,stage_level=9,backgrounds=state.maps,
-        fighters=state.fighters,slots=slots,campaign_stage={phase_count=#current.waves,phases=phases}}
+        fighters=state.fighters,slots=slots,campaign_stage={phase_count=#current.waves,phases=phases,
+            classic_go=session.definition.id=="the-missing-milk-truck"}}
 end
 function screen.battle_result(state,result)
     if result=="campaign_victory" then

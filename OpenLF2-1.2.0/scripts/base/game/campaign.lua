@@ -67,6 +67,13 @@ function campaign.validate(definition, maps, fighters)
                     seen[ally.id]=true
                 end
             end
+            if wave.props~=nil then
+                if type(wave.props)~="table" or #wave.props>8 then return reject("Invalid wave props") end
+                local allowed={[100]=true,[101]=true,[121]=true,[122]=true,[123]=true,[150]=true,[151]=true}
+                for _,id in ipairs(wave.props) do
+                    if not integer(id) or not allowed[id] then return reject("Invalid wave prop") end
+                end
+            end
             local solo, coop = 0, 0
             if type(wave.enemies) ~= "table" or #wave.enemies == 0 then
                 return reject("Empty wave: " .. chapter.title)
@@ -75,6 +82,10 @@ function campaign.validate(definition, maps, fighters)
                 if not integer(enemy.id) or not actor(enemy)
                     or not integer(enemy.solo) or not integer(enemy.coop)
                     or enemy.solo < 1 or enemy.coop < 1 then return reject("Invalid enemy: " .. chapter.title) end
+                if (enemy.hp~=nil and (not integer(enemy.hp) or enemy.hp<1 or enemy.hp>1000))
+                    or (enemy.full_mp~=nil and type(enemy.full_mp)~="boolean") then
+                    return reject("Invalid enemy tuning")
+                end
                 solo, coop = solo + enemy.solo, coop + enemy.coop
             end
             if solo > 20 or coop > 20 then return reject("Wave exceeds 20 enemies") end

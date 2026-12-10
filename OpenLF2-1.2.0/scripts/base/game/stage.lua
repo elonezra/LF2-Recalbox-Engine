@@ -134,6 +134,15 @@ local function spawn(state, run, entry, runtime, slot)
         value.y = value.y_int
         value.vy = 0.0
     end
+    if run.custom and kind==record_kinds.character and entry.full_mp then value.campaign_full_mp=true end
+    if run.custom and entry.campaign_prop then
+        local n=run.campaign_prop_count or 0
+        run.campaign_prop_count=n+1
+        value.x_int=190+n%4*75
+        value.z_int=near+math.floor((far-near)*(n%2==0 and 0.25 or 0.75))
+        value.x,value.z=value.x_int,value.z_int
+        value.vx,value.vz=0,0
+    end
     if value.record.id == constants.item_ids.milk then value.hp = constants.points.milk_hp end
     runtime.count = runtime.count + 1
 end
@@ -332,6 +341,7 @@ local function custom_update(state, run)
             run.result = 1
             return display
         end
+        run.campaign_prop_count=0
         local ok, problem = pcall(start_phase, state, run)
         if not ok then
             run.custom_error = tostring(problem)
@@ -347,7 +357,13 @@ local function custom_update(state, run)
         if not joined then run.custom_error=tostring(problem);return display end
         stage.campaign_formation(state)
         run.phase_done = 0
-        run.go = 0
+        run.go = run.custom.classic_go and 45 or 0
+    end
+    if run.custom.classic_go and run.go>0 then
+        if math.floor(run.go/6)%2==0 then
+            display[#display+1]={"text","GO  >>",685,150,0x65ff65}
+        end
+        run.go=run.go-1
     end
     local alive = false
     for index = constants.first_spawned_slot, constants.item_slots - 1 do

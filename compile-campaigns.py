@@ -117,10 +117,17 @@ def validate(campaign, maps, roster):
                 if not integer(ally.get("id"), 0, 1000000) or not integer(ally.get("hp"), 1, 1000) or ally["id"] in ally_ids:
                     raise ValueError("Invalid or duplicate ally")
                 ally_ids.add(ally["id"])
+            props = wave.get("props", [])
+            if not isinstance(props, list) or len(props) > 8 or any(type(p) is not int or p not in (100,101,121,122,123,150,151) for p in props):
+                raise ValueError("Invalid wave props")
             if not wave["enemies"]:
                 raise ValueError("Empty wave")
             for enemy in wave["enemies"]:
                 actor(enemy, False)
+                if "hp" in enemy and not integer(enemy["hp"], 1, 1000):
+                    raise ValueError("Invalid enemy health")
+                if "full_mp" in enemy and type(enemy["full_mp"]) is not bool:
+                    raise ValueError("Invalid enemy mana flag")
                 for mode in ("solo","coop"):
                     if type(enemy[mode]) is not int or not 1 <= enemy[mode] <= 20:
                         raise ValueError("Invalid enemy count")
