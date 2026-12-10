@@ -55,7 +55,7 @@ local function draw_actor(ctx,a,camera)
     ctx.sprite(resource,src,math.floor(x),math.floor(a.z-frame.center_y),true,left)
 end
 function view.draw(state,ctx,stage)
-    ctx.viewport(constants.screen.width,constants.screen.height,0,0,0)
+    -- The parent match screen owns the viewport; the host allows only one per frame.
     local camera=math.floor(state.camera)
     background.paint(ctx,stage,state.background,camera)
     local order={}
