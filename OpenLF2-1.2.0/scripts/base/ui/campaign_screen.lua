@@ -106,7 +106,7 @@ function screen.create()
     local state={maps=catalog.backgrounds(),fighters=catalog.load(),entries={},save_note="",portraits={}}
     local function add(definition)
         local valid,problem=campaign.validate(definition,state.maps,state.fighters)
-        state.entries[#state.entries+1]={title=definition.title,validated=valid,problem=problem}
+        state.entries[#state.entries+1]={id=definition.id,title=definition.title,validated=valid,problem=problem}
     end
     for _,definition in ipairs(definitions) do add(definition) end
     local sample=smoke(state.maps,state.fighters)

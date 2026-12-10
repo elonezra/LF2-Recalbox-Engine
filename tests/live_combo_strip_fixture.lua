@@ -8,7 +8,8 @@ package.preload["base/game/control"]=function()return {describe_moves=function(r
 end}end
 package.preload["base/game/object_data"]=function()return {}end
 package.preload["base/game/catalog"]=function()return {load=function()return {}end}end
-local settings={sets={{device=1},{device=2},{device=3},{device=4}}}
+local settings={sets={}}
+for i=1,4 do settings.sets[i]={device=i,buttons={2,0,1}} end
 package.preload["base/ui/controls"]=function()return {current=function()return settings end}end
 local labels={}
 package.preload["base/ui/font"]=function()return {gdi_width=function(s)return #s*8 end,

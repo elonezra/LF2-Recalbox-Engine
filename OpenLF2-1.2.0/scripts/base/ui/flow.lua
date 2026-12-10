@@ -351,6 +351,13 @@ function flow.diagnostics(state)
     local c=state.campaigns
     if c and (state.active=="campaigns" or state.active=="match") then
         out[#out+1]="page="..tostring(c.page)
+        if c.page=="list" then
+            local entries={}
+            for _,entry in ipairs(c.entries or {}) do
+                entries[#entries+1]=tostring(entry.id or "unknown")..":"..(entry.validated and "ok" or "invalid")
+            end
+            out[#out+1]="campaigns="..table.concat(entries,",")
+        end
         local session=c.session
         if session then
             out[#out+1]="campaign="..tostring(session.definition.id)
