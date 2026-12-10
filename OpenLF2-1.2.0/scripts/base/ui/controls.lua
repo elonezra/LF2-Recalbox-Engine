@@ -390,4 +390,17 @@ function controls.key_character(code, shift)
     end
     return navigation[code]
 end
+-- Physical button labels follow each player's current mapping.
+function controls.action_label(slot, action)
+    local index = ({attack=5,jump=6,defend=7})[action]
+    local set = loaded and loaded.sets[slot+1]
+    if not set or not index then return action end
+    if set.device == constants.input_devices.keyboard then
+        return controls.key_label(set.keys[index])
+    end
+    local labels = {[0]="A",[1]="B",[2]="X",[3]="Y",[4]="LB",[5]="RB",
+        [6]="View",[7]="Menu",[8]="LS",[9]="RS"}
+    local id = set.buttons[index-4]
+    return labels[id] or ("BTN" .. tostring(id or "?"))
+end
 return controls

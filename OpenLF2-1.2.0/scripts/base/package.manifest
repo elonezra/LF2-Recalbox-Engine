@@ -28,6 +28,7 @@ module=game/camera|game/camera.lua
 module=game/match|game/match.lua
 module=ui/match_screen|ui/match_screen.lua
 module=ui/pause_moves|ui/pause_moves.lua
+module=ui/pause_menu|ui/pause_menu.lua
 module=game/campaign|game/campaign.lua
 module=ui/campaign_dialogue|ui/campaign_dialogue.lua
 module=ui/campaign_screen|ui/campaign_screen.lua
