@@ -234,4 +234,87 @@ function overlay.draw(screen, ctx)
     end
 end
 
+-- Compact read-only combat hints, reusing the pause overlay's real move parser
+-- and button renderer. Keep the cache independent of pause browsing.
+local live_interval=20*30
+function overlay.live_update(screen)
+    local current=screen.match
+    if current.replay or current.random_game then
+        screen.live_move_state=nil
+        return
+    end
+    if current.paused or current.round_counter>=100 then return end
+    local state=screen.live_move_state
+    if not state then
+        state={players={},order={}}
+        screen.live_move_state=state
+    end
+    state.order={}
+    for slot=0,3 do
+        local value=current.items[slot]
+        if value and value.human and value.record.kind==constants.record_kinds.character then
+            local player=state.players[slot]
+            if not player or player.record~=value.record then
+                local all=new_player(value,"")
+                local hints={}
+                -- Prioritize executable ordinary-state special transitions.
+                for _,move in ipairs(all.moves) do
+                    if not move.basic and move.common then hints[#hints+1]=move end
+                end
+                if #hints==0 then
+                    for _,move in ipairs(all.moves) do
+                        if move.basic then hints[#hints+1]=move end
+                    end
+                end
+                player={record=value.record,moves=hints,selected=1,ticks=0}
+                state.players[slot]=player
+            elseif value.hp>0 then
+                player.ticks=player.ticks+1
+                if player.ticks>=live_interval then
+                    player.ticks=0
+                    player.selected=player.selected%#player.moves+1
+                end
+            end
+            state.order[#state.order+1]=slot
+        else state.players[slot]=nil end
+    end
+end
+
+function overlay.live_draw(screen,ctx)
+    local current,state=screen.match,screen.live_move_state
+    if current.paused or current.replay or current.random_game or current.round_counter>=100
+        or screen.story_scene or not state or #state.order==0 then return false end
+    local count=#state.order
+    local height=40
+    local y=constants.screen.height-height
+    local width=constants.screen.width
+    rect(ctx,0,y,width,height,{7,17,35},225)
+    for i,slot in ipairs(state.order) do
+        local player=state.players[slot]
+        local value=current.items[slot]
+        local x=math.floor((i-1)*width/count)
+        local right=math.floor(i*width/count)
+        local w=right-x
+        local accent=colors[slot+1]
+        rect(ctx,x,y,w,2,accent)
+        if i>1 then rect(ctx,x,y,1,height,{62,78,102},240) end
+        local move=player.moves[player.selected]
+        if value and value.record==player.record and move then
+            local cost=move.mp_cost
+            local cost_label=cost~=nil and ("MP "..cost) or ""
+            local cost_width=cost_label~="" and font.gdi_width(cost_label)+8 or 0
+            local label="P"..(slot+1).." "..move.name:gsub("_"," ")
+            text(ctx,label,x+5,y+3,w-10-cost_width,0xffffff)
+            if cost_width>0 then
+                text(ctx,cost_label,right-cost_width,y+3,cost_width,
+                    value.mp<cost and 0xff7777 or 0x8bc8ff)
+            end
+            combo(ctx,slot,move,x+5,y+19,right-4)
+            -- One thin countdown line, no extra labels or sprites over the arena.
+            local remaining=math.floor((w-2)*(live_interval-player.ticks)/live_interval)
+            if remaining>0 then rect(ctx,x+1,y+height-2,remaining,2,accent,210) end
+        end
+    end
+    return true
+end
 return overlay

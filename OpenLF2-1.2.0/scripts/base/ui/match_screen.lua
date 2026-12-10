@@ -159,6 +159,7 @@ function screen.update(state, held, context)
     end
     state.view = state.match.last_snapshot
     pause_moves.update(state, held)
+    if result~="paused" then pause_moves.live_update(state) end
     local action = pause_menu.update(state, controls.menu_input(held))
     if action then context.action(action) end
 end
@@ -596,7 +597,9 @@ function screen.draw(state, context, window_bounds)
         context.sprite("pe/menu_clip4", {2, 586, 725, 12}, 0x43, 0x216, false)
         if current.replay_status then replay_lines(context, current) end
     end
-    mode_line(context, current, replaying)
+    -- The strip occupies the classic mode caption area during active play.
+    -- Keep the original caption when the strip is not shown.
+    if not pause_moves.live_draw(state,context) then mode_line(context, current, replaying) end
 end
 
 return screen
