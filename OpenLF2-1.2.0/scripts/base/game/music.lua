@@ -13,7 +13,12 @@ local function canonical(path) return (path:gsub("\\", "/"):lower()) end
 
 function music.play(path)
     if not music.enabled then return end
-    music.queue[#music.queue + 1] = {"play", canonical(path)}
+    -- DEV soundtrack: use the privately installed custom menu track throughout
+    -- combat, boss encounters and menus. The host continues the same resource
+    -- without restarting it when another stage requests music.
+    local requested = canonical(path)
+    if requested:match("^bgm/") then requested = "bgm/main.wma" end
+    music.queue[#music.queue + 1] = {"play", requested}
     music.stopped = false
 end
 function music.play_selected()
