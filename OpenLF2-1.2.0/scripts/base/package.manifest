@@ -27,6 +27,7 @@ module=game/control|game/control.lua
 module=game/camera|game/camera.lua
 module=game/match|game/match.lua
 module=ui/match_screen|ui/match_screen.lua
+module=ui/pause_moves|ui/pause_moves.lua
 module=game/combat|game/combat.lua
 module=game/ai|game/ai.lua
 module=game/objects|game/objects.lua
