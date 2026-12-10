@@ -15,6 +15,7 @@ local options = require("base/game/options")
 local pause_moves = require("base/ui/pause_moves")
 local pause_menu = require("base/ui/pause_menu")
 local story_scene = require("base/ui/campaign_scene_view")
+local speed = require("base/game/speed")
 local screen = {}
 local replay_lines, mode_line
 
@@ -89,10 +90,25 @@ function screen.snapshot(state, snapshot)
     return snapshot
 end
 
+-- Hold the completed wave on screen for 105 normal-speed ticks (~3.5 s).
+-- This presentation gate never advances combat, consumes no player input,
+-- and is independent of whether the next wave has a cinematic.
+local victory_ticks=105
 function screen.update(state, held, context)
     local current=state.match
     local run=current.stage_run
     if run and run.custom then
+        if state.victory_hold then
+            speed.fast=false
+            if (held.functions or ""):find("4",1,true) then
+                context.action("campaign_abandon");return
+            end
+            local hold=state.victory_hold
+            hold.remaining=hold.remaining-1
+            if hold.remaining>0 then return end
+            state.victory_hold=nil
+            if hold.final then context.action("campaign_victory");return end
+        end
         local menu_held=controls.menu_input(held)
         if state.story_scene then
             if (held.functions or ""):find("4",1,true) then
@@ -152,7 +168,18 @@ function screen.update(state, held, context)
         if run.custom_error then context.action("campaign_wave_error"); return end
         if result == "finished" then context.action("campaign_abandon"); return end
         if not alive then context.action("campaign_defeat"); return end
-        if run.result == 1 then context.action("campaign_victory"); return end
+        if run.phase>=0 and (run.result==1 or run.phase_done==1)
+            and state.victory_seen_phase~=run.phase then
+            state.victory_seen_phase=run.phase
+            state.victory_hold={remaining=victory_ticks,final=run.result==1}
+            speed.fast=false
+            -- Refresh the picture after the final combat advance so the fallen
+            -- enemy is shown, retaining the authored stage HUD.
+            local stage_display=state.match.last_snapshot and state.match.last_snapshot.stage
+            state.view=state.match.capture(state.match)
+            state.view.stage=stage_display
+            return
+        end
     elseif result == "finished" then
         context.action("round_over")
         return
@@ -567,6 +594,17 @@ function screen.draw(state, context, window_bounds)
         end
     end
     draw_status(context, current)
+    if state.victory_hold then
+        local hold=state.victory_hold
+        local title=hold.final and "CHAPTER CLEARED!" or "WAVE CLEARED!"
+        context.fill(202,194,390,78,8,21,38,224)
+        context.fill(202,194,390,2,112,218,150)
+        font.gdi(context,title,397,207,0xffdf80,nil,"center")
+        font.gdi(context,hold.final and "Victory! Story continues..." or "Victory! Next wave...",397,231,0xe4f7e9,nil,"center")
+        local w=math.floor(386*hold.remaining/victory_ticks)
+        if w>0 then context.fill(204,266,w,3,112,218,150) end
+        return
+    end
     if view.paused then
         pause_moves.draw(state, context)
         if state.pause_menu_state then pause_menu.draw(state, context)
