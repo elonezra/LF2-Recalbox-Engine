@@ -28,18 +28,18 @@ assert(b.revive_progress==20 and b.hp==0)
 tick("");assert(not b.revive_progress)
 for i=1,10 do tick("c") end
 tick("c",1);assert(not b.revive_progress)
-for i=1,89 do tick("c") end
-assert(b.hp==0 and b.revive_progress==89)
+for i=1,74 do tick("c") end
+assert(b.hp==0 and b.revive_progress==74)
 tick("c")
-assert(b.hp==150 and b.mp==100 and b.frame==0 and b.blink==90)
+assert(b.hp==500 and b.mp==100 and b.frame==0 and b.blink==90)
 -- Repeated revives in the same wave and chapter, no cooldown.
 for repeat_index=1,3 do
  b.hp=0;b.frame=230
  assert(tick("c")[0]=="" and b.revive_progress==1)
- for i=2,89 do tick("c") end
- assert(b.hp==0 and b.revive_progress==89)
+ for i=2,74 do tick("c") end
+ assert(b.hp==0 and b.revive_progress==74)
  tick("c")
- assert(b.hp==150 and b.mp==100 and b.frame==0)
+ assert(b.hp==500 and b.mp==100 and b.frame==0)
 end
 b.hp=0;b.frame=230
 tick("c");tick("cr");assert(not b.revive_progress)
@@ -62,9 +62,9 @@ local stranger=fighter(0,230,125);stranger.human=false
 state.items[21]=stranger
 for attempt=1,3 do
  npc.hp=0;npc.frame=230
- for i=1,89 do assert(tick("c")[0]=="") end
- assert(npc.hp==0 and npc.revive_progress==89)
- tick("c");assert(npc.hp==90 and npc.mp==100 and npc.blink==90)
+ for i=1,74 do assert(tick("c")[0]=="") end
+ assert(npc.hp==0 and npc.revive_progress==74)
+ tick("c");assert(npc.hp==300 and npc.mp==100 and npc.blink==90)
  assert(stranger.hp==0)
 end
 npc.hp=0;npc.frame=230
@@ -75,6 +75,10 @@ state.items[23]=living
 state.stage_run.phase_done=1
 assert(tick("c")[0]=="c")
 assert(match.campaign_regroup(state)==2)
-assert(npc.hp==90 and npc2.hp==90 and living.hp==42 and stranger.hp==0)
+assert(npc.hp==300 and npc2.hp==300 and living.hp==42 and stranger.hp==0)
+assert(npc.mp==500 and npc2.mp==500 and living.mp==500 and a.mp==500 and b.mp==500 and stranger.mp==0)
+-- A downed human remains down at the wave boundary, but their MP refills.
+b.hp=0;b.frame=230;b.mp=17
+assert(match.campaign_regroup(state)==0 and b.hp==0 and b.mp==500)
 assert(match.campaign_regroup(state)==0)
 print("direct co-op and NPC revival fixture passed")

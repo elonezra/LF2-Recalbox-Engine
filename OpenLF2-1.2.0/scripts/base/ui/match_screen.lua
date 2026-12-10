@@ -156,9 +156,9 @@ function screen.update(state, held, context)
             if hold.remaining>0 then return end
             state.victory_hold=nil
             if hold.kind=="defeat" then context.action("campaign_defeat");return end
-            if hold.kind=="chapter" then context.action("campaign_victory");return end
             clear_boundary(state)
             match.campaign_regroup(current)
+            if hold.kind=="chapter" then context.action("campaign_victory");return end
             if current.capture then current.last_snapshot=current.capture(current);refresh_view(state) end
             state.boundary_release=true
         end
@@ -417,12 +417,12 @@ local function draw_item(context, stage, view, entry, bounds, lighting)
         local x=math.max(55,math.min(constants.screen.width-55,entry.x-camera))
         local y=math.max(125,entry.z+entry.y-64)
         local progress=entry.revive_progress
-        local label=entry.revived and "REVIVED!" or (progress and ("REVIVING "..string.format("%.1fs",(90-progress)/30)) or "HOLD ATTACK 3s")
+        local label=entry.revived and "REVIVED!" or (progress and ("REVIVING "..string.format("%.1fs",(match.revive_ticks-progress)/30)) or "HOLD ATTACK 2.5s")
         context.fill(x-55,y-3,110,24,9,27,22,225)
         font.gdi(context,label,x,y,0x9bf6b6,nil,"center")
         if progress then
             context.fill(x-48,y+17,96,4,35,65,49)
-            local w=math.floor(96*progress/90)
+            local w=math.floor(96*progress/match.revive_ticks)
             if w>0 then context.fill(x-48,y+17,w,4,85,235,140) end
         end
     end

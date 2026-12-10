@@ -749,7 +749,8 @@ local function stop_motion(v)
     v.catching,v.caught_by,v.catch_timer=0,0,0
     v.blocked_up,v.blocked_down,v.blocked_left,v.blocked_right=false,false,false,false
 end
-local revive_ticks=90
+match.revive_ticks=75
+local revive_ticks=match.revive_ticks
 local function revive_enabled(state)
     return state.stage_run and state.stage_run.custom and state.round_counter==0
         and state.stage_run.result==0 and not state.stage_run.custom_error
@@ -831,13 +832,16 @@ local function revive_fighter(state,target,hp_fraction,mp_fraction)
 end
 
 -- Called after the victory beat, before the next wave or cinematic.
--- Living allies keep their current HP/MP; fallen named companions rejoin.
+-- Living allies keep HP; fallen named companions rejoin. Refill party MP.
 function match.campaign_regroup(state)
     if not (state.stage_run and state.stage_run.custom) then return 0 end
     local count=0
     for slot=0,item_slots-1 do
         local v=state.items[slot]
-        if campaign_companion(v) and v.hp<=0 and revive_fighter(state,v,0.30,0.20) then count=count+1 end
+        if campaign_companion(v) and v.hp<=0 and revive_fighter(state,v,1,1) then count=count+1 end
+        if (human_fighter(v) and v.team==constants.teams.player_one) or campaign_companion(v) then
+            v.mp=points_full
+        end
     end
     return count
 end
@@ -866,7 +870,7 @@ function match.revive_update(state,intents)
                 and old.progress or 0)+1
             local target=intent.victim
             if progress>=revive_ticks then
-                revive_fighter(state,target,0.30,0.20)
+                revive_fighter(state,target,1,0.20)
             else
                 intent.progress=progress
                 next_channels[slot]=intent
