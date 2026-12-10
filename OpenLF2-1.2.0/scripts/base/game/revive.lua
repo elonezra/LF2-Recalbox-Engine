@@ -1,80 +1,80 @@
 -- SPDX-License-Identifier: MIT
--- Local co-op Stage/campaign revival, using a tagged stock milk bottle.
+-- Tagged physical drop, automatic contact collection, independent carried potion.
 local constants=require("base/game/constants")
 local objects=require("base/game/objects")
 local revive={}
-local none=constants.weapon_holder_codes.none
+local HOLD=30
 local function human(v)
     return v and v.human and v.record.kind==constants.record_kinds.character
 end
-local function remove_bottle(state,index,bottle)
-    if bottle.weapon<0 then
-        local holder=state.items[bottle.holder]
-        if holder and holder.held_item==index then holder.weapon,holder.held_item=none,0 end
-    end
-    bottle.weapon,bottle.holder=none,0
-    objects.remove(state,index)
+local function alive(v) return human(v) and v.hp>0 end
+local function eligible_holder(v)
+    if not alive(v) or math.abs(v.y_int)>10 then return false end
+    local s=v.record.frame(v.frame).state
+    local f=constants.frame_states
+    return s~=f.falling and s~=f.caught and s~=f.lying and s~=f.injured
+        and s~=f.frozen and s~=f.burning and s~=f.broken_defend
+end
+local function near(a,b,x,z)
+    return math.abs(a.x_int-b.x_int)<=x and math.abs(a.z_int-b.z_int)<=z
 end
 local function teammate(state,target)
     for slot=0,3 do
         local v=state.items[slot]
-        if human(v) and v~=target and v.hp>0 and v.team==target.team then return v end
+        if alive(v) and v~=target and v.team==target.team then return true end
     end
 end
-function revive.update(state)
-    if not state.revive_enabled or state.round_counter~=0 then return end
-    local stage_id=state.stage_run.id
-    local data=state.revival
-    if not data or data.stage_id~=stage_id then
-        if data then
-            for _,entry in pairs(data.pending) do
-                if state.items[entry.index]==entry.bottle then remove_bottle(state,entry.index,entry.bottle) end
-            end
-        end
-        data={stage_id=stage_id,used={},pending={}}
-        state.revival=data
-    end
-    for slot=0,3 do
-        local target=state.items[slot]
-        local entry=data.pending[slot]
-        local eligible=human(target) and target.hp<=0 and not data.used[slot] and teammate(state,target)
-        if entry and (not eligible or state.items[entry.index]~=entry.bottle) then
-            if state.items[entry.index]==entry.bottle then remove_bottle(state,entry.index,entry.bottle) end
-            data.pending[slot]=nil
-            entry=nil
-        end
-        if eligible and not entry and target.record.frame(target.frame).state==constants.frame_states.lying then
-            local near,far=state.stage.zboundary[1],state.stage.zboundary[2]
-            local right=state.stage_bound>0 and state.stage_bound or state.stage.width
-            local x=math.max(15,math.min(right-15,target.x_int+45))
-            local z=math.max(near,math.min(far,target.z_int))
-            local index=objects.create(state,constants.item_ids.milk,99,0,target.team,x,-65,z,0,0,0,constants.facings.right)
-            if index>=0 then
-                local bottle=state.items[index]
-                bottle.revive_target=slot
-                bottle.hp=constants.points.milk_hp
-                data.pending[slot]={index=index,bottle=bottle}
-            end
-        end
-    end
+local function remove_ground(state,e)
+    if e.index and state.items[e.index]==e.bottle then objects.remove(state,e.index) end
+    e.index,e.bottle=nil,nil
 end
--- Called only when the normal drink animation is active; no ordinary milk healing.
-function revive.use(state,bottle,holder)
-    local data=state.revival
-    local slot=bottle.revive_target
-    local entry=data and data.pending[slot]
+local function drop(state,e,target,x,z,y)
+    local low,high=state.stage.zboundary[1],state.stage.zboundary[2]
+    local right=state.stage_bound>0 and state.stage_bound or state.stage.width
+    local index=objects.create(state,constants.item_ids.milk,99,0,target.team,
+        math.max(15,math.min(right-15,x)),y,math.max(low,math.min(high,z)),0,0,0,constants.facings.right)
+    if index<0 then return false end
+    local bottle=state.items[index]
+    bottle.revive_target=e.target
+    bottle.hp=constants.points.milk_hp
+    e.index,e.bottle=index,bottle
+    return true
+end
+local function valid_target(state,slot)
     local target=state.items[slot]
-    if not entry or entry.bottle~=bottle or state.items[entry.index]~=bottle
-        or data.used[slot] or not human(holder) or holder.hp<=0 or not human(target)
-        or target.hp>0 or target.team~=holder.team
-        or target.record.frame(target.frame).state~=constants.frame_states.lying
-        or math.abs(holder.x_int-target.x_int)>65 or math.abs(holder.z_int-target.z_int)>24
-        or math.abs(holder.y_int)>10 then return false end
+    return human(target) and target.hp<=0 and teammate(state,target) and target or nil
+end
+local function channel(state,e,held)
+    local holder=e.carrier~=nil and state.items[e.carrier]
+    local target=valid_target(state,e.target)
+    if not target or not eligible_holder(holder) or target.team~=holder.team
+        or not near(holder,target,65,24)
+        or target.record.frame(target.frame).state~=constants.frame_states.lying then return false end
+    local keys=held[e.carrier] or ""
+    return keys:find("c",1,true)~=nil and not keys:find("[udlrbf]")
+end
+-- Reserve only stationary Attack close to the intended fallen ally.
+-- No changes to ordinary combat input elsewhere, and no engine weapon slot required.
+function revive.filter_input(state,held)
+    if not state.revive_enabled or state.round_counter~=0 or not state.revival then return held,nil end
+    local view,blocked
+    for _,e in pairs(state.revival.pending) do
+        if channel(state,e,held) then
+            if not view then
+                view,blocked={},{}
+                for k,v in pairs(held) do view[k]=v end
+            end
+            view[e.carrier]=(held[e.carrier] or ""):gsub("c","")
+            blocked[e.carrier]=true
+        end
+    end
+    return view or held,blocked
+end
+local function finish(state,data,e,target)
     local standing=constants.character_frames.standing
     if target.record.frame(standing).undefined then return false end
-    -- Consume only after all validation, and never heal enemies or spend the same bottle twice.
-    data.used[slot],data.pending[slot]=true,nil
-    remove_bottle(state,entry.index,bottle)
+    data.used[e.target],data.pending[e.target]=true,nil
+    remove_ground(state,e)
     target.hp=math.max(1,math.floor(target.max_hp*0.30))
     target.dark_hp=target.hp
     target.mp=math.floor(constants.points.full*0.20)
@@ -85,7 +85,81 @@ function revive.use(state,bottle,holder)
     target.y,target.y_int=0,0
     target.blink=90
     target.revive_flash_until=state.frame_number+60
-    holder.frame,holder.wait_counter=standing,0
     return true
+end
+function revive.update(state,held,blocked)
+    if not state.revive_enabled or state.round_counter~=0 then return end
+    held=held or {}
+    local data=state.revival
+    local stage_id=state.stage_run.id
+    if not data or data.stage_id~=stage_id then
+        if data then for _,e in pairs(data.pending) do remove_ground(state,e) end end
+        data={stage_id=stage_id,used={},pending={}}
+        state.revival=data
+    end
+    local occupied={}
+    for slot=0,3 do
+        local v=state.items[slot]
+        if human(v) then v.revive_carry_target,v.revive_progress=nil,nil end
+        local e=data.pending[slot]
+        if e and e.carrier~=nil then occupied[e.carrier]=true end
+    end
+    for slot=0,3 do
+        local target=valid_target(state,slot)
+        local e=data.pending[slot]
+        if not target or data.used[slot] then
+            if e then
+                remove_ground(state,e)
+                if e.carrier~=nil then occupied[e.carrier]=nil end
+                data.pending[slot]=nil
+            end
+        elseif not e and target.record.frame(target.frame).state==constants.frame_states.lying then
+            e={target=slot,progress=0}
+            data.pending[slot]=e
+            drop(state,e,target,target.x_int+45,target.z_int,-65)
+        end
+        if e and data.pending[slot]==e then
+            if e.carrier~=nil then
+                local holder=state.items[e.carrier]
+                if not alive(holder) or holder.team~=target.team or holder.hp<e.last_hp
+                    or holder.record.frame(holder.frame).state==constants.frame_states.falling then
+                    local x,z=holder and holder.x_int or target.x_int,holder and holder.z_int or target.z_int
+                    occupied[e.carrier]=nil
+                    e.carrier,e.progress,e.cooldown=nil,0,20
+                    drop(state,e,target,x,z,-25)
+                else
+                    e.last_hp=holder.hp
+                    if blocked and blocked[e.carrier] and channel(state,e,held) then
+                        e.progress=e.progress+1
+                        if e.progress>=HOLD then
+                            if finish(state,data,e,target) then occupied[e.carrier]=nil
+                            else e.progress=0 end
+                        end
+                    else e.progress=0 end
+                    if data.pending[slot]==e then
+                        holder.revive_carry_target=slot
+                        holder.revive_progress=e.progress
+                    end
+                end
+            else
+                if e.index and state.items[e.index]~=e.bottle then e.index,e.bottle=nil,nil end
+                if not e.index then drop(state,e,target,target.x_int+45,target.z_int,-65) end
+                if (e.cooldown or 0)>0 then e.cooldown=e.cooldown-1
+                elseif e.bottle and math.abs(e.bottle.y_int)<=12 then
+                    for carrier=0,3 do
+                        local v=state.items[carrier]
+                        if not occupied[carrier] and eligible_holder(v) and v.team==target.team
+                            and near(v,e.bottle,28,20) then
+                            remove_ground(state,e)
+                            e.carrier,e.last_hp,e.progress=carrier,v.hp,0
+                            occupied[carrier]=true
+                            v.revive_carry_target,v.revive_progress=slot,0
+                            break
+                        end
+                    end
+                end
+            end
+        end
+    end
 end
 return revive

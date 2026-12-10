@@ -71,6 +71,8 @@ function screen.snapshot(state, snapshot)
             entry.hp, entry.max_hp, entry.human = value.hp, value.max_hp, value.human
             entry.lives = value.lives
             entry.revive_target=value.revive_target
+            entry.revive_carry_target=value.revive_carry_target
+            entry.revive_progress=value.revive_progress
             entry.revived=value.revive_flash_until and value.revive_flash_until>state.frame_number
             advance_sparks(value.sparks, entry.sparks)
             order[count] = entry
@@ -306,6 +308,13 @@ local function draw_item(context, stage, view, entry, bounds, lighting)
         font.gdi(context,"REVIVE P"..(entry.revive_target+1),x,y-16,0x8affb7,nil,"center")
     elseif entry.revived then
         font.gdi(context,"REVIVED!",entry.x-camera,entry.z-68,0x8affb7,nil,"center")
+    elseif entry.revive_carry_target~=nil then
+        local x=entry.x-camera
+        local y=entry.z+entry.y-frame.center_y-35
+        font.gdi(context,"REVIVE P"..(entry.revive_carry_target+1).." | HOLD ATK",x,y,0x8affb7,nil,"center")
+        context.fill(x-25,y+16,50,5,15,45,30,220)
+        local progress=math.floor(50*math.min(30,entry.revive_progress or 0)/30)
+        if progress>0 then context.fill(x-25,y+16,progress,5,95,240,145) end
     end
     if entry.lives > 1 then
         -- Remaining lives ("x2"; two digits at most) above the head, in the default font, unclamped.

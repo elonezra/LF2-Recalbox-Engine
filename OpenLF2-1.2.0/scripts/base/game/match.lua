@@ -766,7 +766,18 @@ function match.step(state, held)
             if math.floor(replay_input.flags / bit) % 2 == 1 then state.function_pending[key] = true end
         end
     end
-    if not locked then read_input(state, held) end
+    local revive_blocked
+    if not locked then
+        local input
+        input,revive_blocked=revive.filter_input(state,held)
+        read_input(state,input)
+        if revive_blocked then
+            for slot in pairs(revive_blocked) do
+                local value=state.items[slot]
+                if value then value.keys.attack=false;value.attack_press=0 end
+            end
+        end
+    end
     -- A fresh press of any player's attack or jump key or of a controller's south button ends the demo and the
     -- summary screen (the live input: a replay's players are recorded).
     state.exit_edge = not locked and exit_pressed(state, live)
@@ -823,7 +834,7 @@ function match.step(state, held)
     grab.place_victims(state)
     weapons.check_holders(state)
     weapons.carry(state)
-    revive.update(state)
+    revive.update(state,held,revive_blocked)
     camera.step(state)
     -- The original draws here, before the impulses and the frame advance.
     if state.capture then state.last_snapshot = state.capture(state) end

@@ -6,7 +6,6 @@ local record_kinds = constants.record_kinds
 local objects = require("base/game/objects")
 local catalog = require("base/game/catalog")
 local sounds = require("base/game/sounds")
-local revive = require("base/game/revive")
 local weapons = {}
 
 local function cdiv(a, b)
@@ -38,8 +37,8 @@ end
 
 -- While the holder drinks (state 17): milk (122) gives hp/dark hp and mp, beer (123) mp.
 -- Returns true when the drink ran out and was dropped.
-local function drink(state, value, holder)
-    if value.revive_target~=nil then return revive.use(state,value,holder) end
+local function drink(value, holder)
+    if value.revive_target~=nil then return false end
     local id = value.record.id
     if id == constants.item_ids.milk and value.hp > 0 then
         value.hp = value.hp - constants.milk.hp_consumption
@@ -94,7 +93,7 @@ function weapons.carry(state)
             local holder = state.items[value.holder]
             if not holder or holder.held_item ~= index then
                 value.weapon = constants.weapon_holder_codes.none
-            elseif not (holder.record.frame(holder.frame).state == constants.frame_states.drinking and drink(state, value, holder)) then
+            elseif not (holder.record.frame(holder.frame).state == constants.frame_states.drinking and drink(value, holder)) then
                 local point = holder.record.frame(holder.frame).wpoint
                 value.frame = point.weaponact
                 value.facing = holder.facing
