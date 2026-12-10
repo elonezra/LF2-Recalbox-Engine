@@ -1,0 +1,2 @@
+# Expanded fighter browser: held directions
+First movement immediately, repeat after 12 menu ticks (~400 ms at 30 Hz), then every 3 ticks (~100 ms). Per-player direction and repeat counters. Releasing or changing direction resets repeat. A/B/X remain edge-triggered, including during movement. Applies to normal and campaign via shared browser. Fixture covers four directions, independent two-player hold, and no repeated page/confirmation. Device test still required.

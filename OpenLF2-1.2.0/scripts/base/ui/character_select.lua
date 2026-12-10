@@ -704,36 +704,60 @@ local function browser_layout(count)
     elseif count==2 then return 2,10
     else return 2,4 end
 end
+-- Independent directional repeat at the game's 30 Hz menu tick.
+-- Confirm, back and page remain edge-triggered, including during a held direction.
+local browser_repeat_delay,browser_repeat_interval=12,3
 local function update_browser(state,browser,held,columns,rows)
-    local keys = held[browser.owner] or ""
-    if keys == "" then browser.latched = false; return end
-    if browser.latched then return end
-    browser.latched = true
-    if browser.ready then
-        if pressed(keys,"b") then browser.ready=false end
+    local keys=held[browser.owner] or ""
+    if browser.latched then
+        if keys=="" then browser.latched=false end
         return
     end
-    local count = #browser.entries
+    local previous=browser.previous_keys or ""
+    browser.previous_keys=keys
+    local function fresh(key)
+        return pressed(keys,key) and not pressed(previous,key)
+    end
+    if browser.ready then
+        browser.direction,browser.direction_ticks=nil,0
+        if fresh("b") then browser.ready=false end
+        return
+    end
+    local direction,delta
+    if pressed(keys,"r") then direction,delta="r",1
+    elseif pressed(keys,"l") then direction,delta="l",-1
+    elseif pressed(keys,"u") then direction,delta="u",-columns
+    elseif pressed(keys,"d") then direction,delta="d",columns end
+    local move=false
+    if direction then
+        if browser.direction~=direction then
+            browser.direction,browser.direction_ticks=direction,1
+            move=true
+        else
+            browser.direction_ticks=browser.direction_ticks+1
+            local ticks=browser.direction_ticks
+            move=ticks>=browser_repeat_delay+1 and (ticks-browser_repeat_delay-1)%browser_repeat_interval==0
+        end
+    else
+        browser.direction,browser.direction_ticks=nil,0
+    end
+    local count=#browser.entries
     local page_size=columns*rows
-    local delta = 0
-    if pressed(keys, "r") then delta = 1
-    elseif pressed(keys, "l") then delta = -1
-    elseif pressed(keys, "u") then delta = -columns
-    elseif pressed(keys, "d") then delta = columns
-    elseif pressed(keys, "f") then
-        local page = math.floor((browser.position - 1) / page_size)
-        local pages = math.ceil(count / page_size)
-        local offset = (browser.position - 1) % page_size
-        browser.position = math.min(((page + 1) % pages) * page_size + offset + 1, count)
-    elseif pressed(keys, "c") or pressed(keys, "b") then
-        local selected=pressed(keys,"c")
+    if fresh("c") or fresh("b") then
+        local selected=fresh("c")
         if selected then
             browser.ready=true
             sounds.direct(state,"join")
         else sounds.direct(state,"cancel") end
         return selected and "selected" or "cancel"
+    elseif fresh("f") then
+        local page=math.floor((browser.position-1)/page_size)
+        local pages=math.ceil(count/page_size)
+        local offset=(browser.position-1)%page_size
+        browser.position=math.min(((page+1)%pages)*page_size+offset+1,count)
+    elseif move then
+        browser.position=(browser.position-1+delta)%count+1
     end
-    if delta ~= 0 then browser.position = (browser.position - 1 + delta) % count + 1 end
 end
 local function draw_single_browser(state,browser)
     local count = #browser.entries

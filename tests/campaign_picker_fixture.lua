@@ -64,4 +64,33 @@ assert(late.browsers[0] and late.browsers[1]) -- unjoined P2 can use X directly
 join();join("r","d")
 assert(late.browsers[0].position==2 and late.browsers[1].position==3)
 assert(picker.describe(late):find("browsers=P1:2:select,P2:3:select",1,true))
+-- First press moves immediately, then after 12 ticks, every 3 ticks.
+-- Test each direction with a fresh browser to avoid page/layout dependencies.
+for _,case in ipairs({{"r",1},{"l",-1},{"u",-4},{"d",4}}) do
+    local repeat_state=picker.create_campaign(1)
+    press(repeat_state,"")
+    local b=repeat_state.browsers[0]
+    b.position=100
+    press(repeat_state,case[1]);assert(b.position==100+case[2])
+    for _=1,11 do press(repeat_state,case[1]) end
+    assert(b.position==100+case[2])
+    press(repeat_state,case[1]);assert(b.position==100+2*case[2])
+    for _=1,3 do press(repeat_state,case[1]) end
+    assert(b.position==100+3*case[2])
+    press(repeat_state,"");press(repeat_state,case[1])
+    assert(b.position==100+4*case[2])
+end
+local concurrent=picker.create_campaign(2)
+press(concurrent,"","")
+for _=1,16 do press(concurrent,"d","r") end
+assert(concurrent.browsers[0].position==8 and concurrent.browsers[1].position==5)
+press(concurrent,"d","f")
+local page=concurrent.browsers[1].position
+for _=1,20 do press(concurrent,"d","f") end
+assert(concurrent.browsers[1].position==page)
+assert(concurrent.browsers[0].position~=8)
+press(concurrent,"d","c")
+assert(concurrent.browsers[1].ready)
+for _=1,20 do press(concurrent,"d","c") end
+assert(concurrent.browsers[1].ready and concurrent.browsers[1].position==page)
 print("shared multiplayer picker fixture passed")
