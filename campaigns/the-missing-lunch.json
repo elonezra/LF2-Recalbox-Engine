@@ -564,7 +564,7 @@
               {
                 "op": "say",
                 "actor": "npc",
-                "text": "Ichiraku. But you will never get my stamp!"
+                "text": "The Shining Hotel. But you will never get my stamp!"
               },
               {
                 "op": "say",
@@ -599,12 +599,12 @@
     },
     {
       "id": "03",
-      "title": "Ramen Without a Reservation",
+      "title": "Dinner Without a Reservation",
       "map": {
-        "preferred_name": "Ichiraku Ramen",
-        "resolved_row": 87,
-        "resolved_id": 1072,
-        "resolved_path": "bg/e/086/bg.dat",
+        "preferred_name": "Shining Hotel",
+        "resolved_row": 107,
+        "resolved_id": 1091,
+        "resolved_path": "bg/e/106/bg.dat",
         "category_hints": [
           "comedy"
         ]
@@ -1116,7 +1116,7 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Yes, but what about the manifest?"
+                "text": "Now, the manifest, please."
               },
               {
                 "op": "say",
