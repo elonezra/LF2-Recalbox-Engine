@@ -96,7 +96,77 @@
               "solo": 2,
               "coop": 3
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 75,
+                "z": 450,
+                "facing": "right"
+              },
+              {
+                "key": "john",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 620,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 30,
+                "z": 610,
+                "facing": "right",
+                "coop_only": true
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 290,
+                "z": 450,
+                "frames": 42
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 235,
+                "z": 610,
+                "frames": 42
+              },
+              {
+                "op": "move",
+                "actor": "john",
+                "x": 480,
+                "z": 500,
+                "frames": 26
+              },
+              {
+                "op": "say",
+                "actor": "john",
+                "text": "The raiders are closing in. Do not let them reach the village."
+              },
+              {
+                "op": "face",
+                "actor": "hero",
+                "facing": "right"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
         },
         {
           "enemies": [
@@ -112,7 +182,69 @@
               "solo": 2,
               "coop": 3
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 230,
+                "z": 450,
+                "facing": "right"
+              },
+              {
+                "key": "john",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 390,
+                "z": 600,
+                "facing": "right"
+              },
+              {
+                "key": "mark",
+                "speaker": {
+                  "id": 32,
+                  "name": "Mark"
+                },
+                "x": 730,
+                "z": 450,
+                "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 185,
+                "z": 610,
+                "facing": "right",
+                "coop_only": true
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "mark",
+                "x": 550,
+                "z": 450,
+                "frames": 35
+              },
+              {
+                "op": "say",
+                "actor": "mark",
+                "text": "So you came for the seal fragment? You are too late."
+              },
+              {
+                "op": "say",
+                "actor": "john",
+                "text": "That is their commander. Stop him!"
+              }
+            ]
+          }
         }
       ],
       "outro": [
@@ -186,7 +318,69 @@
               "solo": 2,
               "coop": 4
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 180,
+                "z": 500,
+                "facing": "right"
+              },
+              {
+                "key": "freeze",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 410,
+                "z": 560,
+                "facing": "right"
+              },
+              {
+                "key": "justin",
+                "speaker": {
+                  "id": 39,
+                  "name": "Justin"
+                },
+                "x": 720,
+                "z": 490,
+                "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 135,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "justin",
+                "x": 550,
+                "z": 490,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "justin",
+                "text": "Hand over the fragment, Freeze. Your time is up."
+              },
+              {
+                "op": "say",
+                "actor": "freeze",
+                "text": "I knew Julian would send his guard. Stand with me."
+              }
+            ]
+          }
         }
       ],
       "outro": [
@@ -269,7 +463,69 @@
               "solo": 1,
               "coop": 2
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 180,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "firen",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 340,
+                "z": 500,
+                "facing": "right"
+              },
+              {
+                "key": "bat",
+                "speaker": {
+                  "id": 68,
+                  "name": "Bat"
+                },
+                "x": 725,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 135,
+                "z": 580,
+                "facing": "right",
+                "coop_only": true
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "bat",
+                "x": 540,
+                "z": 500,
+                "frames": 40
+              },
+              {
+                "op": "say",
+                "actor": "bat",
+                "text": "The flames will not save you. The fortress is already ours."
+              },
+              {
+                "op": "say",
+                "actor": "firen",
+                "text": "Then we will take it back."
+              }
+            ]
+          }
         }
       ],
       "outro": [
@@ -343,7 +599,76 @@
               "solo": 1,
               "coop": 1
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 150,
+                "z": 500,
+                "facing": "right"
+              },
+              {
+                "key": "louis",
+                "speaker": {
+                  "id": 6,
+                  "name": "Louis"
+                },
+                "x": 360,
+                "z": 550,
+                "facing": "right"
+              },
+              {
+                "key": "justin",
+                "speaker": {
+                  "id": 39,
+                  "name": "Justin"
+                },
+                "x": 730,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 105,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "louis",
+                "x": 270,
+                "z": 550,
+                "frames": 20
+              },
+              {
+                "op": "move",
+                "actor": "justin",
+                "x": 540,
+                "z": 500,
+                "frames": 35
+              },
+              {
+                "op": "say",
+                "actor": "louis",
+                "text": "The last gate is ahead. Their elite guard will not surrender easily."
+              },
+              {
+                "op": "say",
+                "actor": "justin",
+                "text": "Nobody passes!"
+              }
+            ]
+          }
         }
       ],
       "outro": [
@@ -413,7 +738,87 @@
               "solo": 1,
               "coop": 1
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 110,
+                "z": 500,
+                "facing": "right"
+              },
+              {
+                "key": "julian",
+                "speaker": {
+                  "id": 52,
+                  "name": "Julian"
+                },
+                "x": 710,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 65,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 250,
+                "z": 500,
+                "frames": 32
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 660,
+                "frames": 32
+              },
+              {
+                "op": "camera",
+                "x": 65,
+                "frames": 24
+              },
+              {
+                "op": "move",
+                "actor": "julian",
+                "x": 550,
+                "z": 500,
+                "frames": 36
+              },
+              {
+                "op": "say",
+                "actor": "julian",
+                "text": "Your journey ends here. The seal will never be whole again."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "It ends when we say it ends."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Together. We did not come this far to turn back."
+              },
+              {
+                "op": "wait",
+                "frames": 20
+              }
+            ]
+          }
         }
       ],
       "outro": [
