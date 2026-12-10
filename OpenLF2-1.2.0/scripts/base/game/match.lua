@@ -744,7 +744,115 @@ local function stop_motion(v)
     v.catching,v.caught_by,v.catch_timer=0,0,0
     v.blocked_up,v.blocked_down,v.blocked_left,v.blocked_right=false,false,false,false
 end
+local revive_ticks=90
+local function revive_enabled(state)
+    return state.stage_run and state.stage_run.custom and state.round_counter==0
+        and state.stage_run.result==0 and not state.stage_run.custom_error
+        and state.stage_run.phase_done~=1 and not state.replay and not state.recording and not state.random_game
+end
+local function human_fighter(v)
+    return v and v.human and v.record.kind==record_kinds.character
+end
+local function can_revive(state,slot,target_slot)
+    local holder,target=state.items[slot],state.items[target_slot]
+    if slot==target_slot or not human_fighter(holder) or not human_fighter(target)
+        or holder.hp<=0 or target.hp>0 or holder.team~=target.team
+        or (state.revive_used and state.revive_used[target_slot])
+        or math.abs(holder.x_int-target.x_int)>65 or math.abs(holder.z_int-target.z_int)>24
+        or math.abs(holder.y_int)>5 or math.abs(target.y_int)>5 then return false end
+    local fs=constants.frame_states
+    local hs=holder.record.frame(holder.frame).state
+    return (hs==fs.standing or hs==fs.walking)
+        and target.record.frame(target.frame).state==fs.lying
+        and find_pose(target,fs.standing,character_frames.standing)~=nil
+end
+local function nearest_downed(state,slot)
+    local best,dist
+    for target=0,3 do
+        if can_revive(state,slot,target) then
+            local a,b=state.items[slot],state.items[target]
+            local d=math.abs(a.x_int-b.x_int)+math.abs(a.z_int-b.z_int)
+            if not dist or d<dist then best,dist=target,d end
+        end
+    end
+    return best
+end
+function match.revive_prepare(state,held)
+    if not revive_enabled(state) or held.network then return held,{} end
+    local intents,claimed,filtered={},{},nil
+    for slot=0,3 do
+        local target=nearest_downed(state,slot)
+        local keys=held[slot] or ""
+        if target~=nil and not claimed[target] and keys:find("c",1,true) and not keys:find("[udlrbf]") then
+            local v=state.items[slot]
+            claimed[target]=true
+            intents[slot]={target=target,holder=v,victim=state.items[target],hp=v.hp}
+            if not filtered then
+                filtered={}
+                for k,val in pairs(held) do filtered[k]=val end
+            end
+            filtered[slot]=keys:gsub("c","")
+        end
+    end
+    if filtered then speed.fast=false end
+    return filtered or held,intents
+end
+function match.revive_cancel(state)
+    state.revive_channels={}
+    for slot=0,3 do
+        local v=state.items[slot]
+        if v then v.revive_hint,v.revive_progress=nil,nil end
+    end
+end
+function match.revive_update(state,intents)
+    if not revive_enabled(state) then match.revive_cancel(state);return end
+    state.revive_used=state.revive_used or {}
+    local previous=state.revive_channels or {}
+    local next_channels={}
+    for slot=0,3 do
+        local v=state.items[slot]
+        if v then v.revive_hint,v.revive_progress=nil,nil end
+    end
+    for slot=0,3 do
+        local target=nearest_downed(state,slot)
+        if target~=nil then state.items[target].revive_hint=true end
+    end
+    for slot=0,3 do
+        local intent=intents[slot]
+        if intent and can_revive(state,slot,intent.target)
+            and state.items[slot]==intent.holder and state.items[intent.target]==intent.victim
+            and intent.holder.hp>=intent.hp and intent.holder.hit_lag==0
+            and not intent.holder.hit_this_frame then
+            local old=previous[slot]
+            local progress=(old and old.target==intent.target and old.victim==intent.victim and old.holder==intent.holder
+                and old.progress or 0)+1
+            local target=intent.victim
+            if progress>=revive_ticks then
+                local standing=find_pose(target,constants.frame_states.standing,character_frames.standing)
+                clear_character_input(target)
+                stop_motion(target)
+                pose(target,standing)
+                target.y,target.y_int=0,0
+                target.hp=math.max(1,math.floor(target.max_hp*0.30))
+                target.dark_hp=target.hp
+                target.mp=math.floor(points_full*0.20)
+                target.timer_b0,target.timer_b8,target.timer_ec=0,0,0
+                target.blink=90
+                target.revive_flash_until=state.frame_number+60
+                target.revive_hint,target.revive_progress=nil,nil
+                state.revive_used[intent.target]=true
+            else
+                intent.progress=progress
+                next_channels[slot]=intent
+                target.revive_progress=progress
+            end
+        end
+    end
+    state.revive_channels=next_channels
+end
+
 function match.campaign_reset(state)
+    match.revive_cancel(state)
     -- Chapter/wave boundary: no stale projectiles, carried weapons or opoint
     -- objects can resume after the story. Keep every character and its stats.
     for index=0,item_slots-1 do
@@ -878,7 +986,17 @@ function match.step(state, held)
             if math.floor(replay_input.flags / bit) % 2 == 1 then state.function_pending[key] = true end
         end
     end
-    if not locked then read_input(state, held) end
+    local revive_intents={}
+    if not locked then
+        local input
+        input,revive_intents=match.revive_prepare(state,held)
+        read_input(state,input)
+        for slot in pairs(revive_intents) do
+            clear_character_input(state.items[slot])
+        end
+    else
+        match.revive_cancel(state)
+    end
     -- A fresh press of any player's attack or jump key or of a controller's south button ends the demo and the
     -- summary screen (the live input: a replay's players are recorded).
     state.exit_edge = not locked and exit_pressed(state, live)
@@ -935,6 +1053,8 @@ function match.step(state, held)
     grab.place_victims(state)
     weapons.check_holders(state)
     weapons.carry(state)
+    if not held.network then match.revive_update(state,revive_intents)
+    else match.revive_cancel(state) end
     camera.step(state)
     -- The original draws here, before the impulses and the frame advance.
     if state.capture then state.last_snapshot = state.capture(state) end

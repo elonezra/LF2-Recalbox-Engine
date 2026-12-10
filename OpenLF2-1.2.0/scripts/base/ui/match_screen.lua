@@ -72,6 +72,9 @@ function screen.snapshot(state, snapshot)
             entry.hp, entry.max_hp, entry.human = value.hp, value.max_hp, value.human
             entry.lives = value.lives
             entry.campaign_ally_name=value.campaign_ally_name
+            entry.revive_hint=value.revive_hint
+            entry.revive_progress=value.revive_progress
+            entry.revived=value.revive_flash_until and value.revive_flash_until>state.frame_number
             advance_sparks(value.sparks, entry.sparks)
             order[count] = entry
         end
@@ -96,6 +99,7 @@ end
 local notice_ticks=60
 local settle_min,settle_max=45,90
 local function begin_result(state,kind)
+    match.revive_cancel(state.match)
     state.victory_hold={kind=kind,settling=true,elapsed=0,remaining=notice_ticks}
     speed.fast=false
 end
@@ -406,6 +410,19 @@ local function draw_item(context, stage, view, entry, bounds, lighting)
             if x > constants.screen.width - length * 9 then x = constants.screen.width - length * 9 end
         end
         glyphs(context, sheet, label, x, entry.z + 3, 9)
+    end
+    if entry.revive_hint or entry.revived then
+        local x=math.max(55,math.min(constants.screen.width-55,entry.x-camera))
+        local y=math.max(125,entry.z+entry.y-64)
+        local progress=entry.revive_progress
+        local label=entry.revived and "REVIVED!" or (progress and ("REVIVING "..string.format("%.1fs",(90-progress)/30)) or "HOLD ATTACK 3s")
+        context.fill(x-55,y-3,110,24,9,27,22,225)
+        font.gdi(context,label,x,y,0x9bf6b6,nil,"center")
+        if progress then
+            context.fill(x-48,y+17,96,4,35,65,49)
+            local w=math.floor(96*progress/90)
+            if w>0 then context.fill(x-48,y+17,w,4,85,235,140) end
+        end
     end
     for _, spark in ipairs(entry.sparks) do
         local source = spark_frames[spark.frame]
