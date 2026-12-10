@@ -835,7 +835,11 @@ local function update_browsers(state,held)
             local result=update_browser(state,browser,held,columns,rows)
             if result=="cancel" then
                 if state.campaign_count then state.campaign_cancelled=true
-                else state.browsers[index]=nil;state.slots[index].latched=true end
+                else
+                    state.browsers[index]=nil
+                    state.slots[index].latched=true
+                    state.slots[index].browser_opt_out=true
+                end
             end
         end
     end
@@ -880,24 +884,43 @@ function selection.update_campaign(state,held,context)
     return state.campaign_ids,state.campaign_cancelled
 end
 
--- While an ordinary browser is open, another player may join with A and open
--- their own browser with X. Other classic slots are not advanced invisibly.
+-- Expand to every joined player who is still choosing a fighter. A single X
+-- opens a shared selection session, rather than requiring a simultaneous chord.
+local function include_joined_browsers(state)
+    if not state.browsers or state.menu~=menus.human_slots then return end
+    for index=0,7 do
+        if browser_count(state)>=4 then break end
+        local slot=state.slots[index]
+        if not state.browsers[index] and slot.phase==slot_phases.choosing_fighter
+            and not slot.browser_opt_out then
+            open_browser(state,index)
+        end
+    end
+end
+
+-- A or X on an empty slot joins directly into the open browser.
 local function join_browsers(state,held)
     for index=0,7 do
         if not state.browsers[index] then
             local slot=state.slots[index]
             local keys=held[index] or ""
             if keys=="" then slot.latched=false
-            elseif slot.phase==slot_phases.empty and pressed(keys,"c") then
-                if trigger(slot) then
+            elseif slot.phase==slot_phases.empty and (pressed(keys,"c") or pressed(keys,"f")) then
+                if trigger(slot,browser_count(state)<4) then
                     slot.phase=slot_phases.choosing_fighter
+                    slot.browser_opt_out=nil
+                    open_browser(state,index)
                     sounds.direct(state,"join")
                 end
             elseif slot.phase==slot_phases.choosing_fighter and pressed(keys,"f") then
-                if trigger(slot,browser_count(state)<4) then open_browser(state,index) end
+                if trigger(slot,browser_count(state)<4) then
+                    slot.browser_opt_out=nil
+                    open_browser(state,index)
+                end
             end
         end
     end
+    include_joined_browsers(state)
 end
 
 function selection.update(state, held, context)
@@ -921,6 +944,9 @@ function selection.update(state, held, context)
     image(state, "pe/charmenu", 40, 33)
     slots_pass(state, held)
     if state.browsers then
+        -- Fresh overlay session: include every already joined fighter slot.
+        for index=0,7 do state.slots[index].browser_opt_out=nil end
+        include_joined_browsers(state)
         state.display = {}
         draw_browser(state)
         for _, sound in ipairs(sounds.flush(state)) do context.sound(sound.resource, sound.volume, sound.pan) end
@@ -973,6 +999,15 @@ function selection.describe(state)
         local slot = state.slots[index]
         slots[#slots + 1] = string.format("%d:%d:%d", slot.phase, slot.fighter, slot.team)
     end
-    return string.format("menu=%d countdown=%d slots=%s", state.menu, state.countdown, table.concat(slots, ","))
+    local result=string.format("menu=%d countdown=%d slots=%s", state.menu, state.countdown, table.concat(slots, ","))
+    if state.browsers then
+        local active={}
+        for index=0,7 do
+            local b=state.browsers[index]
+            if b then active[#active+1]=string.format("P%d:%d:%s",index+1,b.position,b.ready and "ready" or "select") end
+        end
+        result=result.." browsers="..table.concat(active,",")
+    end
+    return result
 end
 return selection
