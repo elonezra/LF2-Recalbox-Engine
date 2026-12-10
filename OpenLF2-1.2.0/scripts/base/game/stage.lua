@@ -283,6 +283,44 @@ function stage.join_campaign_allies(state,run,allies)
     end
 end
 
+-- Separate teams at each custom campaign wave boundary, preserving stats.
+function stage.campaign_formation(state)
+    local near,far=state.stage.zboundary[1],state.stage.zboundary[2]
+    local width=math.min(state.stage_bound,constants.screen.width)
+    local friends,enemies={},{}
+    for index=0,constants.item_slots-1 do
+        local v=state.items[index]
+        if v and v.record.kind==record_kinds.character then
+            if v.team==constants.teams.enemies then
+                if v.hp>0 then enemies[#enemies+1]=v end
+            elseif v.human or v.campaign_ally_name then
+                friends[#friends+1]=v
+            end
+        end
+    end
+    local function place(v,x,z,facing)
+        v.x_int,v.z_int=math.floor(x),math.floor(z)
+        v.x,v.z=v.x_int,v.z_int
+        v.y,v.y_int=0,0
+        v.vx,v.vy,v.vz=0,0,0
+        v.facing=facing
+        v.order_x,v.order_z=constants.no_order,constants.no_order
+        v.follow_order,v.last_target=0,-1
+    end
+    for i,v in ipairs(friends) do
+        local x=100+math.floor((i-1)/2)*45
+        local z=near+(far-near)*(i%2==1 and 0.35 or 0.65)
+        place(v,math.min(width*0.32,x),z,constants.facings.right)
+    end
+    local rows=math.ceil(#enemies/3)
+    for i,v in ipairs(enemies) do
+        local column=(i-1)%3
+        local row=math.floor((i-1)/3)
+        place(v,width-255+column*75,near+(far-near)*(row+1)/(rows+1),constants.facings.left)
+    end
+    state.camera,state.camera_step=0,0
+end
+
 -- Campaign phases are finite authored waves, not stock Stage corridors.
 -- Count living enemies, not lingering corpses, and never enter stock GO/shutter logic.
 local function custom_update(state, run)
@@ -307,6 +345,7 @@ local function custom_update(state, run)
         end
         local joined, problem=pcall(stage.join_campaign_allies,state,run,phase_data(run,run.phase).allies)
         if not joined then run.custom_error=tostring(problem);return display end
+        stage.campaign_formation(state)
         run.phase_done = 0
         run.go = 0
     end

@@ -1,0 +1,2 @@
+# The Missing Lunch
+Eight chapters, 24 waves, 17 cinematic scenes, solo/local co-op. Estimated 45–70 minutes, unmeasured. P2 has original dialogue throughout all scenes, with two Together callbacks. Existing chapter checkpoints and unlimited human revival retained. All map and fighter references resolved against catalog metadata. The wave formation applies to all custom campaigns, groups human players and authored allies on the left and living enemies on the right; retains health, MP and death state and resets camera. Ordinary Stage unchanged. Native and physical QA pending.
