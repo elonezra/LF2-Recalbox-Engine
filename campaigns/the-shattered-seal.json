@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "the-shattered-seal",
   "title": "The Shattered Seal",
-  "status": "authoring_draft_requires_catalog_and_runtime",
+  "status": "catalog_resolved_dev_untested",
   "language": "en",
   "players": {
     "min": 1,
@@ -53,9 +53,10 @@
           "city",
           "forest"
         ],
-        "preferred_name": null,
-        "resolved_row": null,
-        "resolved_id": null
+        "preferred_name": "Tai Hom Village",
+        "resolved_row": 9,
+        "resolved_id": 0,
+        "resolved_path": "bg/sys/thv/bg.dat"
       },
       "objective": "Rescue John and clear the raiders.",
       "intro": [
@@ -133,8 +134,10 @@
           "snow_ice",
           "mountain"
         ],
-        "resolved_row": null,
-        "resolved_id": null
+        "resolved_row": 125,
+        "resolved_id": 1109,
+        "preferred_name": "Ice Mountain",
+        "resolved_path": "bg/e/124/bg.dat"
       },
       "objective": "Reach Freeze and survive the ambush.",
       "intro": [
@@ -206,8 +209,10 @@
           "mountain",
           "fortress"
         ],
-        "resolved_row": null,
-        "resolved_id": null
+        "resolved_row": 116,
+        "resolved_id": 1100,
+        "preferred_name": "Lava Cavern",
+        "resolved_path": "bg/e/115/bg.dat"
       },
       "objective": "Defeat the mercenaries before the second fragment is lost.",
       "intro": [
@@ -253,7 +258,7 @@
         {
           "enemies": [
             {
-              "id": 38,
+              "id": 68,
               "name": "Bat",
               "solo": 1,
               "coop": 1
@@ -286,8 +291,10 @@
           "fortress",
           "interior"
         ],
-        "resolved_row": null,
-        "resolved_id": null
+        "resolved_row": 4,
+        "resolved_id": 5,
+        "preferred_name": "The Great Wall",
+        "resolved_path": "bg/sys/gw/bg.dat"
       },
       "objective": "Break through the elite guard and enter the fortress.",
       "intro": [
@@ -331,7 +338,7 @@
               "coop": 3
             },
             {
-              "id": 38,
+              "id": 68,
               "name": "Bat",
               "solo": 1,
               "coop": 1
@@ -359,8 +366,10 @@
           "interior",
           "arena"
         ],
-        "resolved_row": null,
-        "resolved_id": null
+        "resolved_row": 44,
+        "resolved_id": 1029,
+        "preferred_name": "FT's Throne Hall",
+        "resolved_path": "bg/e/043/bg.dat"
       },
       "objective": "Defeat Julian and restore the seal.",
       "intro": [
@@ -432,5 +441,6 @@
       ],
       "next": null
     }
-  ]
+  ],
+  "assets_sha256": "7058bc0e64e30df73025e63ebfdaadaafaf14b7ded632251d6fadb1a8e12d588"
 }
