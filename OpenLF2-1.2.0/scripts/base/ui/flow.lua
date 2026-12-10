@@ -39,6 +39,7 @@ local function gamepad_mode(state)
     if state.active == "match" then
         local match = state.match.match
         -- Paused or replaying: only the pause button stays, to resume.
+        if state.match.story_scene then return "full" end
         if match.replay and not match.replay_ended then return "pause" end
         if state.match.view and state.match.view.paused then return "pause" end
         return "match"
@@ -196,7 +197,7 @@ local function route(state, input, context)
         end
         state.wait_release = true
     elseif (requested == "campaign_victory" or requested == "campaign_defeat" or
-            requested == "campaign_abandon") and state.active == "match" and state.campaigns then
+            requested == "campaign_abandon" or requested == "campaign_scene_error") and state.active == "match" and state.campaigns then
         speed.fast = false
         music.play("bgm/main.wma")
         require("base/ui/campaign_screen").battle_result(state.campaigns, requested)

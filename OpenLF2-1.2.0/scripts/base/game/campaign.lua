@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Pure campaign session state. Combat, rendering and persistence are adapters.
 local campaign = {}
+local scene = require("base/game/campaign_scene")
 
 local function integer(n)
     return type(n) == "number" and n == math.floor(n)
@@ -51,6 +52,10 @@ function campaign.validate(definition, maps, fighters)
             return reject("Invalid waves: " .. chapter.title)
         end
         for _, wave in ipairs(chapter.waves) do
+            if wave.scene then
+                local valid, problem = scene.validate(wave.scene, actor)
+                if not valid then return reject(chapter.title .. ": " .. problem) end
+            end
             local solo, coop = 0, 0
             if type(wave.enemies) ~= "table" or #wave.enemies == 0 then
                 return reject("Empty wave: " .. chapter.title)

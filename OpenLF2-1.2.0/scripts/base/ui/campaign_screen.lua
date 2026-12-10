@@ -133,7 +133,7 @@ function screen.match_options(state)
             end
         end
         phases[index-1]={bound=constants.screen.width,music="",when_clear_goto_phase=-1,
-            entry_count=#entries,entries=entries}
+            entry_count=#entries,entries=entries,scene=wave.scene}
     end
     return {mode=constants.modes.stage,difficulty=constants.difficulties.normal,
         background=current.map.resolved_row-1,stage_level=9,backgrounds=state.maps,
@@ -147,6 +147,8 @@ function screen.battle_result(state,result)
     elseif result=="campaign_defeat" then
         campaign.battle_result(state.session,"defeat")
         page(state,"defeat")
+    elseif result=="campaign_scene_error" then
+        screen.fail(state,"Cannot load cinematic scene")
     else page(state,"list") end
 end
 function screen.update(state,held,ctx)

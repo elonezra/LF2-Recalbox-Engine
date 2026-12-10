@@ -13,12 +13,13 @@ local rumble = require("base/game/rumble")
 local controls = require("base/ui/controls")
 local options = require("base/game/options")
 local pause_moves = require("base/ui/pause_moves")
+local story_scene = require("base/ui/campaign_scene_view")
 local screen = {}
 local replay_lines, mode_line
 
 -- options: see base/game/match create().
 function screen.create(options)
-    local state = {match = match.create(options)}
+    local state = {match = match.create(options), scene_options=options, scenes_seen={}}
     local snapshots, next_snapshot = {{items = {}}, {items = {}}}, 1
     state.match.capture = function(current)
         local snapshot = screen.snapshot(current, snapshots[next_snapshot])
@@ -88,6 +89,34 @@ function screen.snapshot(state, snapshot)
 end
 
 function screen.update(state, held, context)
+    local current=state.match
+    local run=current.stage_run
+    if run and run.custom then
+        -- A scene runs before its authored wave starts. The simulation does not tick.
+        if state.story_scene then
+            if (held.functions or ""):find("4",1,true) then
+                context.action("campaign_abandon");return
+            end
+            if story_scene.update(state.story_scene,held) then
+                state.story_scene=nil
+                state.scene_release=true
+            end
+            return
+        elseif state.scene_release then
+            if not controls.idle(held) then return end
+            state.scene_release=nil
+        end
+        local next_phase=run.phase+1
+        local phase=run.custom.phases[next_phase]
+        if not current.paused and phase and phase.scene and not state.scenes_seen[next_phase]
+            and (run.phase==-1 or run.phase_done==1) then
+            local ok,scene=pcall(story_scene.create,phase.scene,state.scene_options,current)
+            if not ok then context.action("campaign_scene_error");return end
+            state.story_scene=scene
+            state.scenes_seen[next_phase]=true
+            return
+        end
+    end
     local result = match.step(state.match, held)
     if result == "leave" then
         -- F4 in Championship or during a replay: the game state becomes 10, the title.
@@ -447,6 +476,7 @@ function screen.draw(state, context, window_bounds)
     context.viewport(constants.screen.width, constants.screen.height, 0, 0, 0)
     local view = state.view
     local current = state.match
+    if state.story_scene then story_scene.draw(state.story_scene,context,current.stage);return end
     if not view then return end
     local bounds, passable_bounds, wide
     if window_bounds and (window_bounds.left < 0 or window_bounds.top < 0
