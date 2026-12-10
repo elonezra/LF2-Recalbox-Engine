@@ -362,6 +362,14 @@ local function draw_item(context, stage, view, entry, bounds, lighting)
     end
 end
 
+-- The original HUD has exactly 124 usable horizontal pixels per bar.
+-- Modded fighters may transiently exceed 500 points; clamp rendering only.
+function screen.status_bar_width(points)
+    if type(points)~="number" or points~=points or points<=0 then return 0 end
+    if points>=500 then return 124 end
+    return math.floor(points*31/125)
+end
+
 local function draw_status(context, state)
     for slot = 0, 7 do
         local row, column = math.floor(slot / 4) * 54, (slot % 4) * 198
@@ -372,16 +380,17 @@ local function draw_status(context, state)
             if small then context.image(small:gsub("\\", "/"):lower(), column + 9, row + 7, false) end
             if value.hp > 0 then
                 local function bar(source_y, width, y)
+                    width=math.max(0,math.min(124,width))
                     if width > 0 then context.sprite("pe/bars", {0, source_y, width, 10}, column + 57, row + y, false) end
                 end
-                bar(30, math.floor(value.dark_hp * 31 / 125), 16)
-                bar(20, math.floor(value.hp * 31 / 125), 16)
+                bar(30, screen.status_bar_width(value.dark_hp), 16)
+                bar(20, screen.status_bar_width(value.hp), 16)
                 -- Healing (milk, regeneration): the bar flashes every other tick of the 12-tick counter.
                 if (math.floor(value.regen_timer / constants.healing.timer_base) == 1 or value.heal_timer > 0) and state.counter_12 % 2 == 0 then
-                    bar(40, math.floor(value.hp * 31 / 125), 16)
+                    bar(40, screen.status_bar_width(value.hp), 16)
                 end
                 bar(10, 124, 36)
-                bar(0, math.floor(value.mp * 31 / 125), 36)
+                bar(0, screen.status_bar_width(value.mp), 36)
                 -- Two smooth pulses, only when a recognized combo was rejected for MP.
                 local remaining = (value.low_mp_until or 0) - state.frame_number
                 if value.human and not state.replay and not state.paused and remaining > 0 then

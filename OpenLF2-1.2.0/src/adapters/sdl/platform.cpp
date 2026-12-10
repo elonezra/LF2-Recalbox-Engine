@@ -954,7 +954,11 @@ private:
             }
             if (region.x < 0 || region.y < 0 || region.width <= 0 || region.height <= 0 ||
                 region.x + region.width > texture->w || region.y + region.height > texture->h) {
-                return fail(ErrorCode::format, "sprite rectangle outside texture: " + sprite.resource);
+                return fail(ErrorCode::format, "sprite rectangle outside texture: " + sprite.resource
+                    + " source=(" + std::to_string(region.x) + "," + std::to_string(region.y)
+                    + "," + std::to_string(region.width) + "," + std::to_string(region.height)
+                    + ") texture=(" + std::to_string(texture->w) + "," + std::to_string(texture->h)
+                    + ") destination=(" + std::to_string(sprite.x) + "," + std::to_string(sprite.y) + ")");
             }
             const SDL_FRect source{static_cast<float>(region.x), static_cast<float>(region.y),
                                    static_cast<float>(region.width), static_cast<float>(region.height)};
