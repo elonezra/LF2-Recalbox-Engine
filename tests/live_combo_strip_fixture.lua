@@ -8,16 +8,17 @@ package.preload["base/game/control"]=function()return {describe_moves=function(r
 end}end
 package.preload["base/game/object_data"]=function()return {}end
 package.preload["base/game/catalog"]=function()return {load=function()return {}end}end
-package.preload["base/ui/controls"]=function()return {current=function()return nil end}end
+local settings={sets={{device=1},{device=2},{device=3},{device=4}}}
+package.preload["base/ui/controls"]=function()return {current=function()return settings end}end
 local labels={}
 package.preload["base/ui/font"]=function()return {gdi_width=function(s)return #s*8 end,
- gdi=function(_,s,x,y)assert(x>=0 and y>=510 and y<550);labels[#labels+1]=s end}end
+ gdi=function(_,s,x,y)assert(x>=0 and y>=514 and y<550);labels[#labels+1]=s end}end
 local overlay=require("base/ui/pause_moves")
 local function fighter(name,human)
  return {human=human,hp=100,mp=20,record={id=1,kind=constants.record_kinds.character,data={name=name}}}
 end
 local screen={match={items={[0]=fighter("One",true),[1]=fighter("Two",true),[2]=fighter("CPU",false)},round_counter=0}}
-local ctx={fill=function(x,y,w,h)assert(x>=0 and y>=510 and x+w<=794 and y+h<=550)end}
+local ctx={fill=function(x,y,w,h)assert(x>=0 and y>=514 and x+w<=794 and y+h<=550)end}
 overlay.live_update(screen)
 local state=screen.live_move_state
 assert(#state.order==2 and #state.players[0].moves==2)
@@ -41,6 +42,12 @@ screen.match.items[2]=fighter("Three",true)
 screen.match.items[3]=fighter("Four",true)
 overlay.live_update(screen)
 assert(#state.order==4 and overlay.live_draw(screen,ctx))
+settings.sets[1].device=constants.input_devices.keyboard
+overlay.live_update(screen)
+assert(#state.order==3 and not state.players[0])
+settings.sets[1].device=constants.input_devices.controller_one
+overlay.live_update(screen)
+assert(#state.order==4 and state.players[0])
 screen.match.replay=true
 overlay.live_update(screen)
 assert(not overlay.live_draw(screen,ctx))

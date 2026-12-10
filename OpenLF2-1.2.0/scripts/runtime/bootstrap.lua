@@ -103,6 +103,24 @@ end
 local screen = load_module("base/ui/flow")
 local i18n = load_module("base/i18n/i18n")
 local state = screen.create(runtime_settings or {menu_seed = 0})
+-- Trusted host only: no new IO/print capability is exposed to game modules.
+local diagnostic_frame=0
+local previous_context
+local function diagnostic_line(reason)
+    if not screen.diagnostics then return end
+    local ok,info=pcall(screen.diagnostics,state)
+    if not ok or type(info)~="string" then return end
+    -- Control characters are never emitted; cap each breadcrumb.
+    info=info:gsub("[^ -~]","?"):sub(1,600)
+    local stable=info:gsub(":frame%-?%d+",""):gsub(":hp%-?[%d%.]+","")
+    if reason=="error" or stable~=previous_context or diagnostic_frame%60==0 then
+        previous_context=stable
+        pcall(function()
+            io.stderr:write("[LF2-QA] ",reason," tick=",tostring(diagnostic_frame)," ",info,"\n")
+            io.stderr:flush()
+        end)
+    end
+end
 -- Private frame protocol: fixed-size numeric opcodes, matching FrameOpcode in
 -- the Lua adapter. Reuse one flat buffer; the host validates each field once.
 local FrameOpcode = {
@@ -244,7 +262,12 @@ end
 
 function openlf2_frame(input)
     local success, output, size = protected_call(function() return render(input) end, traceback)
-    if not success then error(output) end
+    if not success then
+        diagnostic_line("error")
+        error(output)
+    end
+    diagnostic_frame=diagnostic_frame+1
+    diagnostic_line("frame")
     return output, size
 end
 return "ready"

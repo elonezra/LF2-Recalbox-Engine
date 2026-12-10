@@ -237,6 +237,13 @@ end
 -- Compact read-only combat hints, reusing the pause overlay's real move parser
 -- and button renderer. Keep the cache independent of pause browsing.
 local live_interval=20*30
+local function controller_human(value,slot)
+    local settings=controls.current()
+    local set=settings and settings.sets[slot+1]
+    return value and value.human and value.record.kind==constants.record_kinds.character
+        and set and set.device>=constants.input_devices.controller_one
+        and set.device<=constants.input_devices.controller_four
+end
 function overlay.live_update(screen)
     local current=screen.match
     if current.replay or current.random_game then
@@ -252,7 +259,7 @@ function overlay.live_update(screen)
     state.order={}
     for slot=0,3 do
         local value=current.items[slot]
-        if value and value.human and value.record.kind==constants.record_kinds.character then
+        if controller_human(value,slot) then
             local player=state.players[slot]
             if not player or player.record~=value.record then
                 local all=new_player(value,"")
@@ -285,7 +292,7 @@ function overlay.live_draw(screen,ctx)
     if current.paused or current.replay or current.random_game or current.round_counter>=100
         or screen.story_scene or not state or #state.order==0 then return false end
     local count=#state.order
-    local height=40
+    local height=36
     local y=constants.screen.height-height
     local width=constants.screen.width
     rect(ctx,0,y,width,height,{7,17,35},225)
@@ -304,12 +311,12 @@ function overlay.live_draw(screen,ctx)
             local cost_label=cost~=nil and ("MP "..cost) or ""
             local cost_width=cost_label~="" and font.gdi_width(cost_label)+8 or 0
             local label="P"..(slot+1).." "..move.name:gsub("_"," ")
-            text(ctx,label,x+5,y+3,w-10-cost_width,0xffffff)
+            text(ctx,label,x+5,y+1,w-10-cost_width,0xffffff)
             if cost_width>0 then
-                text(ctx,cost_label,right-cost_width,y+3,cost_width,
+                text(ctx,cost_label,right-cost_width,y+1,cost_width,
                     value.mp<cost and 0xff7777 or 0x8bc8ff)
             end
-            combo(ctx,slot,move,x+5,y+19,right-4)
+            combo(ctx,slot,move,x+5,y+16,right-4)
             -- One thin countdown line, no extra labels or sprites over the arena.
             local remaining=math.floor((w-2)*(live_interval-player.ticks)/live_interval)
             if remaining>0 then rect(ctx,x+1,y+height-2,remaining,2,accent,210) end

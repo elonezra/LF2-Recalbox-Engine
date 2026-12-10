@@ -478,6 +478,7 @@ function screen.outcome(state)
 end
 
 function screen.draw(state, context, window_bounds)
+    state.live_strip_visible=false
     context.viewport(constants.screen.width, constants.screen.height, 0, 0, 0)
     local view = state.view
     local current = state.match
@@ -599,7 +600,8 @@ function screen.draw(state, context, window_bounds)
     end
     -- The strip occupies the classic mode caption area during active play.
     -- Keep the original caption when the strip is not shown.
-    if not pause_moves.live_draw(state,context) then mode_line(context, current, replaying) end
+    state.live_strip_visible=pause_moves.live_draw(state,context)
+    if not state.live_strip_visible then mode_line(context, current, replaying) end
 end
 
 return screen

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 from hotkey import watch
 
@@ -74,6 +75,19 @@ def start(check, log):
     return status if status >= 0 else 128 - status
 
 
+def preserve_previous_log(name):
+    """Keep a bounded history before truncating the active log."""
+    path = STATE / name
+    if not path.is_file() or not path.stat().st_size:
+        return
+    history = STATE / 'log-history'
+    history.mkdir(exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    path.replace(history / f'{name}.{stamp}')
+    for old in sorted(history.glob(f'{name}.*'), reverse=True)[5:]:
+        old.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -81,10 +95,12 @@ def main():
     args, _ = parser.parse_known_args()
     STATE.mkdir(parents=True, exist_ok=True)
     if args.on_vt:
+        preserve_previous_log('game.log')
         with (STATE / 'game.log').open('w', buffering=1) as log:
             return run_logged(args.check, log)
     with (STATE / 'launch.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        preserve_previous_log('launcher.log')
         with (STATE / 'launcher.log').open('w', buffering=1) as log:
             if args.check:
                 return run_logged(True, log)

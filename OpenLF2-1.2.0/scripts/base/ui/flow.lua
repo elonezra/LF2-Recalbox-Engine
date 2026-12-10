@@ -344,6 +344,42 @@ local function route(state, input, context)
         state.wait_release = true
     elseif requested then context.action(requested) end
 end
+-- Bounded structured diagnostics: no player names, paths, network addresses,
+-- settings contents, raw input or dialogue text.
+function flow.diagnostics(state)
+    local out={"screen="..tostring(state.active)}
+    local c=state.campaigns
+    if c and (state.active=="campaigns" or state.active=="match") then
+        out[#out+1]="page="..tostring(c.page)
+        local session=c.session
+        if session then
+            out[#out+1]="campaign="..tostring(session.definition.id)
+            out[#out+1]="chapter="..tostring(session.chapter)
+            out[#out+1]="phase="..tostring(session.phase)
+        end
+    end
+    if state.active=="match" and state.match then
+        local screen=state.match
+        local current=screen.match
+        out[#out+1]="mode="..tostring(current.mode)
+        out[#out+1]="map_row="..tostring(current.background_row)
+        out[#out+1]="paused="..tostring(current.paused)
+        local run=current.stage_run
+        if run then out[#out+1]="wave="..tostring(run.phase) end
+        local scene=screen.story_scene
+        if scene then out[#out+1]="scene_step="..tostring(scene.index) end
+        local players={}
+        for slot=0,3 do
+            local v=current.items[slot]
+            if v and v.human then
+                players[#players+1]=string.format("P%d:%s:frame%s:hp%s",slot+1,
+                    tostring(v.record.id),tostring(v.frame),tostring(v.hp))
+            end
+        end
+        out[#out+1]="fighters="..table.concat(players,",")
+    end
+    return table.concat(out," ")
+end
 function flow.describe(state)
     local module = screen_module(state.active)
     local detail = module.describe and module.describe(screen_state(state)) or ""
@@ -372,13 +408,14 @@ function flow.draw(state, context)
         touch_gamepad.draw(state.touch_gamepad, context)
     end
     local status = recording.status_text()
-    if status then font.gdi(context, i18n.clip(status, 128), 3, 0x213, recording.status_color())
-    elseif state.volume_text then font.gdi(context, state.volume_text, 3, 0x213, 0x00ff00) end
+    local status_y=state.active=="match" and state.match.live_strip_visible and 494 or 0x213
+    if status then font.gdi(context, i18n.clip(status, 128), 3, status_y, recording.status_color())
+    elseif state.volume_text then font.gdi(context, state.volume_text, 3, status_y, 0x00ff00) end
     -- Show FPS (OpenLF2 extension): centered on the statusbar line so it never overlaps the
     -- left-aligned text.
     if shown_options.show_fps and state.fps then
         local fps_text = "FPS: " .. state.fps .. (state.display_fps and " / " .. state.display_fps or "")
-        font.gdi(context, fps_text, math.floor((constants.screen.width - font.gdi_width(fps_text)) / 2), 0x213)
+        font.gdi(context, fps_text, math.floor((constants.screen.width - font.gdi_width(fps_text)) / 2), status_y)
     end
     if state.quit_dialog then quit_dialog.draw(state.quit_dialog, context) end
 end
