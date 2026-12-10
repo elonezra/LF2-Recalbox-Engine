@@ -55,7 +55,7 @@ function title.update(state, held, context)
         local destination = destinations[state.selection + 1]
         if destination == "demo" and not state.replay_disabled then destination = "campaigns" end
         context.action(destination)
-    elseif input == "b" or input == "f" then
+    elseif input == "b" then
         if not state.replay_disabled then context.action("launch") end
     end
     for _, sound in ipairs(sounds.flush(state)) do context.sound(sound.resource, sound.volume, sound.pan) end
@@ -82,7 +82,7 @@ function title.draw(state, context)
         local active = state.selection == 5
         context.fill(244, 338 + offset, 305, 25, active and 35 or 14, active and 75 or 32, active and 135 or 75)
         font.draw(context, "CAMPAIGNS", 397, 342 + offset, nil, nil, "center")
-        font.draw(context, "Attack: select   Jump / Defend: back", 397, 460 + offset, nil, nil, "center")
+        font.draw(context, "A / Enter: select   B / Jump key: back", 397, 460 + offset, nil, nil, "center")
     end
     if state.showing_keys then
         context.sprite("pe/menu_clip5", {0, 389, 530, 200}, 5, 0x27, true)

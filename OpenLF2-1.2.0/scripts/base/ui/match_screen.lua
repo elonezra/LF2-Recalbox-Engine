@@ -13,12 +13,13 @@ local rumble = require("base/game/rumble")
 local controls = require("base/ui/controls")
 local options = require("base/game/options")
 local pause_moves = require("base/ui/pause_moves")
+local pause_menu = require("base/ui/pause_menu")
 local screen = {}
 local replay_lines, mode_line
 
 -- options: see base/game/match create().
 function screen.create(options)
-    local state = {match = match.create(options)}
+    local state = {match = match.create(options), start_options = options}
     local snapshots, next_snapshot = {{items = {}}, {items = {}}}, 1
     state.match.capture = function(current)
         local snapshot = screen.snapshot(current, snapshots[next_snapshot])
@@ -119,6 +120,7 @@ function screen.update(state, held, context)
             local value = state.match.items[slot]
             if value and value.human and value.hp > 0 then alive = true end
         end
+        if run.custom_error then context.action("campaign_wave_error"); return end
         if result == "finished" then context.action("campaign_abandon"); return end
         if not alive then context.action("campaign_defeat"); return end
         if run.result == 1 then context.action("campaign_victory"); return end
@@ -128,6 +130,8 @@ function screen.update(state, held, context)
     end
     state.view = state.match.last_snapshot
     pause_moves.update(state, held)
+    local action = pause_menu.update(state, controls.menu_input(held))
+    if action then context.action(action) end
 end
 
 local function bold_text(context, text, x, y)
@@ -533,7 +537,8 @@ function screen.draw(state, context, window_bounds)
     draw_status(context, current)
     if view.paused then
         pause_moves.draw(state, context)
-        context.image("pe/pause", 360, 288, true)
+        if state.pause_menu_state then pause_menu.draw(state, context)
+        else context.image("pe/pause", 360, 288, true) end
         return
     end
     -- After the end loop: the demo's exit hint and DEMO picture, or the function-key line (GDI

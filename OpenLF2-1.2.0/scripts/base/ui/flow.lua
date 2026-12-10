@@ -133,8 +133,9 @@ local function route(state, input, context)
             recording.status = {kind = constants.recording_statuses.error, text = i18n.tr("Loading error!  Recording file may be corrupted!!"), count = 0}
         end
     end
+    local menu_input = not state.session and controls.menu_input(input) or input
     if state.wait_release then
-        if not controls.idle(input) then return end
+        if not controls.idle(input) or not controls.idle(menu_input) then return end
         state.wait_release = false
     end
     local routed = {}
@@ -144,7 +145,9 @@ local function route(state, input, context)
         assert(not requested, "multiple screen actions in one update")
         requested = name
     end
-    screen_module(state.active).update(screen_state(state), input, routed)
+    local local_menu = not state.session and state.active ~= "match"
+        and state.active ~= "launch" and state.active ~= "network"
+    screen_module(state.active).update(screen_state(state), local_menu and menu_input or input, routed)
     -- A recording opened from a file manager or the command line owns this window.
     -- F4 and leaving its result screen finish that invocation.
     if state.options.start_screen == "replay" and state.active == "match"
@@ -196,12 +199,59 @@ local function route(state, input, context)
         end
         state.wait_release = true
     elseif (requested == "campaign_victory" or requested == "campaign_defeat" or
-            requested == "campaign_abandon") and state.active == "match" and state.campaigns then
+            requested == "campaign_abandon" or requested == "campaign_wave_error") and state.active == "match" and state.campaigns then
         speed.fast = false
         music.play("bgm/main.wma")
         require("base/ui/campaign_screen").battle_result(state.campaigns, requested)
         state.match = nil
         state.active = "campaigns"
+        state.wait_release = true
+    elseif requested == "pause_resume" and state.active == "match" and not state.session then
+        local current = state.match.match
+        current.paused, current.pause_request, current.pause_next = false, false, false
+        current.function_pending = {}
+        state.match.pause_menu_state, state.match.pause_move_state = nil, nil
+        if state.match.view then state.match.view.paused = false end
+        state.wait_release = true
+    elseif requested == "pause_restart" and state.active == "match" and not state.session then
+        local previous = state.match
+        local current = previous.match
+        local settings = {}
+        for key,value in pairs(previous.start_options) do settings[key] = value end
+        settings.background = current.background_row
+        settings.record = nil
+        local custom = current.stage_run and current.stage_run.custom
+        if custom then
+            settings = require("base/ui/campaign_screen").match_options(state.campaigns)
+        else
+            if current.stage_run then settings.stage_level = current.stage_run.id end
+            settings = with_recording(state,settings)
+        end
+        local ok, replacement = pcall(require("base/ui/match_screen").create,settings)
+        if ok then
+            speed.fast = false
+            music.play_selected()
+            state.match = replacement
+        else
+            previous.pause_menu_state.problem = "Restart failed - original fight kept"
+            previous.pause_menu_state.confirm = nil
+        end
+        state.wait_release = true
+    elseif requested == "pause_leave" and state.active == "match" and not state.session then
+        local current = state.match.match
+        if current.recording and not current.recording.saved then
+            current.recording = nil
+            recording.status = {kind=constants.recording_statuses.cancelled,count=0}
+        end
+        speed.fast = false
+        music.play("bgm/main.wma")
+        if current.stage_run and current.stage_run.custom and state.campaigns then
+            require("base/ui/campaign_screen").battle_result(state.campaigns,"campaign_abandon")
+            state.active = "campaigns"
+        else
+            state.active = "title"
+        end
+        state.match = nil
         state.wait_release = true
     elseif requested == "versus" or requested == "stage" or requested == "battle" then
         -- The previous visit's state carries the values the original keeps in globals.

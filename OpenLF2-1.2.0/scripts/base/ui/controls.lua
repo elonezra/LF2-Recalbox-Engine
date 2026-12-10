@@ -390,4 +390,43 @@ function controls.key_character(code, shift)
     end
     return navigation[code]
 end
+-- Physical button labels follow each player's current mapping.
+function controls.action_label(slot, action)
+    local index = ({attack=5,jump=6,defend=7})[action]
+    local set = loaded and loaded.sets[slot+1]
+    if not set or not index then return action end
+    if set.device == constants.input_devices.keyboard then
+        return controls.key_label(set.keys[index])
+    end
+    local labels = {[0]="A",[1]="B",[2]="X",[3]="Y",[4]="LB",[5]="RB",
+        [6]="View",[7]="Menu",[8]="LS",[9]="RS"}
+    local id = set.buttons[index-4]
+    return labels[id] or ("BTN" .. tostring(id or "?"))
+end
+-- Menu semantics are independent of the three remappable combat buttons.
+-- A -> confirm (c), B -> back (b), X -> extra/browser (f).
+-- Preserve keyboard and shorthand traces. Never apply this view to live combat.
+function controls.menu_input(input)
+    local view = {}
+    for key,value in pairs(input) do view[key]=value end
+    for slot=0,3 do
+        local set=loaded and loaded.sets[slot+1]
+        local pad=set and set.device~=constants.input_devices.keyboard and input.pads and input.pads[set.device]
+        if pad then
+            local keys=(input[slot] or ""):gsub("[cbf]","")
+            if pad.buttons[0] then keys=keys.."c" end
+            if pad.buttons[1] then keys=keys.."b" end
+            if pad.buttons[2] then keys=keys.."f" end
+            view[slot]=keys
+        end
+    end
+    return view
+end
+function controls.menu_label(slot,action)
+    local set=loaded and loaded.sets[slot+1]
+    if set and set.device~=constants.input_devices.keyboard then
+        return ({attack="A",jump="B",defend="X"})[action] or action
+    end
+    return controls.action_label(slot,action)
+end
 return controls

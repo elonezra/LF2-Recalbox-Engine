@@ -744,8 +744,10 @@ local function draw_browser(state)
     text(state, string.format("%d / %d", browser.position, count), 704, 322, option_blue, nil, "center")
     text(state, "Other players wait", 704, 404, 0xc0c0c0, nil, "center")
     fill(state, 12, 462, 770, 74, 32)
-    text(state, "D-Pad: Navigate    Defend: Next page", 24, 474, white)
-    text(state, "Attack: Use fighter    Jump: Cancel", 24, 502, white)
+    local slot = browser.owner
+    text(state, "D-Pad: Navigate    " .. controls.menu_label(slot,"defend") .. ": Next page", 24, 474, white)
+    text(state, controls.menu_label(slot,"attack") .. ": Use fighter    " ..
+        controls.menu_label(slot,"jump") .. ": Cancel", 24, 502, white)
 end
 
 function selection.update(state, held, context)
@@ -774,7 +776,15 @@ function selection.update(state, held, context)
         return
     end
     if state.menu == menus.human_slots then
-        text(state, "Defend: A-Z fighter browser", 397, 522, white, nil, "center")
+        local prompts = {}
+        for slot = 0, 3 do
+            if state.slots[slot].phase == slot_phases.choosing_fighter then
+                prompts[#prompts+1] = "P" .. (slot+1) .. " " .. controls.menu_label(slot,"defend")
+            end
+        end
+        if #prompts == 0 then prompts[1] = controls.menu_label(0,"defend") end
+        text(state, table.concat(prompts," / ") .. ": A-Z fighter browser",
+            397, 522, white, nil, "center")
     end
     state.last_menu = state.menu
     if state.menu == menus.computer_count then computer_count_menu(state, previous_menu) end

@@ -147,6 +147,8 @@ function screen.battle_result(state,result)
     elseif result=="campaign_defeat" then
         campaign.battle_result(state.session,"defeat")
         page(state,"defeat")
+    elseif result=="campaign_wave_error" then
+        screen.fail(state,"Enemy wave could not load. Checkpoint preserved.")
     else page(state,"list") end
 end
 function screen.update(state,held,ctx)
@@ -155,7 +157,7 @@ function screen.update(state,held,ctx)
         state.block=false
     end
     local input=navigation.sample(state.input,held)
-    local back=input=="b" or input=="f"
+    local back=input=="b"
     if state.page=="list" then
         if back then ctx.action("title");return end
         local chosen=choice(state,state.entries,input)
@@ -228,7 +230,7 @@ function screen.draw(state,ctx)
     if state.page=="list" then
         local first=math.floor((state.cursor-1)/7)*7+1
         for i=first,math.min(first+6,#state.entries) do option(ctx,state.entries[i].title,132+(i-first)*44,state.cursor==i) end
-        text(ctx,"Attack: select   Jump / Defend: back",397,490,"center")
+        text(ctx,"A: select   B: back",397,490,"center")
     elseif state.page=="start" then
         text(ctx,state.active.definition.title,397,100,"center")
         if state.saved then option(ctx,"Resume checkpoint",190,state.cursor==1);option(ctx,"New campaign",234,state.cursor==2)
@@ -244,17 +246,17 @@ function screen.draw(state,ctx)
         text(ctx,fighter.name,397,300,"center")
         text(ctx,state.pick_index.." / "..#state.fighters,397,325,"center")
         text(ctx,"Left / Right: fighter  Up / Down: +/-10",397,410,"center")
-        text(ctx,"Attack: select   Jump / Defend: back",397,436,"center")
+        text(ctx,"A: select   B: back",397,436,"center")
     elseif state.page=="defeat" then
         text(ctx,"MISSION FAILED",397,100,"center")
         for i,label in ipairs({"Retry chapter","Restart campaign","Return to campaigns"}) do option(ctx,label,175+(i-1)*44,state.cursor==i) end
     elseif state.page=="confirm" then
         text(ctx,state.pending_choice.."?",397,190,"center")
-        text(ctx,"Attack: confirm   Jump / Defend: cancel",397,240,"center")
+        text(ctx,"A: confirm   B: cancel",397,240,"center")
     elseif state.page=="complete" then
-        text(ctx,"CAMPAIGN COMPLETE",397,200,"center");text(ctx,"Attack: return",397,250,"center")
+        text(ctx,"CAMPAIGN COMPLETE",397,200,"center");text(ctx,"A: return",397,250,"center")
     elseif state.page=="error" then
-        text(ctx,state.problem or "Campaign unavailable",397,200,"center");text(ctx,"Attack: return",397,250,"center")
+        text(ctx,state.problem or "Campaign unavailable",397,200,"center");text(ctx,"A: return",397,250,"center")
     end
     text(ctx,state.save_note or "",397,516,"center")
 end

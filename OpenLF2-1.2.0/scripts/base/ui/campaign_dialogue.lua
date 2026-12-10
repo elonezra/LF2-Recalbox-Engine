@@ -77,7 +77,7 @@ function dialogue.draw(state, ctx)
     local text = reveal(line,state.visible):gsub("[^ -~]","?")
     local lines = wrap(text,math.floor((764-x)/8))
     for i=1,math.min(5,#lines) do font.draw(ctx,lines[i],x,y+34+(i-1)*16) end
-    font.draw(ctx,state.visible < #line.characters and "Confirm: reveal" or "Confirm: continue",
+    font.draw(ctx,state.visible < #line.characters and "A: reveal" or "A: continue",
         760,y+128,nil,nil,"right")
 end
 return dialogue
