@@ -9,8 +9,8 @@
     "max": 2,
     "selection": "any_enabled_fighter"
   },
-  "estimated_minutes": 60,
-  "premise": "A missing lunchbox turns into a ridiculous team adventure across eight locations.",
+  "estimated_minutes": 100,
+  "premise": "A missing lunchbox turns into a ridiculous fourteen-chapter team adventure, followed by the most expensive free pizza in history.",
   "checkpoint": {
     "default": "chapter_start",
     "on_party_defeat": [
@@ -176,6 +176,11 @@
                 "text": "That is not a real crime."
               },
               {
+                "op": "say",
+                "actor": "partner",
+                "text": "For the record, I am not splitting the reward if the reward is half a sandwich."
+              },
+              {
                 "op": "wait",
                 "frames": 12
               }
@@ -196,7 +201,102 @@
               "solo": 2,
               "coop": 2
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 33,
+                  "name": "Jack"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Stop! I am the sandwich tracking officer."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "Can you track a lunchbox?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "I can track a sandwich if you tell me where it is."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Excellent. We found a job for a compass with no needle."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Officer, you are coming with us. To the complaint department."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
         },
         {
           "enemies": [
@@ -475,7 +575,112 @@
               "solo": 2,
               "coop": 3
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 34,
+                  "name": "Sorcerer"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Your application was rejected. Reason: application not submitted."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I submitted it in person."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Exactly. It must be submitted by a different person."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Can I nominate this guy for employee of the month? At another company."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "Can we nominate the sandwich?"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
         },
         {
           "enemies": [
@@ -570,6 +775,11 @@
                 "op": "say",
                 "actor": "hero",
                 "text": "We will find a pen."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "This is why I never read the terms and conditions."
               },
               {
                 "op": "wait",
@@ -726,6 +936,11 @@
                 "op": "say",
                 "actor": "npc",
                 "text": "Private event. Very private. Fight me."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I would like to leave a review. One star, surprisingly aggressive furniture."
               },
               {
                 "op": "wait",
@@ -1027,7 +1242,117 @@
               "solo": 2,
               "coop": 3
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 33,
+                  "name": "Jack"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Your vehicle failed the emissions test."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "I am not a vehicle."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "You emit smoke every morning."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Please don't have another thermostat argument."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "We are walking. There is no vehicle."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Walking tax, then."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
         },
         {
           "enemies": [
@@ -1284,6 +1609,11 @@
                 "op": "say",
                 "actor": "hero",
                 "text": "We are doomed."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I rounded the bad decisions down. You're welcome."
               },
               {
                 "op": "wait",
@@ -1592,7 +1922,117 @@
               "solo": 2,
               "coop": 3
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 37,
+                  "name": "Knight"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "We have developed a machine that copies anything."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "Can it copy my sandwich?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Yes. It made seventeen chairs instead."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I KNEW IT."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Finally, the chairs have a backstory."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Unplug the machine."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
         },
         {
           "enemies": [
@@ -1687,6 +2127,11 @@
                 "op": "say",
                 "actor": "hero",
                 "text": "Of course you are."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time we put the red button behind a slightly smaller red button."
               },
               {
                 "op": "wait",
@@ -1884,7 +2329,112 @@
               "solo": 1,
               "coop": 1
             }
-          ]
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 34,
+                  "name": "Sorcerer"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "This is the elevator to the throne hall. It is out of service."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "I can melt the doors."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I can freeze the doors."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Imagine if we had recruited a locksmith."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "We had a locksmith. You asked him to guard our lunch."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
         },
         {
           "enemies": [
@@ -2258,6 +2808,11 @@
                 "text": "We are done negotiating."
               },
               {
+                "op": "say",
+                "actor": "partner",
+                "text": "I miss the prison. At least they didn't charge for water."
+              },
+              {
                 "op": "wait",
                 "frames": 12
               }
@@ -2418,6 +2973,2578 @@
             "role": "player_1"
           },
           "text": "Best team ever."
+        },
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "Good news: the coupon is valid for a family pizza. Bad news: it says 'redeem at your original branch'."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "How difficult could ordering pizza possibly be?"
+        }
+      ],
+      "next": "09"
+    },
+    {
+      "id": "09",
+      "title": "The Coupon of Doom",
+      "map": {
+        "preferred_name": "The Classroom",
+        "resolved_row": 106,
+        "resolved_id": 1090,
+        "resolved_path": "bg/e/105/bg.dat",
+        "category_hints": [
+          "comedy"
+        ]
+      },
+      "objective": "Find out where the ancient pizza coupon is valid.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "The coupon has a date, but it is written in ancient runes."
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "It came with my school lunch."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Of course there is a school for this."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 35,
+              "name": "Monk",
+              "solo": 1,
+              "coop": 2
+            },
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "allies": [
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 300
+            },
+            {
+              "id": 36,
+              "name": "Jan",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 35,
+                  "name": "Monk"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Welcome to Advanced Coupon Interpretation. Take a seat."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "We just want to order pizza."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "You cannot order until you pass the prerequisite course."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Is there a prerequisite to the prerequisite?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Yes. Lunch Theory 101."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I have a degree in eating."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Can we test out?"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 33,
+                  "name": "Jack"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Question one: what is the opposite of hot pizza?"
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "Cold pizza."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "A crime."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Both answers are correct. Give them extra credit."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "No extra credit. Extra cheese is an additional fee."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 35,
+              "name": "Monk",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 35,
+                  "name": "Monk"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "The coupon is perfectly valid. The branch moved."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "Where?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Take the metro to the beach. Ask for the delivery captain."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "A one-hour journey for a free pizza. Financially brilliant."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "We've already spent our entire day. We're committed."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "I have directions. Nobody touch the map."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "What if I just warm it up?"
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "What is wrong with you?"
+        }
+      ],
+      "next": "10"
+    },
+    {
+      "id": "10",
+      "title": "One Stop Too Many",
+      "map": {
+        "preferred_name": "Tube Station",
+        "resolved_row": 108,
+        "resolved_id": 1092,
+        "resolved_path": "bg/e/107/bg.dat",
+        "category_hints": [
+          "comedy"
+        ]
+      },
+      "objective": "Get a ticket and find the correct platform.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "Platform two. It is very simple."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "I saw a sign that said Platform Fire."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "It said FIRE EXIT."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "allies": [
+            {
+              "id": 36,
+              "name": "Jan",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            },
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 300
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 31,
+                  "name": "Hunter"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Tickets, please."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Four companions and us. All going to the beach."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Do you want a group discount?"
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Yes! Finally, someone normal."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "It costs twice as much, but you get a group receipt."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "I am going to need a very large complaint form."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 37,
+                  "name": "Knight"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "No running on the platform."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "We are being chased by your staff."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "Technically we are jogging."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "We'll stop running when the ticket inspector stops flying."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Behold. My shadow clones all need separate tickets."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Why are we paying for your clones?"
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Tell him we are also clones. Of very tired people."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "If I make two sandwiches, are they separate passengers?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "That question is above my pay grade."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "The train finally arrived."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "We have gone one stop."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "In forty-five minutes. A new personal best."
+        }
+      ],
+      "next": "11"
+    },
+    {
+      "id": "11",
+      "title": "Beach Day, Apparently",
+      "map": {
+        "preferred_name": "Beach(Litoral)",
+        "resolved_row": 35,
+        "resolved_id": 1020,
+        "resolved_path": "bg/e/034/bg.dat",
+        "category_hints": [
+          "comedy"
+        ]
+      },
+      "objective": "Locate the delivery captain and recover the missing oven key.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "The beach! At least we can relax for a minute."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "No sunburn for me."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "I am the sunburn."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "allies": [
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            },
+            {
+              "id": 36,
+              "name": "Jan",
+              "hp": 300
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 30,
+                  "name": "Bandit"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "You cannot enter the beach without a towel license."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "A towel license?"
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "I have a very warm towel."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "He means a burning towel."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Can we have one license for both temperatures?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Temperature permits are a separate department."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 35,
+              "name": "Monk",
+              "solo": 1,
+              "coop": 2
+            }
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 68,
+              "name": "Bat",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 68,
+                  "name": "Bat"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "The captain's pizza oven key was confiscated by the Armory."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "Why does an oven have a key?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "It's a military-grade oven."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Does it come with a missile-shaped breadstick?"
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I only wanted lunch."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "We're getting that key. And a refund."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "The Armory is inland."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "At least there will be shade."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "And ovens!"
+        }
+      ],
+      "next": "12"
+    },
+    {
+      "id": "12",
+      "title": "Weapons of Mass Deliciousness",
+      "map": {
+        "preferred_name": "The Armory",
+        "resolved_row": 104,
+        "resolved_id": 1088,
+        "resolved_path": "bg/e/103/bg.dat",
+        "category_hints": [
+          "comedy"
+        ]
+      },
+      "objective": "Recover the oven key and find the branch location.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "This is an armory. Do not touch anything."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "Even the oven?"
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "Especially the oven."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "allies": [
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 300
+            },
+            {
+              "id": 36,
+              "name": "Jan",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 37,
+                  "name": "Knight"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "State your purpose."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Pizza."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "What class of pizza?"
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Classified. Extra mushrooms."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "We need the oven key, not a tactical briefing."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Then you will need to disarm the breadsticks."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 39,
+                  "name": "Justin"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Our secret weapon is a heat-seeking pizza cutter."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "Finally. A weapon that understands me."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "It will seek you. That is the problem."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Can we exchange Firen for a fire extinguisher?"
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 50,
+              "name": "LouisEX",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 50,
+                  "name": "LouisEX"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "The original branch is aboard an experimental spacecraft."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "A spacecraft. For pizza."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I was joking when I asked for delivery to another planet."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "How long does the cheese stay warm?"
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "We have Firen. The cheese is not the problem."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "I have the launch ticket and the oven key."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "I am ready to ignite."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "You are NOT the engine."
+        }
+      ],
+      "next": "13"
+    },
+    {
+      "id": "13",
+      "title": "Pizza in Space",
+      "map": {
+        "preferred_name": "Space vessel",
+        "resolved_row": 58,
+        "resolved_id": 1043,
+        "resolved_path": "bg/e/057/bg.dat",
+        "category_hints": [
+          "comedy"
+        ]
+      },
+      "objective": "Bring the runaway pizza oven under control.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "Space! Think of the views."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "Think of the temperature."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "Think of the fire regulations."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Think of the pizza."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 3
+            }
+          ],
+          "allies": [
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 300
+            },
+            {
+              "id": 36,
+              "name": "Jan",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 37,
+                  "name": "Knight"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Welcome aboard. All liquids and sandwiches are prohibited."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "This is the worst day of my life."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "We brought a coupon and several emotional support complaints."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "Please take us to the kitchen."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "The kitchen is in orbit. The ship is currently parked."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 1,
+              "coop": 2
+            }
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 51,
+              "name": "Firzen",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 34,
+              "name": "Sorcerer",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 51,
+                  "name": "Firzen"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "I merged the oven with the navigation system. It is now fully autonomous."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "What temperature?"
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "What destination?"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Two hundred degrees. Destination: also two hundred degrees."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "That explains why the GPS is preheating."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Turn it off! We're bringing the oven back to Earth."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "I have landed us at the marina. Nobody tell the insurance company."
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "Did we save the pizza?"
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "The pizza has survived. The oven is emotionally damaged."
+        }
+      ],
+      "next": "14"
+    },
+    {
+      "id": "14",
+      "title": "The Final Slice",
+      "map": {
+        "preferred_name": "Sunset at marina",
+        "resolved_row": 133,
+        "resolved_id": 1117,
+        "resolved_path": "bg/e/132/bg.dat",
+        "category_hints": [
+          "comedy"
+        ]
+      },
+      "objective": "Defeat the last pizza inspector and finally eat.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "We have the coupon. We have the oven. We have the ingredients."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "And the heat."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "And the ice."
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "And the appetite."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3
+            },
+            {
+              "id": 37,
+              "name": "Knight",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "allies": [
+            {
+              "id": 2,
+              "name": "John",
+              "hp": 300
+            },
+            {
+              "id": 36,
+              "name": "Jan",
+              "hp": 300
+            },
+            {
+              "id": 7,
+              "name": "Firen",
+              "hp": 300
+            },
+            {
+              "id": 8,
+              "name": "Freeze",
+              "hp": 300
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 30,
+                  "name": "Bandit"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Food safety inspection. Nobody eats before we check the kitchen."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "I have heard those words before."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Is the Minister of Missing Sandwiches still in office?"
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "If someone steals another lunch, I resign."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I have all the forms. All seventeen of them."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 1
+            },
+            {
+              "id": 39,
+              "name": "Justin",
+              "solo": 1,
+              "coop": 2
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 32,
+                  "name": "Mark"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "I am now the Minister of Missing Pizza."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "That is not a promotion."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "It is a different shape of the same problem."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "He has crumbs on his chin again."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "They are official pizza crumbs."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          }
+        },
+        {
+          "enemies": [
+            {
+              "id": 52,
+              "name": "Julian",
+              "solo": 1,
+              "coop": 1
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 100,
+                "z": 420,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 50,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "npc",
+                "speaker": {
+                  "id": 52,
+                  "name": "Julian"
+                },
+                "x": 700,
+                "z": 500,
+                "facing": "left"
+              },
+              {
+                "key": "friend0",
+                "speaker": {
+                  "id": 2,
+                  "name": "John"
+                },
+                "x": 110,
+                "z": 780,
+                "facing": "right"
+              },
+              {
+                "key": "friend1",
+                "speaker": {
+                  "id": 36,
+                  "name": "Jan"
+                },
+                "x": 148,
+                "z": 665,
+                "facing": "right"
+              },
+              {
+                "key": "friend2",
+                "speaker": {
+                  "id": 7,
+                  "name": "Firen"
+                },
+                "x": 186,
+                "z": 550,
+                "facing": "right"
+              },
+              {
+                "key": "friend3",
+                "speaker": {
+                  "id": 8,
+                  "name": "Freeze"
+                },
+                "x": 224,
+                "z": 435,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 245,
+                "z": 420,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 650,
+                "frames": 25
+              },
+              {
+                "op": "move",
+                "actor": "npc",
+                "x": 550,
+                "z": 500,
+                "frames": 25
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Surprise! I have come for my refund."
+              },
+              {
+                "op": "say",
+                "actor": "friend0",
+                "text": "You ate the sandwich!"
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "And I gave it four stars. Very generous."
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "We are keeping the pizza."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Also, you owe us train fare, fuel, a towel license and one spaceship."
+              },
+              {
+                "op": "say",
+                "actor": "friend1",
+                "text": "I have the receipt."
+              },
+              {
+                "op": "say",
+                "actor": "friend2",
+                "text": "I have the oven."
+              },
+              {
+                "op": "say",
+                "actor": "friend3",
+                "text": "I have the drinks."
+              },
+              {
+                "op": "say",
+                "actor": "npc",
+                "text": "Very well. I shall take my refund by force!"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Team, for once, can we finish a meal?"
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Together. Then we are switching the phone off."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "boss": true
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 52,
+            "name": "Julian"
+          },
+          "text": "Fine. Keep the pizza. I am ordering noodles."
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "Finally. A meal that survived."
+        },
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "I have calculated the total cost of our free pizza."
+        },
+        {
+          "speaker": {
+            "id": 7,
+            "name": "Firen"
+          },
+          "text": "How much?"
+        },
+        {
+          "speaker": {
+            "id": 36,
+            "name": "Jan"
+          },
+          "text": "Please do not ask."
+        },
+        {
+          "speaker": {
+            "id": 8,
+            "name": "Freeze"
+          },
+          "text": "For once, we agree."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Next time, we order delivery."
+        },
+        {
+          "speaker": {
+            "id": 2,
+            "name": "John"
+          },
+          "text": "Together?"
         }
       ]
     }
