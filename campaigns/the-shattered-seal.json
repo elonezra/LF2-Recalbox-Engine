@@ -117,6 +117,16 @@
                 "x": 620,
                 "z": 500,
                 "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 30,
+                "z": 610,
+                "facing": "right",
+                "coop_only": true
               }
             ],
             "steps": [
@@ -125,6 +135,13 @@
                 "actor": "hero",
                 "x": 290,
                 "z": 450,
+                "frames": 42
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 235,
+                "z": 610,
                 "frames": 42
               },
               {
@@ -196,6 +213,16 @@
                 "x": 730,
                 "z": 450,
                 "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 185,
+                "z": 610,
+                "facing": "right",
+                "coop_only": true
               }
             ],
             "steps": [
@@ -322,6 +349,16 @@
                 "x": 720,
                 "z": 490,
                 "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 135,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
               }
             ],
             "steps": [
@@ -457,6 +494,16 @@
                 "x": 725,
                 "z": 500,
                 "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 135,
+                "z": 580,
+                "facing": "right",
+                "coop_only": true
               }
             ],
             "steps": [
@@ -583,6 +630,16 @@
                 "x": 730,
                 "z": 500,
                 "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 105,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
               }
             ],
             "steps": [
@@ -702,6 +759,16 @@
                 "x": 710,
                 "z": 500,
                 "facing": "left"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 65,
+                "z": 660,
+                "facing": "right",
+                "coop_only": true
               }
             ],
             "steps": [
@@ -710,6 +777,13 @@
                 "actor": "hero",
                 "x": 250,
                 "z": 500,
+                "frames": 32
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 195,
+                "z": 660,
                 "frames": 32
               },
               {
@@ -733,6 +807,11 @@
                 "op": "say",
                 "actor": "hero",
                 "text": "It ends when we say it ends."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Together. We did not come this far to turn back."
               },
               {
                 "op": "wait",

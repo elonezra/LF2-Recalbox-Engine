@@ -16,10 +16,11 @@ end
 function view.create(spec,options,match)
     local by_id={}
     for _,f in ipairs(options.fighters) do by_id[f.id]=f end
-    local function resolve(ref)
+    local function resolve(ref,coop_only)
         local fighter
         if ref.role then
             local index=ref.role=="player_2" and 1 or 0
+            if coop_only and not options.slots[index] then return nil end
             local slot=options.slots[index] or options.slots[0]
             fighter=slot and options.fighters[slot.fighter]
         else fighter=by_id[ref.id] end

@@ -12,7 +12,9 @@ function scene.validate(spec,actor_valid)
     local keys={}
     for _,a in ipairs(spec.actors) do
         if type(a)~="table" or type(a.key)~="string" or #a.key>32 or #a.key<1
-            or keys[a.key] or not actor_valid(a.speaker) or not int(a.x,0,30000)
+            or keys[a.key] or not actor_valid(a.speaker)
+            or (a.coop_only~=nil and (type(a.coop_only)~="boolean" or a.speaker.role~="player_2"))
+            or not int(a.x,0,30000)
             or not int(a.z,0,1000) or (a.facing~="left" and a.facing~="right") then
             return nil,"Invalid cinematic actor"
         end
@@ -42,11 +44,13 @@ function scene.create(spec,width,near,far,resolve)
     local state={spec=spec,actors={},order={},index=1,age=0,camera=0,
         width=width,near=near,far=far,done=false}
     for _,a in ipairs(spec.actors) do
-        local info=resolve(a.speaker)
-        local actor={info=info,x=clamp(a.x,0,width),z=near+(far-near)*a.z/1000,
-            facing=a.facing,walking=false,tick=0}
-        state.actors[a.key]=actor
-        state.order[#state.order+1]=actor
+        local info=resolve(a.speaker,a.coop_only)
+        if info then
+            local actor={info=info,x=clamp(a.x,0,width),z=near+(far-near)*a.z/1000,
+                facing=a.facing,walking=false,tick=0}
+            state.actors[a.key]=actor
+            state.order[#state.order+1]=actor
+        else assert(a.coop_only,"Required scene actor unavailable") end
     end
     return state
 end
@@ -59,6 +63,11 @@ function scene.update(state,confirm,dialogue)
     for _,a in ipairs(state.order) do a.tick=a.tick+1 end
     local s=state.spec.steps[state.index]
     local a=s.actor and state.actors[s.actor]
+    if s.actor and not a then
+        -- Co-op-only actor was omitted for solo play.
+        advance(state)
+        return state.done
+    end
     if s.op=="say" then
         if not state.speech then
             state.speech=dialogue.create({{name=a.info.name,portrait=a.info.portrait,text=s.text}})

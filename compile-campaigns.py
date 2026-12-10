@@ -52,6 +52,42 @@ def validate(campaign, maps, roster):
             ref.get("name","").replace("_"," ").casefold()
         ):
             raise ValueError(f'Unresolved fighter: {ref}')
+    def integer(n, lo, hi):
+        return type(n) is int and lo <= n <= hi
+    def validate_scene(spec):
+        if not isinstance(spec, dict):
+            raise ValueError("Invalid scene")
+        actors_spec, steps = spec.get("actors"), spec.get("steps")
+        if not isinstance(actors_spec, list) or len(actors_spec) > 8 or not isinstance(steps, list) or not 1 <= len(steps) <= 80:
+            raise ValueError("Invalid cinematic structure")
+        keys = set()
+        for a in actors_spec:
+            if not isinstance(a, dict) or not isinstance(a.get("key"), str) or not 1 <= len(a["key"]) <= 32 or a["key"] in keys:
+                raise ValueError("Invalid cinematic actor key")
+            actor(a["speaker"])
+            if "coop_only" in a and (type(a["coop_only"]) is not bool or a["speaker"].get("role") != "player_2"):
+                raise ValueError("Invalid co-op actor")
+            if not integer(a.get("x"), 0, 30000) or not integer(a.get("z"), 0, 1000) or a.get("facing") not in ("left", "right"):
+                raise ValueError("Invalid actor placement")
+            keys.add(a["key"])
+        for step in steps:
+            if not isinstance(step, dict):
+                raise ValueError("Invalid cinematic step")
+            op = step.get("op")
+            if op in ("say", "move", "face") and step.get("actor") not in keys:
+                raise ValueError("Unknown cinematic actor")
+            if op in ("move", "camera") and not integer(step.get("x"), 0, 30000):
+                raise ValueError("Invalid cinematic x")
+            if op == "move" and not integer(step.get("z"), 0, 1000):
+                raise ValueError("Invalid cinematic z")
+            if op in ("move", "camera", "wait") and not integer(step.get("frames"), 1, 300):
+                raise ValueError("Invalid cinematic duration")
+            if op == "face" and step.get("facing") not in ("left", "right"):
+                raise ValueError("Invalid facing")
+            if op == "say" and (not isinstance(step.get("text"), str) or not 1 <= len(step["text"].encode("utf-8")) <= 240):
+                raise ValueError("Invalid speech")
+            if op not in ("say", "move", "face", "camera", "wait"):
+                raise ValueError("Unknown cinematic operation")
     ids = set()
     for i, chapter in enumerate(chapters):
         if chapter["id"] in ids:
@@ -70,6 +106,8 @@ def validate(campaign, maps, roster):
         if not 1 <= len(chapter["waves"]) <= 40:
             raise ValueError("Invalid wave count")
         for wave in chapter["waves"]:
+            if "scene" in wave:
+                validate_scene(wave["scene"])
             if not wave["enemies"]:
                 raise ValueError("Empty wave")
             for enemy in wave["enemies"]:
