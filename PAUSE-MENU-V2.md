@@ -9,3 +9,7 @@ Restart recreates the fight with its resolved background and initial roster/opti
 The character browser now displays physical button labels from the saved mapping.
 
 QA: syntax and existing fixtures; tests/pause_menu_fixture.lua; local 1/2/4-player menu and independent move scrolling; hold/release confirm; cancel restart; restart VS with same map and characters; restart Stage segment and campaign chapter; preserve campaign save when leaving; reload checkpoint; verify recording, Menu/F1 resume, original network/replay/demo behavior and ordinary Stage/Versus. Use a separate test port/config or temporary headless state. Do not replace current DEV or production without permission.
+
+## DEV simplification after live QA 81446b3
+
+All 12 user QA checks passed on 81446b3. Removed the redundant Moves command: the move lists are already visible and independently scrollable for every player. The local pause menu now has exactly Resume / Restart / Back to Menu. A selects, B cancels or resumes, Left/Right selects the menu command, Up/Down browses moves. Destructive confirmation remains. The fixture now checks the three-command layout and wraparound. This follow-up requires fresh regression testing.
