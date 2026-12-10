@@ -371,6 +371,10 @@ local function control_settings(state, input, context)
         context.action("open_special_moves")
     end
     local editing = state.editing
+    -- The native SDL host reports standard gamepad button positions, not raw joystick indices.
+    local gamepad_labels = {[0] = "A / Cross", [1] = "B / Circle", [2] = "X / Square",
+        [3] = "Y / Triangle", [4] = "LB / L1", [5] = "RB / R1",
+        [6] = "View / Share", [7] = "Menu / Options", [8] = "LS / L3", [9] = "RS / R3"}
     -- A pending assignment takes the lowest held key/button; Escape cancels a keyboard set
     -- (reserved for Back) but is just a button on joystick sets. The opening button is
     -- ignored until released.
@@ -435,7 +439,9 @@ local function control_settings(state, input, context)
             elseif row <= 4 then
                 field(state, "-", x, x + 0x30, y, 0xffffff, box)
             else
-                field(state, i18n.tr("Button: %d", set.buttons[row - 4] + 1), x, x + 0x22, y, capturing and edited or 0xffffff, box)
+                local button = set.buttons[row - 4]
+                local label = gamepad_labels[button] or i18n.tr("Button: %d", button + 1)
+                field(state, label, x, x + 4, y, capturing and edited or 0xffffff, box)
             end
         end
         image(state, devices[set.device], x, 0xb6, false)
@@ -461,8 +467,14 @@ local function control_settings(state, input, context)
         -- OK saves into config.json.
         sounds.direct(state, "ok")
         local saved, problem = controls.save(editing)
-        state.message = not saved and note(i18n.tr("Controls not saved: %s", tostring(problem))) or nil
-        state.page, state.editing, state.capture = "menu", nil, nil
+        if saved then
+            state.message = note(i18n.tr("Controls saved"))
+            state.page, state.editing, state.capture = "menu", nil, nil
+        else
+            -- Keep the unsaved edits available for retry rather than discarding them.
+            state.message = note(i18n.tr("Controls not saved: %s", tostring(problem)))
+            state.capture = nil
+        end
     end
 end
 
