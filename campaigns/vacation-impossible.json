@@ -37,7 +37,7 @@
             "id": 8011,
             "name": "Zoro"
           },
-          "text": "The gas station offers twice the price for half the fuel."
+          "text": "I asked for a full tank. He asked whether I wanted the holiday surcharge, the premium surcharge or both. I think we're being robbed."
         },
         {
           "speaker": {
@@ -212,7 +212,7 @@
             "id": 8011,
             "name": "Zoro"
           },
-          "text": "You leave with a full tank and an empty wallet."
+          "text": "We have fuel and no spending money. At least I've got directions. Whether they're the right directions is another question."
         },
         {
           "speaker": {
@@ -248,7 +248,7 @@
             "id": 64,
             "name": "Rock_Lee"
           },
-          "text": "The last bowl of ramen is reserved for a mysterious VIP."
+          "text": "I have trained for years, but apparently I am not qualified to order the last bowl of ramen. Look at this reservation list."
         },
         {
           "speaker": {
@@ -423,7 +423,7 @@
             "id": 64,
             "name": "Rock_Lee"
           },
-          "text": "The bowl was cold. The bill was not."
+          "text": "That bowl was cold. The waiter says the fighting fee is separate from the meal. I would like to train somewhere else."
         },
         {
           "speaker": {
@@ -459,7 +459,7 @@
             "id": 2799,
             "name": "Taki"
           },
-          "text": "The hot springs have a towel reservation system enforced by martial artists."
+          "text": "I've faced entire armies with less bureaucracy than this towel desk. Mark claims he owns the whole rack."
         },
         {
           "speaker": {
@@ -634,7 +634,7 @@
             "id": 2799,
             "name": "Taki"
           },
-          "text": "The water is finally peaceful. Then the pool closes for cleaning."
+          "text": "We finally got a towel. The pool is closed. I am keeping the towel as compensation."
         },
         {
           "speaker": {
@@ -670,7 +670,7 @@
             "id": 64,
             "name": "Rock_Lee"
           },
-          "text": "A beach contest becomes a war over one deck chair."
+          "text": "They have organized a tournament for one deck chair. I entered before I realized we could just sit on the sand."
         },
         {
           "speaker": {
@@ -845,7 +845,7 @@
             "id": 64,
             "name": "Rock_Lee"
           },
-          "text": "You win a plastic trophy and a sunburn."
+          "text": "I won a trophy shaped like a deck chair. The actual chair was removed for safety reasons."
         },
         {
           "speaker": {
@@ -881,7 +881,7 @@
             "id": 8011,
             "name": "Zoro"
           },
-          "text": "Someone sells tickets to look at the sunset."
+          "text": "The ticket seller says we need a premium pass to see the sunset from this side of the railing. I refuse to ask what the other side costs."
         },
         {
           "speaker": {
@@ -1056,7 +1056,7 @@
             "id": 8011,
             "name": "Zoro"
           },
-          "text": "You finally see the sunset for three whole seconds."
+          "text": "I saw the sun go down. Three seconds of peace. That's the longest we've managed all week."
         },
         {
           "speaker": {
@@ -1092,7 +1092,7 @@
             "id": 2799,
             "name": "Taki"
           },
-          "text": "The manager presents a bill for every damaged object on the trip."
+          "text": "Look at this invoice. They charged us for checking in, checking out and asking why we were being charged."
         },
         {
           "speaker": {
@@ -1267,7 +1267,7 @@
             "id": 2799,
             "name": "Taki"
           },
-          "text": "The manager offers a free return visit. Everyone politely declines."
+          "text": "He offered a complimentary return visit. I told him we would consider it in about a thousand years."
         },
         {
           "speaker": {
