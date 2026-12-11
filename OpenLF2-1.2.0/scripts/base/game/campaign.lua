@@ -9,6 +9,50 @@ end
 
 local function reject(message) return nil, message end
 
+campaign.max_players=4
+function campaign.player_role(role)
+    if type(role)~="string" then return nil end
+    local n=role:match("^player_([1-4])$")
+    return n and tonumber(n) or nil
+end
+
+-- Preserve the exact authored solo/duo values. For larger teams distribute
+-- additional enemies round-robin up to the existing 20-enemy wave ceiling.
+-- Unique bosses stay unique; their HP scales instead.
+function campaign.scaled_wave(wave,players)
+    assert(integer(players) and players>=1 and players<=campaign.max_players)
+    local result,total={},0
+    for i,enemy in ipairs(wave.enemies) do
+        local count=players==1 and enemy.solo or enemy.coop
+        local hp=enemy.hp or (wave.boss and 500 or 180)
+        if players>2 and wave.boss then
+            hp=math.min(1000,math.floor(hp*(1+0.25*(players-2))+0.5))
+        end
+        result[i]={id=enemy.id,count=count,hp=hp,full_mp=enemy.full_mp}
+        total=total+count
+    end
+    if players>2 and not wave.boss then
+        local target=math.min(20,math.ceil(total*players/2))
+        local i=1
+        while total<target do
+            result[i].count=result[i].count+1
+            total=total+1
+            i=i%#result+1
+        end
+    end
+    local props,has_milk={},false
+    for _,id in ipairs(wave.props or {}) do
+        props[#props+1]=id
+        if id==122 then has_milk=true end
+    end
+    if has_milk then
+        for _=3,players do
+            if #props<8 then props[#props+1]=122 end
+        end
+    end
+    return result,props
+end
+
 -- Validate references using the actual installed catalogs, not authoring hints.
 -- maps is the engine's 1-based background list; fighters is catalog.load().
 function campaign.validate(definition, maps, fighters)
@@ -22,7 +66,7 @@ function campaign.validate(definition, maps, fighters)
     end
     local function actor(ref)
         if type(ref) ~= "table" then return false end
-        if ref.role == "player_1" or ref.role == "player_2" then return true end
+        if campaign.player_role(ref.role) then return true end
         local entry = by_id[ref.id]
         if not entry or type(ref.name) ~= "string" then return false end
         local name = ref.name:lower():gsub("_", " ")
@@ -107,8 +151,8 @@ local function enter(session, index)
 end
 
 function campaign.create(validated, fighter_ids, saved)
-    if type(fighter_ids) ~= "table" or #fighter_ids < 1 or #fighter_ids > 2 then
-        return reject("Select one or two players")
+    if type(fighter_ids) ~= "table" or #fighter_ids < 1 or #fighter_ids > campaign.max_players then
+        return reject("Select one to four players")
     end
     local roster = {}
     for index, id in ipairs(fighter_ids) do
@@ -155,12 +199,9 @@ function campaign.wave_options(session)
     if session.phase ~= "battle" then return reject("No active battle") end
     local current = chapter(session)
     local wave = current.waves[session.wave]
-    local enemies = {}
-    for _, enemy in ipairs(wave.enemies) do
-        enemies[#enemies+1] = {id=enemy.id,count=#session.fighters==1 and enemy.solo or enemy.coop}
-    end
+    local enemies,props = campaign.scaled_wave(wave,#session.fighters)
     return {map_row=current.map.resolved_row,map_id=current.map.resolved_id,
-        enemies=enemies,boss=wave.boss==true,chapter=session.chapter,wave=session.wave}
+        enemies=enemies,props=props,boss=wave.boss==true,chapter=session.chapter,wave=session.wave}
 end
 
 function campaign.battle_result(session, result)
