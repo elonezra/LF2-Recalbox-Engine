@@ -93,4 +93,11 @@ press(concurrent,"d","c")
 assert(concurrent.browsers[1].ready)
 for _=1,20 do press(concurrent,"d","c") end
 assert(concurrent.browsers[1].ready and concurrent.browsers[1].position==page)
+for n=3,4 do
+    local party=picker.create_campaign(n)
+    for i=0,n-1 do assert(party.browsers[i]) end
+    picker.update_campaign(party,input(),ctx)
+    local result=picker.update_campaign(party,input("c","c","c",n==4 and "c" or ""),ctx)
+    assert(result and #result==n)
+end
 print("shared multiplayer picker fixture passed")
