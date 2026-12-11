@@ -37,7 +37,7 @@
             "id": 5448,
             "name": "Stickman"
           },
-          "text": "The alarm clock says the exam started yesterday. Your roommate insists this is normal."
+          "text": "My alarm says we missed yesterday's exam tomorrow. I checked the timetable. It only made things worse."
         },
         {
           "speaker": {
@@ -212,7 +212,7 @@
             "id": 5448,
             "name": "Stickman"
           },
-          "text": "You escape the house. Your attendance record does not."
+          "text": "We have officially survived getting out of bed. Unfortunately that counts for zero percent of the grade."
         },
         {
           "speaker": {
@@ -248,7 +248,7 @@
             "id": 5448,
             "name": "Stickman"
           },
-          "text": "Vincent says punctuality is a martial art."
+          "text": "Vincent is at the gate. He said lateness is a martial art and he's about to demonstrate the consequences."
         },
         {
           "speaker": {
@@ -423,7 +423,7 @@
             "id": 5448,
             "name": "Stickman"
           },
-          "text": "You have been marked late in three different systems."
+          "text": "Three late marks: paper, computer, and apparently the national lateness registry. We haven't even reached class."
         },
         {
           "speaker": {
@@ -459,7 +459,7 @@
             "id": 1500,
             "name": "Bananana"
           },
-          "text": "House announces a closed-book medical exam. Nobody enrolled in medicine."
+          "text": "I'm a banana, not a doctor. House says that makes me an interesting clinical case. I just wanted to pass mathematics."
         },
         {
           "speaker": {
@@ -634,7 +634,7 @@
             "id": 1500,
             "name": "Bananana"
           },
-          "text": "The answer was apparently 'everyone lies'. Next subject!"
+          "text": "He gave me full marks for saying everybody lies. I still don't know what the question was."
         },
         {
           "speaker": {
@@ -670,7 +670,7 @@
             "id": 4955,
             "name": "CrazyBunny"
           },
-          "text": "Your project partners vanished. The deadline is in one minute."
+          "text": "My entire project group has gone missing. I have sixty seconds, one slide, and a carrot. Does the carrot count as a source?"
         },
         {
           "speaker": {
@@ -845,7 +845,7 @@
             "id": 4955,
             "name": "CrazyBunny"
           },
-          "text": "The project is accepted, but the rabbit gets all the credit."
+          "text": "They gave me all the credit! Wait, does that mean I also have to do the presentation?"
         },
         {
           "speaker": {
@@ -881,7 +881,7 @@
             "id": 1500,
             "name": "Bananana"
           },
-          "text": "The exam instructions say only 'show your work'."
+          "text": "The paper just says 'show your work.' I asked for a calculator and they handed me a boxing glove."
         },
         {
           "speaker": {
@@ -1056,7 +1056,7 @@
             "id": 1500,
             "name": "Bananana"
           },
-          "text": "The faculty lets you challenge the principal."
+          "text": "We've passed the practical. The principal wants a demonstration of our learning outcomes. I think he means another fight."
         },
         {
           "speaker": {
@@ -1092,7 +1092,7 @@
             "id": 5448,
             "name": "Stickman"
           },
-          "text": "The principal congratulates you on surviving every subject."
+          "text": "The principal says we've completed every subject. He's smiling at the attendance sheet. That is never a good sign."
         },
         {
           "speaker": {
@@ -1267,7 +1267,7 @@
             "id": 5448,
             "name": "Stickman"
           },
-          "text": "You fail attendance. The principal offers summer school. Everyone runs away."
+          "text": "Summer school? After all that? I'm not staying for the optional mandatory revision session. Run!"
         },
         {
           "speaker": {
