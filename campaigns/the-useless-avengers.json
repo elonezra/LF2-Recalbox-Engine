@@ -1,0 +1,1056 @@
+{
+  "schema_version": 1,
+  "id": "the-useless-avengers",
+  "title": "The Useless Avengers",
+  "premise": "Rejected heroes save a city while the famous ones attend a convention.",
+  "status": "catalog_resolved_dev_untested",
+  "language": "en",
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "estimated_minutes": 35,
+  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Heroes Wanted",
+      "map": {
+        "preferred_name": "Opal Street",
+        "resolved_row": 51,
+        "resolved_id": 1036,
+        "resolved_path": "bg/e/050/bg.dat",
+        "category_hints": [
+          "city"
+        ]
+      },
+      "objective": "Clear the enemies and confront Stinky.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 1500,
+            "name": "Bananana"
+          },
+          "text": "The famous heroes are at a convention. The city calls for anyone available."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 1500,
+              "name": "Bananana",
+              "hp": 280
+            }
+          ],
+          "props": [
+            121,
+            122,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 9434,
+              "name": "Stinky",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 9434,
+                  "name": "Stinky"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 1500,
+                  "name": "Bananana"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The villain complains that the team has no matching uniforms."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 1500,
+            "name": "Bananana"
+          },
+          "text": "A banana is elected leader by accident."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "02"
+    },
+    {
+      "id": "02",
+      "title": "Rescue Attempt One",
+      "map": {
+        "preferred_name": "The Subway",
+        "resolved_row": 98,
+        "resolved_id": 1083,
+        "resolved_path": "bg/e/097/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Joker.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 5448,
+            "name": "Stickman"
+          },
+          "text": "A train stopped. The rescue plan consists of pushing it."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 5448,
+              "name": "Stickman",
+              "hp": 280
+            }
+          ],
+          "props": [
+            121,
+            122,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 3399,
+              "name": "Joker",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 3399,
+                  "name": "Joker"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 5448,
+                  "name": "Stickman"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Joker says he already rescued everyone and is waiting for applause."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 5448,
+            "name": "Stickman"
+          },
+          "text": "The passengers applaud anyway. The heroes take the wrong exit."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "03"
+    },
+    {
+      "id": "03",
+      "title": "The Great Chase",
+      "map": {
+        "preferred_name": "Hong Kong",
+        "resolved_row": 111,
+        "resolved_id": 1095,
+        "resolved_path": "bg/e/110/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Cheap.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 4955,
+            "name": "CrazyBunny"
+          },
+          "text": "A gang steals the team's homemade logo."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 4955,
+              "name": "CrazyBunny",
+              "hp": 280
+            }
+          ],
+          "props": [
+            121,
+            122,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 2251,
+                  "name": "Cheap"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 4955,
+                  "name": "CrazyBunny"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Cheap refuses to return it without a licensing fee."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 4955,
+            "name": "CrazyBunny"
+          },
+          "text": "The heroes recover the logo, which is still upside down."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "04"
+    },
+    {
+      "id": "04",
+      "title": "Permit Pending",
+      "map": {
+        "preferred_name": "The Office",
+        "resolved_row": 112,
+        "resolved_id": 1096,
+        "resolved_path": "bg/e/111/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Mr.Vincent.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 9021,
+            "name": "Superglue"
+          },
+          "text": "The city requires Form 9B before anyone can save it."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 9021,
+              "name": "Superglue",
+              "hp": 280
+            }
+          ],
+          "props": [
+            121,
+            122,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 27,
+              "name": "Mr.Vincent",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 27,
+                  "name": "Mr.Vincent"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 9021,
+                  "name": "Superglue"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The clerk says heroism without a permit carries a fine."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 9021,
+            "name": "Superglue"
+          },
+          "text": "Superglue sticks the permit to the ceiling. The clerk approves it."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "05"
+    },
+    {
+      "id": "05",
+      "title": "The Smallest Mastermind",
+      "map": {
+        "preferred_name": "Top Of Tower",
+        "resolved_row": 61,
+        "resolved_id": 1046,
+        "resolved_path": "bg/e/060/bg.dat",
+        "category_hints": [
+          "interior"
+        ]
+      },
+      "objective": "Clear the enemies and confront Little_Commander.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 1500,
+            "name": "Bananana"
+          },
+          "text": "The mastermind invites the heroes to the roof for an evaluation."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 1500,
+              "name": "Bananana",
+              "hp": 280
+            },
+            {
+              "id": 5448,
+              "name": "Stickman",
+              "hp": 230
+            },
+            {
+              "id": 4955,
+              "name": "CrazyBunny",
+              "hp": 230
+            },
+            {
+              "id": 9021,
+              "name": "Superglue",
+              "hp": 230
+            }
+          ],
+          "props": [
+            121,
+            122,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 9434,
+              "name": "Stinky",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 3399,
+              "name": "Joker",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 6299,
+              "name": "Little_Commander",
+              "solo": 1,
+              "coop": 1,
+              "hp": 480
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 6299,
+                  "name": "Little_Commander"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 1500,
+                  "name": "Bananana"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "He applied to join the team and never received a reply."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 1500,
+            "name": "Bananana"
+          },
+          "text": "They recruit him as secretary. The first official meeting is postponed indefinitely."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Never again."
+        }
+      ],
+      "next": null
+    }
+  ]
+}
