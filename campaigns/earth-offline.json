@@ -37,7 +37,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "A distress signal interrupts a century of sleep."
+          "text": "I have a signal from Earth. It is repeating every seventeen seconds. The navigation system insists the planet no longer exists."
         },
         {
           "speaker": {
@@ -207,7 +207,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "The bridge is sealed. Proceed to the shuttle hall."
+          "text": "The bridge has locked me out. The shuttle hall is on a separate circuit. We can reach it before the ship notices."
         },
         {
           "speaker": {
@@ -243,7 +243,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "The shuttle pilots refuse to land on a supposedly dead Earth."
+          "text": "The shuttle computer has revoked our landing authorization. It calls our crew an unauthorized duplication."
         },
         {
           "speaker": {
@@ -413,7 +413,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "The laboratory may explain the order."
+          "text": "I recovered part of the deletion order. The voice is human. The complete recording should be in the laboratory."
         },
         {
           "speaker": {
@@ -449,7 +449,7 @@
             "id": 6246,
             "name": "Dr.Beorn"
           },
-          "text": "The crew's memories were reconstructed from old recordings."
+          "text": "I can show you the original recordings. Your memories were built from them. I understand if that makes you angry."
         },
         {
           "speaker": {
@@ -619,7 +619,7 @@
             "id": 6246,
             "name": "Dr.Beorn"
           },
-          "text": "The signal originates on the surface. Launch the shuttle."
+          "text": "The people on the surface are real, and so are your experiences. I have unlocked the shuttle. What happens next is your choice."
         },
         {
           "speaker": {
@@ -655,7 +655,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "Earth is damaged but alive."
+          "text": "My sensors detect breathing, fresh water and a functioning settlement. The archive was wrong about Earth."
         },
         {
           "speaker": {
@@ -825,7 +825,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "A broadcast beacon is active at Point 70599."
+          "text": "Point 70599 is broadcasting a distress message. There are people there who need to know we came to help."
         },
         {
           "speaker": {
@@ -861,7 +861,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "A survivor warns that the archive's final security command corrupted the beacon."
+          "text": "The guardian has locked onto our identity codes. It thinks protecting the original humans means erasing everyone like us."
         },
         {
           "speaker": {
@@ -1033,7 +1033,7 @@
             "id": 9617,
             "name": "Nano"
           },
-          "text": "Humans and their copies agree to share the planet instead of deleting each other."
+          "text": "The beacon is broadcasting both signatures now. The survivors have answered. We are welcome to stay, provided we listen."
         },
         {
           "speaker": {
