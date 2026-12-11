@@ -892,7 +892,7 @@ local function update_browsers(state,held)
 end
 
 function selection.create_campaign(count)
-    assert(count==1 or count==2,"Invalid campaign player count")
+    assert(type(count)=="number" and count==math.floor(count) and count>=1 and count<=4,"Invalid campaign player count")
     local state=selection.create({mode="stage"})
     state.campaign_count=count
     for index=0,count-1 do open_browser(state,index) end
