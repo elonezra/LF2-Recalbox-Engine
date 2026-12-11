@@ -19,17 +19,22 @@ local function fighter(name,human)
  return {human=human,hp=100,mp=20,record={id=1,kind=constants.record_kinds.character,data={name=name}}}
 end
 local screen={match={items={[0]=fighter("One",true),[1]=fighter("Two",true),[2]=fighter("CPU",false)},round_counter=0}}
-local ctx={fill=function(x,y,w,h)assert(x>=0 and y>=514 and x+w<=794 and y+h<=550)end}
+local background_alpha
+local ctx={fill=function(x,y,w,h,r,g,b,a)
+ assert(x>=0 and y>=514 and x+w<=794 and y+h<=550)
+ if x==0 and y==514 and w==794 and h==36 then background_alpha=a end
+end}
 overlay.live_update(screen)
 local state=screen.live_move_state
 assert(#state.order==2 and #state.players[0].moves==2)
 assert(overlay.live_draw(screen,ctx))
 assert(labels[1]=="P1 First")
-for i=1,599 do overlay.live_update(screen) end
+assert(background_alpha==112)
+for i=1,299 do overlay.live_update(screen) end
 assert(state.players[0].selected==1)
 screen.match.paused=true
 for i=1,50 do overlay.live_update(screen) end
-assert(state.players[0].ticks==599 and not overlay.live_draw(screen,ctx))
+assert(state.players[0].ticks==299 and not overlay.live_draw(screen,ctx))
 screen.match.paused=false
 overlay.live_update(screen)
 assert(state.players[0].selected==2 and state.players[1].selected==2)
