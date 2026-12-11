@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
+  "assets_sha256": "aa9136b93d8a8b82f4cb7399a2500954b36976dc5781b7efc444b9bfe6587310",
   "count": 139,
   "metadata_read_count": 139,
   "note": "Category hints are inferred from names/paths, not images. Missing ZIP entries may be available through the stock installer fallback.",

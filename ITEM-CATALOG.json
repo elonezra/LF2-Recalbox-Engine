@@ -1,0 +1,2368 @@
+{
+  "assets_sha256": "aa9136b93d8a8b82f4cb7399a2500954b36976dc5781b7efc444b9bfe6587310",
+  "count": 117,
+  "items": [
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon0.dat",
+      "id": 100,
+      "missing_dependencies": [],
+      "name": "stick",
+      "sprite_paths": [
+        "sprite/sys/weapon0.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon2.dat",
+      "id": 101,
+      "missing_dependencies": [],
+      "name": "hoe",
+      "sprite_paths": [
+        "sprite/sys/weapon2.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon41.dat",
+      "id": 136,
+      "missing_dependencies": [],
+      "name": "weapon41",
+      "sprite_paths": [
+        "sprite/sys/weapon41.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon14.dat",
+      "id": 104,
+      "missing_dependencies": [],
+      "name": "Dark spherical bomb",
+      "sprite_paths": [
+        "sprite/sys/weapon14.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": "Dark spherical bomb"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/spirit_sword.dat",
+      "id": 105,
+      "missing_dependencies": [],
+      "name": "spirit_sword",
+      "sprite_paths": [
+        "sprite/sys/spirit_sword.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/longsword.dat",
+      "id": 107,
+      "missing_dependencies": [],
+      "name": "longsword",
+      "sprite_paths": [
+        "sprite/sys/longsword.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon42.dat",
+      "id": 108,
+      "missing_dependencies": [],
+      "name": "F",
+      "sprite_paths": [
+        "sprite/sys/weapon42.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/soccerball.dat",
+      "id": 110,
+      "missing_dependencies": [],
+      "name": "Soccer ball",
+      "sprite_paths": [
+        "sprite/sys/soccerball.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": "Soccer ball"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/dark_stone.dat",
+      "id": 111,
+      "missing_dependencies": [],
+      "name": "dark_stone",
+      "sprite_paths": [
+        "sprite/sys/dark_stone.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/sos.dat",
+      "id": 112,
+      "missing_dependencies": [],
+      "name": "Blue SOS ball",
+      "sprite_paths": [
+        "sprite/sys/sos.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": "Blue SOS ball"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponl.dat",
+      "id": 113,
+      "missing_dependencies": [],
+      "name": "weaponl",
+      "sprite_paths": [
+        "sprite/sys/weaponl.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponb.dat",
+      "id": 114,
+      "missing_dependencies": [],
+      "name": "weaponb",
+      "sprite_paths": [
+        "sprite/sys/weaponb.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon111.dat",
+      "id": 115,
+      "missing_dependencies": [],
+      "name": "ice bomb",
+      "sprite_paths": [
+        "sprite/sys/weapon111.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/stick.dat",
+      "id": 116,
+      "missing_dependencies": [],
+      "name": "stick",
+      "sprite_paths": [
+        "sprite/sys/stick.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponicesword.dat",
+      "id": 117,
+      "missing_dependencies": [],
+      "name": "weaponicesword",
+      "sprite_paths": [
+        "sprite/sys/weaponicesword.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponf.dat",
+      "id": 118,
+      "missing_dependencies": [],
+      "name": "weaponf",
+      "sprite_paths": [
+        "sprite/sys/weaponf.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon4.dat",
+      "id": 243,
+      "missing_dependencies": [],
+      "name": "knife",
+      "sprite_paths": [
+        "sprite/sys/weapon4.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon5.dat",
+      "id": 141,
+      "missing_dependencies": [],
+      "name": "Baseball",
+      "sprite_paths": [
+        "sprite/sys/weapon5.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": "Baseball"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon6.dat",
+      "id": 122,
+      "missing_dependencies": [],
+      "name": "milk",
+      "sprite_paths": [
+        "sprite/sys/weapon6.bmp"
+      ],
+      "type": 6,
+      "type_name": "drink",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon8.dat",
+      "id": 123,
+      "missing_dependencies": [],
+      "name": "beer",
+      "sprite_paths": [
+        "sprite/sys/weapon8.bmp"
+      ],
+      "type": 6,
+      "type_name": "drink",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon9.dat",
+      "id": 124,
+      "missing_dependencies": [],
+      "name": "leo_weapon",
+      "sprite_paths": [
+        "sprite/sys/weapon9.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/matep.dat",
+      "id": 127,
+      "missing_dependencies": [],
+      "name": "matep",
+      "sprite_paths": [
+        "sprite/sys/paroh.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/ozenhaman.dat",
+      "id": 128,
+      "missing_dependencies": [],
+      "name": "Hamantaschen",
+      "sprite_paths": [
+        "sprite/sys/ozenhaman.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": "Hamantaschen"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/ols.dat",
+      "id": 129,
+      "missing_dependencies": [],
+      "name": "ols",
+      "sprite_paths": [
+        "sprite/sys/ols.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponn.dat",
+      "id": 103,
+      "missing_dependencies": [],
+      "name": "weaponn",
+      "sprite_paths": [
+        "sprite/sys/weaponn.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/fspinner.dat",
+      "id": 146,
+      "missing_dependencies": [],
+      "name": "fspinner",
+      "sprite_paths": [
+        "sprite/sys/fspinner.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/weapon1.dat",
+      "id": 170,
+      "missing_dependencies": [],
+      "name": "stone",
+      "sprite_paths": [
+        "sprite/sys/weapon1.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": "Blank sprite sheet for the stock stone record"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/wccube.dat",
+      "id": 151,
+      "missing_dependencies": [],
+      "name": "wccube",
+      "sprite_paths": [
+        "sprite/sys/wccube.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/wepoison.dat",
+      "id": 152,
+      "missing_dependencies": [],
+      "name": "wepoison",
+      "sprite_paths": [
+        "sprite/sys/weapoison.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon23.dat",
+      "id": 154,
+      "missing_dependencies": [],
+      "name": "weapon23",
+      "sprite_paths": [
+        "sprite/sys/weapon23.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon_mace.dat",
+      "id": 153,
+      "missing_dependencies": [],
+      "name": "Spiked mace",
+      "sprite_paths": [
+        "sprite/sys/weapon_mace.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": "Spiked mace"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/menorah.dat",
+      "id": 156,
+      "missing_dependencies": [],
+      "name": "Menorah",
+      "sprite_paths": [
+        "sprite/sys/menorah.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": "Menorah"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/41%.dat",
+      "id": 158,
+      "missing_dependencies": [],
+      "name": "41%",
+      "sprite_paths": [
+        "sprite/sys/weapon13.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/bobomb.dat",
+      "id": 160,
+      "missing_dependencies": [],
+      "name": "bobomb",
+      "sprite_paths": [
+        "sprite/sys/bob-omb.bmp",
+        "sprite/sys/firen_exp.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponice.dat",
+      "id": 161,
+      "missing_dependencies": [],
+      "name": "weaponice",
+      "sprite_paths": [
+        "sprite/sys/weapon-ice.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/small_stone.dat",
+      "id": 162,
+      "missing_dependencies": [],
+      "name": "small_stone",
+      "sprite_paths": [
+        "sprite/sys/small_stone.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/duckscaliber.dat",
+      "id": 164,
+      "missing_dependencies": [],
+      "name": "duckscaliber",
+      "sprite_paths": [
+        "sprite/sys/duckscaliber.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/lichsword.dat",
+      "id": 165,
+      "missing_dependencies": [],
+      "name": "lichsword",
+      "sprite_paths": [
+        "sprite/sys/lichsword.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/fan.dat",
+      "id": 168,
+      "missing_dependencies": [],
+      "name": "fan",
+      "sprite_paths": [
+        "sprite/sys/fan.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weaponninja2.dat",
+      "id": 197,
+      "missing_dependencies": [],
+      "name": "Gold shuriken",
+      "sprite_paths": [
+        "sprite/sys/weaponninja2.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": "Gold shuriken"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon99.dat",
+      "id": 199,
+      "missing_dependencies": [],
+      "name": "Louis-EX_sword",
+      "sprite_paths": [
+        "sprite/sys/weapon99.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/weapon10.dat",
+      "id": 217,
+      "missing_dependencies": [],
+      "name": "louis_armour",
+      "sprite_paths": [
+        "sprite/sys/weapon10.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/weapon11.dat",
+      "id": 218,
+      "missing_dependencies": [],
+      "name": "louis_armour",
+      "sprite_paths": [
+        "sprite/sys/weapon11.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/rain_drop.dat",
+      "id": 331,
+      "missing_dependencies": [],
+      "name": "rain_drop",
+      "sprite_paths": [
+        "sprite/sys/rain_drop.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/maveric_weapon.dat",
+      "id": 72,
+      "missing_dependencies": [],
+      "name": "maveric_weapon",
+      "sprite_paths": [
+        "sprite/sys/maveric_ball3.bmp",
+        "sprite/sys/maveric_ball1.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/kami_stone.dat",
+      "id": 150,
+      "missing_dependencies": [],
+      "name": "kami_stone",
+      "sprite_paths": [
+        "sprite/kami/kami_firestone.bmp",
+        "sprite/kami/kami_exp.bmp",
+        "sprite/kami/kami_dot.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/mirracky_kn.dat",
+      "id": 198,
+      "missing_dependencies": [],
+      "name": "mirracky_kn",
+      "sprite_paths": [
+        "sprite/sys/mirracky_kn.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/henry_arrow1.dat",
+      "id": 201,
+      "missing_dependencies": [],
+      "name": "henry_arrow1",
+      "sprite_paths": [
+        "sprite/sys/henry_arrow1.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/rudolf_weapon.dat",
+      "id": 202,
+      "missing_dependencies": [],
+      "name": "rudolf_weapon",
+      "sprite_paths": [
+        "sprite/sys/rudolf_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon7.dat",
+      "id": 213,
+      "missing_dependencies": [],
+      "name": "ice_sword",
+      "sprite_paths": [
+        "sprite/sys/weapon7.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/wanda_drop.dat",
+      "id": 236,
+      "missing_dependencies": [],
+      "name": "wanda_drop",
+      "sprite_paths": [
+        "sprite/sys/wanda_drops.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/war.dat",
+      "id": 244,
+      "missing_dependencies": [],
+      "name": "war",
+      "sprite_paths": [
+        "sprite/sys/war.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/bluna_sword.dat",
+      "id": 247,
+      "missing_dependencies": [],
+      "name": "bluna_sword",
+      "sprite_paths": [
+        "sprite/sys/bluna_sword.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/silva_weap.dat",
+      "id": 261,
+      "missing_dependencies": [],
+      "name": "silva_weap",
+      "sprite_paths": [
+        "sprite/sys/silva_weap.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/rocky_weaponbits.dat",
+      "id": 276,
+      "missing_dependencies": [],
+      "name": "rocky_weaponbits",
+      "sprite_paths": [
+        "sprite/rocky/rocky_broken.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/rocky_weapon.dat",
+      "id": 277,
+      "missing_dependencies": [],
+      "name": "Hammer",
+      "sprite_paths": [
+        "sprite/rocky/rocky_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": "Hammer"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/vampire_knife2.dat",
+      "id": 293,
+      "missing_dependencies": [],
+      "name": "vampire_knife2",
+      "sprite_paths": [
+        "sprite/sys/vampire_knife2.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon12.dat",
+      "id": 313,
+      "missing_dependencies": [],
+      "name": "fire_sword",
+      "sprite_paths": [
+        "sprite/sys/weapon17.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/knives.dat",
+      "id": 371,
+      "missing_dependencies": [],
+      "name": "knives",
+      "sprite_paths": [
+        "sprite/sys/quill_knives.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "data/hat.dat",
+      "id": 372,
+      "missing_dependencies": [],
+      "name": "hat",
+      "sprite_paths": [
+        "sprite/sys/quill_knives.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/ch_uball.dat",
+      "id": 393,
+      "missing_dependencies": [
+        "oid:369"
+      ],
+      "name": "ch_uball",
+      "sprite_paths": [
+        "sprite/sys/ch/ch_uball.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/g1.dat",
+      "id": 394,
+      "missing_dependencies": [],
+      "name": "g1",
+      "sprite_paths": [
+        "sprite/sys/leon_g1.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon-red.dat",
+      "id": 402,
+      "missing_dependencies": [],
+      "name": "weapon-red",
+      "sprite_paths": [
+        "sprite/sys/aoosho_sw.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "alex/bullet.dat",
+      "id": 411,
+      "missing_dependencies": [],
+      "name": "Alex",
+      "sprite_paths": [
+        "alex/bullet.bmp"
+      ],
+      "type": 6,
+      "type_name": "drink",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/se/se_egg.dat",
+      "id": 422,
+      "missing_dependencies": [],
+      "name": "se_egg",
+      "sprite_paths": [
+        "sprite/se/se_egg.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/jae_ball2.dat",
+      "id": 448,
+      "missing_dependencies": [],
+      "name": "jae_ball2",
+      "sprite_paths": [
+        "sprite/sys/jae_ball.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/card.dat",
+      "id": 451,
+      "missing_dependencies": [],
+      "name": "card",
+      "sprite_paths": [
+        "sprite/sys/card_1.bmp",
+        "sprite/sys/card_2.bmp",
+        "sprite/sys/card_3.bmp",
+        "sprite/sys/card_4.bmp",
+        "sprite/sys/card_5.bmp",
+        "sprite/sys/card_6.bmp",
+        "sprite/sys/az_ex.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/csr_weapon.dat",
+      "id": 478,
+      "missing_dependencies": [],
+      "name": "csr_weapon",
+      "sprite_paths": [
+        "sprite/sys/csr_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/ether/ether_weapon.dat",
+      "id": 480,
+      "missing_dependencies": [],
+      "name": "ether_weapon",
+      "sprite_paths": [
+        "sprite/ether/ether_f.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/lighto_wp.dat",
+      "id": 497,
+      "missing_dependencies": [],
+      "name": "lighto_wp",
+      "sprite_paths": [
+        "sprite/sys/lighto_sd.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/lighto_ball.dat",
+      "id": 502,
+      "missing_dependencies": [],
+      "name": "lighto_ball",
+      "sprite_paths": [
+        "sprite/sys/lighto_ball.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/magnum_chase.dat",
+      "id": 572,
+      "missing_dependencies": [],
+      "name": "magnum_chase",
+      "sprite_paths": [
+        "sprite/sys/magnum_chase.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "sprite/varinziel/weapon.dat",
+      "id": 628,
+      "missing_dependencies": [],
+      "name": "Pink orb",
+      "sprite_paths": [
+        "sprite/varinziel/weaponvv.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": "Pink orb"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "sprite/earth/earth_weapon.dat",
+      "id": 652,
+      "missing_dependencies": [],
+      "name": "Gold-colored humanoid figure",
+      "sprite_paths": [
+        "sprite/earth/earth_weapon.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": "Gold-colored humanoid figure"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": false,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "sprite/earth/earth_weapon2.dat",
+      "id": 654,
+      "missing_dependencies": [],
+      "name": "Golden rocks",
+      "sprite_paths": [
+        "sprite/earth/earth_weapon2.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": "Golden rocks"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/jules/jules_ball.dat",
+      "id": 742,
+      "missing_dependencies": [],
+      "name": "jules_ball",
+      "sprite_paths": [
+        "sprite/jules/jules_ball.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/kaktena_w.dat",
+      "id": 818,
+      "missing_dependencies": [],
+      "name": "kaktena_w",
+      "sprite_paths": [
+        "sprite/sys/kaktena_w.bmp",
+        "sprite/sys/kaktena_w2.bmp",
+        "sprite/sys/kaktena_w3.bmp",
+        "sprite/sys/kaktena_w3b.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/jpt_semen2.dat",
+      "id": 1212,
+      "missing_dependencies": [],
+      "name": "jpt_semen2",
+      "sprite_paths": [
+        "sprite/jpt-mutant_sys/semen_2.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/littlesada1.dat",
+      "id": 1358,
+      "missing_dependencies": [],
+      "name": "littlesada1",
+      "sprite_paths": [
+        "sprite/sys/littlesada1.bmp",
+        "sprite/sys/sadako_exp.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/beorn_s.dat",
+      "id": 1430,
+      "missing_dependencies": [],
+      "name": "beorn_s",
+      "sprite_paths": [
+        "sprite/sys/shell1.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/reaver/weapon8.dat",
+      "id": 1439,
+      "missing_dependencies": [],
+      "name": "Molotov cocktail",
+      "sprite_paths": [
+        "sprite/reaver/weapon8.bmp"
+      ],
+      "type": 6,
+      "type_name": "drink",
+      "visual_review": "Molotov cocktail"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/mcdonald_ball.dat",
+      "id": 2257,
+      "missing_dependencies": [],
+      "name": "mcdonald_ball",
+      "sprite_paths": [
+        "sprite/donald/donald_ball.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/donald_bigmac.dat",
+      "id": 2259,
+      "missing_dependencies": [],
+      "name": "donald_bigmac",
+      "sprite_paths": [
+        "sprite/donald/donald_bigmac.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/purple/purple_knife.dat",
+      "id": 3232,
+      "missing_dependencies": [],
+      "name": "purple_knife",
+      "sprite_paths": [
+        "sprite/purple/purple_knife.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/purple/purple_knife2.dat",
+      "id": 3233,
+      "missing_dependencies": [],
+      "name": "purple_knife2",
+      "sprite_paths": [
+        "sprite/purple/purple_knife.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/bewitcher/card2.dat",
+      "id": 3235,
+      "missing_dependencies": [],
+      "name": "card2",
+      "sprite_paths": [
+        "sprite/bewitcher/card.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/bewitcher/card3.dat",
+      "id": 3236,
+      "missing_dependencies": [],
+      "name": "card3",
+      "sprite_paths": [
+        "sprite/bewitcher/card.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": false,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/carter/carter_sword2.dat",
+      "id": 3239,
+      "missing_dependencies": [],
+      "name": "carter_sword2",
+      "sprite_paths": [
+        "sprite/carter/carter_sword3.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": false,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/carter/carter_sword3.dat",
+      "id": 3240,
+      "missing_dependencies": [],
+      "name": "carter_sword3",
+      "sprite_paths": [
+        "sprite/carter/carter_sword4.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/sana/sana_knife.dat",
+      "id": 3242,
+      "missing_dependencies": [],
+      "name": "sana_knife",
+      "sprite_paths": [
+        "sprite/sana/sana_knife.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/hshin/fallstar.dat",
+      "id": 3270,
+      "missing_dependencies": [],
+      "name": "fallstar",
+      "sprite_paths": [
+        "sprite/hshin/fstar.bmp",
+        "sprite/hshin/fstare.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/hshin/fallstar2.dat",
+      "id": 3271,
+      "missing_dependencies": [],
+      "name": "fallstar2",
+      "sprite_paths": [
+        "sprite/hshin/manystar.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/sirius/sirius_arrow1.dat",
+      "id": 3274,
+      "missing_dependencies": [],
+      "name": "sirius_arrow1",
+      "sprite_paths": [
+        "sprite/sirius/arrow_1.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/sirius/sirius_arrow3.dat",
+      "id": 3276,
+      "missing_dependencies": [],
+      "name": "sirius_arrow3",
+      "sprite_paths": [
+        "sprite/sirius/arrow_3.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/sirius/sirius_arrow4.dat",
+      "id": 3277,
+      "missing_dependencies": [],
+      "name": "sirius_arrow4",
+      "sprite_paths": [
+        "sprite/sirius/arrow_4.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/alien_ball2.dat",
+      "id": 3410,
+      "missing_dependencies": [],
+      "name": "alien_ball2",
+      "sprite_paths": [
+        "sprite/ufo/ufo_shoot1.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/bee_weapon.dat",
+      "id": 4206,
+      "missing_dependencies": [],
+      "name": "bee_weapon",
+      "sprite_paths": [
+        "sprite/sys/bee_ball.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/xee_arrow.dat",
+      "id": 4297,
+      "missing_dependencies": [],
+      "name": "xee_arrow",
+      "sprite_paths": [
+        "sprite/sys/xee_arrow.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": false,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/walsemore_big_icycel.dat",
+      "id": 4481,
+      "missing_dependencies": [],
+      "name": "walsemore_big_icycel",
+      "sprite_paths": [
+        "sprite/sys/walsemore_big_icycel.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/sauce/sauce_weapon.dat",
+      "id": 5237,
+      "missing_dependencies": [],
+      "name": "sauce_weapon",
+      "sprite_paths": [
+        "sprite/sauce/sauce_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "space/data/dmage_rang.dat",
+      "id": 6521,
+      "missing_dependencies": [],
+      "name": "dmage_rang",
+      "sprite_paths": [
+        "space/dmage_rang.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/s_weapon.dat",
+      "id": 7202,
+      "missing_dependencies": [],
+      "name": "s_weapon",
+      "sprite_paths": [
+        "sprite/sys/s_weapon.bmp",
+        "sprite/sys/s_ball.bmp",
+        "sprite/sys/s_weapon2.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/mage_ex_bf.dat",
+      "id": 7235,
+      "missing_dependencies": [],
+      "name": "mage_ex_bf",
+      "sprite_paths": [
+        "sprite/sys/mage_exbf.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/assasin_weapon.dat",
+      "id": 8901,
+      "missing_dependencies": [],
+      "name": "assasin_weapon",
+      "sprite_paths": [
+        "sprite/sys/assasin_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "sprite/orthodoxj/frock.dat",
+      "id": 9873,
+      "missing_dependencies": [],
+      "name": "Small gray rock",
+      "sprite_paths": [
+        "sprite/orthodoxj/rock.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": "Small gray rock"
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/spike_drop.dat",
+      "id": 9895,
+      "missing_dependencies": [],
+      "name": "spike_drop",
+      "sprite_paths": [
+        "sprite/sys/weapon6.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/weapon_mefju.dat",
+      "id": 10002,
+      "missing_dependencies": [],
+      "name": "weapon_mefju",
+      "sprite_paths": [
+        "sprite/sys/mefju_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "data/hao_sword.dat",
+      "id": 11235,
+      "missing_dependencies": [],
+      "name": "hao_sword",
+      "sprite_paths": [
+        "sprite/sys/hao_sword.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "ns_pack/data/henry_arrow1.dat",
+      "id": 444,
+      "missing_dependencies": [],
+      "name": "henry_arrow1",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/henry_arrow1.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "ns_pack/data/shadow_ball.dat",
+      "id": 474,
+      "missing_dependencies": [],
+      "name": "shadow_ball",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/shadow_ball.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": false,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "ns_pack/data/amy_present.dat",
+      "id": 490,
+      "missing_dependencies": [],
+      "name": "amy_present",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/amy_present.bmp"
+      ],
+      "type": 4,
+      "type_name": "baseball",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": true,
+        "throw_kind": "light"
+      },
+      "definition_path": "ns_pack/data/mario_hammer.dat",
+      "id": 512,
+      "missing_dependencies": [],
+      "name": "mario_hammer",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/mario_hammer.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "ns_pack/data/link_boomerang.dat",
+      "id": 515,
+      "missing_dependencies": [],
+      "name": "link_boomerang",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/link_boomerang.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "heavy",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "heavy"
+      },
+      "definition_path": "ns_pack/data/chaos_ball.dat",
+      "id": 518,
+      "missing_dependencies": [],
+      "name": "chaos_ball",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/chaos_ball.bmp"
+      ],
+      "type": 2,
+      "type_name": "heavy_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "ns_pack/data/birdo_ball.dat",
+      "id": 531,
+      "missing_dependencies": [],
+      "name": "birdo_ball",
+      "sprite_paths": [
+        "ns_pack/sprite/sys/birdo_ball.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "mega_pack/data/henry_arrow1.dat",
+      "id": 585,
+      "missing_dependencies": [],
+      "name": "henry_arrow1",
+      "sprite_paths": [
+        "mega_pack/sprite/sys/henry_arrow1.bmp",
+        "mega_pack/sprite/sys/henry_arrow2.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    },
+    {
+      "capabilities": {
+        "airborne_frame_declared": true,
+        "attack_interaction_declared": true,
+        "collision_body_declared": true,
+        "pickup_kind": "light",
+        "resting_pickup_body_declared": false,
+        "throw_kind": "light"
+      },
+      "definition_path": "mega_pack/data/rudolf_weapon.dat",
+      "id": 586,
+      "missing_dependencies": [],
+      "name": "rudolf_weapon",
+      "sprite_paths": [
+        "mega_pack/sprite/sys/rudolf_weapon.bmp"
+      ],
+      "type": 1,
+      "type_name": "light_item",
+      "visual_review": null
+    }
+  ],
+  "note": "Capabilities describe native object kinds and authored frame fields. Missing paths refer to the ZIP and may resolve in the stock installer. Visual review describes sprite sheets.",
+  "schema_version": 1
+}

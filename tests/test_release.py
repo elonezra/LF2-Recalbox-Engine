@@ -5,7 +5,9 @@ import unittest
 from zipfile import ZipFile
 
 from release.assets import compose
-from release.common import INSTALLED, MANIFEST, TARGET, digest, dump, scan
+from release.common import INSTALLED, MANIFEST, TARGET, digest, dump, fingerprint, scan
+from release.import_fighters import decode, encode
+from release.items import export as export_items
 from release.install import install_package, recover, register
 
 
@@ -85,6 +87,38 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "explicit approval"):
             self.install(production)
         self.assertFalse((self.port.parent / "lf2-all-in-ultimate").exists())
+
+    def test_legacy_upgrade_pins_old_inventory(self):
+        self.port.mkdir(parents=True)
+        (self.port / "SOURCE-REVISION").write_bytes(b"legacy")
+        (self.port / "assets.zip").touch()
+        artifact, metadata = self.package(1, {"SOURCE-REVISION": b"updated"})
+        original = {name: fingerprint(self.port / name)
+                    for name in ("SOURCE-REVISION", "assets.zip")}
+        metadata.update(kind="update", legacy_base=original)
+        metadata["files"]["assets.zip"] = original["assets.zip"]
+        dump(artifact / MANIFEST, metadata)
+        self.install((artifact, metadata))
+        self.assertEqual((self.port / "SOURCE-REVISION").read_bytes(), b"updated")
+        self.assertTrue((self.port / INSTALLED).is_file())
+
+    def test_dat_round_trip_and_item_dependencies(self):
+        frame = "<frame> 0 fly\nstate: 1000\nitr:\n<frame_end>\n"
+        frame += "<frame> 1 rest\nstate: 1004\nbdy:\noid: 77\n<frame_end>\n"
+        text = "<bmp_begin>\nfile(0-9): sprite/sys/test.bmp\n<bmp_end>\n" + frame
+        dat = encode(text, bytes(123))
+        self.assertEqual(decode(dat), text)
+        assets = self.root / "item-assets.zip"
+        with ZipFile(assets, "w") as archive:
+            archive.writestr("data/data.txt", "<object>\nid: 7 type: 4 file: data/test.dat\n<object_end>")
+            archive.writestr("data/test.dat", dat)
+        output = self.root / "items.json"
+        export_items(assets, output)
+        import json
+        item = json.loads(output.read_text())["items"][0]
+        self.assertEqual(item["missing_dependencies"], ["sprite/sys/test.bmp", "oid:77"])
+        self.assertTrue(item["capabilities"]["resting_pickup_body_declared"])
+        self.assertTrue(item["capabilities"]["attack_interaction_declared"])
 
     def test_archive_replacement_protects_custom_music(self):
         original = self.root / "original.zip"

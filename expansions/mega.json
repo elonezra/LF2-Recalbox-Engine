@@ -1,0 +1,181 @@
+{
+  "id": "mega-fighters",
+  "objects": [
+    {
+      "id": 573,
+      "path": "mega_pack/data/louisex.dat",
+      "type": 0
+    },
+    {
+      "id": 565,
+      "path": "mega_pack/data/bat.dat",
+      "type": 0
+    },
+    {
+      "id": 563,
+      "path": "mega_pack/data/jan.dat",
+      "type": 0
+    },
+    {
+      "id": 562,
+      "path": "mega_pack/data/monk.dat",
+      "type": 0
+    },
+    {
+      "id": 559,
+      "path": "mega_pack/data/jack.dat",
+      "type": 0
+    },
+    {
+      "id": 555,
+      "path": "mega_pack/data/bandit.dat",
+      "type": 0
+    },
+    {
+      "id": 544,
+      "path": "mega_pack/data/henry.dat",
+      "type": 0
+    },
+    {
+      "id": 545,
+      "path": "mega_pack/data/rudolf.dat",
+      "type": 0
+    },
+    {
+      "id": 546,
+      "path": "mega_pack/data/louis.dat",
+      "type": 0
+    },
+    {
+      "id": 552,
+      "path": "mega_pack/data/woody.dat",
+      "type": 0
+    },
+    {
+      "id": 553,
+      "path": "mega_pack/data/davis.dat",
+      "type": 0
+    },
+    {
+      "id": 584,
+      "path": "mega_pack/data/john_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 585,
+      "path": "mega_pack/data/henry_arrow1.dat",
+      "type": 1
+    },
+    {
+      "id": 586,
+      "path": "mega_pack/data/rudolf_weapon.dat",
+      "type": 1
+    },
+    {
+      "id": 589,
+      "path": "mega_pack/data/henry_wind.dat",
+      "type": 3
+    },
+    {
+      "id": 591,
+      "path": "mega_pack/data/woody_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 593,
+      "path": "mega_pack/data/davis_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 594,
+      "path": "mega_pack/data/henry_arrow2.dat",
+      "type": 3
+    },
+    {
+      "id": 595,
+      "path": "mega_pack/data/freeze_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 596,
+      "path": "mega_pack/data/firen_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 597,
+      "path": "mega_pack/data/firen_flame.dat",
+      "type": 3
+    },
+    {
+      "id": 598,
+      "path": "mega_pack/data/freeze_column.dat",
+      "type": 3
+    },
+    {
+      "id": 607,
+      "path": "mega_pack/data/dennis_chase.dat",
+      "type": 3
+    },
+    {
+      "id": 608,
+      "path": "mega_pack/data/jack_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 616,
+      "path": "mega_pack/data/jan_chaseh.dat",
+      "type": 3
+    },
+    {
+      "id": 617,
+      "path": "mega_pack/data/jan_chase.dat",
+      "type": 3
+    },
+    {
+      "id": 621,
+      "path": "mega_pack/data/firzen_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 622,
+      "path": "mega_pack/data/bat_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 623,
+      "path": "mega_pack/data/bat_chase.dat",
+      "type": 3
+    },
+    {
+      "id": 632,
+      "path": "mega_pack/data/jan_sprite.dat",
+      "type": 3
+    },
+    {
+      "id": 633,
+      "path": "mega_pack/data/jan_dae.dat",
+      "type": 3
+    },
+    {
+      "id": 638,
+      "path": "mega_pack/data/rudolf_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 640,
+      "path": "mega_pack/data/davis_ball2.dat",
+      "type": 3
+    },
+    {
+      "id": 644,
+      "path": "mega_pack/data/dragon_chase.dat",
+      "type": 3
+    },
+    {
+      "id": 645,
+      "path": "mega_pack/data/louisex_ball.dat",
+      "type": 3
+    }
+  ],
+  "version": "1.0.0"
+}

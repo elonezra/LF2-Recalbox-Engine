@@ -24,8 +24,11 @@ function campaign.validate(definition, maps, fighters)
         if type(ref) ~= "table" then return false end
         if ref.role == "player_1" or ref.role == "player_2" then return true end
         local entry = by_id[ref.id]
-        return entry and type(ref.name) == "string"
-            and entry.fighter.name:lower():gsub("_", " ") == ref.name:lower():gsub("_", " ")
+        if not entry or type(ref.name) ~= "string" then return false end
+        local name = ref.name:lower():gsub("_", " ")
+        local fighter = entry.fighter
+        return fighter.name:lower():gsub("_", " ") == name
+            or (fighter.catalog_name and fighter.catalog_name:lower():gsub("_", " ") == name)
     end
     local function dialogue(lines)
         if type(lines) ~= "table" or #lines > 100 then return false end

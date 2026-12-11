@@ -63,8 +63,8 @@ function frame_rules.round_end(state)
                     value.record = record
                     value.transform = -1
                 end
-            elseif value.record.id == constants.fighter_ids.louis_ex and unlock.flags.characters == 0 then
-                value.record = objects.record(state, constants.fighter_ids.louis) or value.record
+            elseif value.record.id == objects.variant_id(value.record, constants.fighter_ids.louis_ex) and unlock.flags.characters == 0 then
+                value.record = objects.record(state, objects.variant_id(value.record, constants.fighter_ids.louis)) or value.record
             elseif value.twin > constants.fusion_states.unmerged then
                 merge.split_at_round_end(state, value)
             end
@@ -164,7 +164,7 @@ end
 function frame_rules.before_advance(state, index, value)
     if value.record.kind == record_kinds.character
        and state_of(value) == constants.frame_states.transform_louis_ex then
-        value.record = objects.record(state, constants.fighter_ids.louis_ex) or value.record
+        value.record = objects.record(state, objects.variant_id(value.record, constants.fighter_ids.louis_ex)) or value.record
         value.frame = 0
     end
     local current = state_of(value)
@@ -183,7 +183,8 @@ function frame_rules.before_advance(state, index, value)
             local slot = objects.free_slot(state)
             if slot == -1 then break end
             local part = objects.place(state, slot,
-                piece == 4 and constants.item_ids.louis_armour_two or constants.item_ids.louis_armour)
+                objects.variant_id(value.record,
+                    piece == 4 and constants.item_ids.louis_armour_two or constants.item_ids.louis_armour))
             if not part then break end
             part.x_int = random(7) - 3 + value.x_int
             part.y_int = random(7) - 9 + value.y_int

@@ -38,9 +38,11 @@ function catalog.load()
                 if path:sub(-4) == ".dat" then data = decode(data) end
                 local header = assert(data:match("<bmp_begin>(.-)<bmp_end>"), "missing character header: " .. path)
                 local name = assert(header:match("name:%s*(%S+)"), "missing character name: " .. path)
+                -- The metadata exporter treats nonbreaking spaces as token separators.
+                local catalog_name = header:gsub("\194\160", " "):gsub("\160", " "):match("name:%s*(%S+)")
                 local portrait = assert(header:match("head:%s*(%S+)"), "missing portrait: " .. path)
                 fighters[#fighters + 1] = {id = id, record = record, name = name,
-                    portrait = canonical(portrait), path = path, hidden = false}
+                    portrait = canonical(portrait), path = path, hidden = false, catalog_name = catalog_name}
             end
         elseif line:find("%S") and not id then error("invalid object catalog line") end
     end
@@ -104,13 +106,14 @@ function catalog.objects()
     if cached_objects then return cached_objects end
     local source = engine.read_resource("data/data.txt"):gsub("\194\160", " "):gsub("\160", " ")
     local section = assert(source:match("<object>(.-)<object_end>"), "missing object catalog")
-    local objects, by_id = {}, {}
+    local objects, by_id, by_path = {}, {}, {}
     for id, kind, path in section:gmatch("id:%s*(%d+)%s+type:%s*(%d+)%s+file:%s*(%S+)") do
         local entry = {id = tonumber(id), kind = tonumber(kind), path = canonical(path)}
         objects[#objects + 1] = entry
         if not by_id[entry.id] then by_id[entry.id] = entry end
+        if not by_path[entry.path] then by_path[entry.path] = entry end
     end
-    cached_objects = {list = objects, by_id = by_id}
+    cached_objects = {list = objects, by_id = by_id, by_path = by_path}
     return cached_objects
 end
 

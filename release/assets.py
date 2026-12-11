@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 def zip_path(name):
-    if not re.fullmatch(r"[a-z0-9_. /+()-]+", name) or any(
+    if not re.fullmatch(r"[a-z0-9_. /+()!&-]+", name) or any(
         part in ("", ".", "..") for part in name.split("/")
     ):
         raise ValueError(f"Invalid asset path: {name}")

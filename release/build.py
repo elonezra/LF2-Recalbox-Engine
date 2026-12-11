@@ -1,13 +1,16 @@
 """Build private full, incremental, and expansion packages from pinned inputs."""
 from contextlib import contextmanager
+import hashlib
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
-from .assets import compose, zip_path
+from .assets import append_records, compose, zip_path
+from .items import export as export_items
 from .common import (
     MANIFEST, ROOT, TARGET, copy, digest, dump, file_path, fingerprint, load,
     managed, scan, validate_files, verify_payload, version,
@@ -100,6 +103,7 @@ def build_files(args, payload, assets):
     (payload / "gamelist.xml").write_text(gamelist, encoding="utf-8")
     (payload / "SOURCE-REVISION").write_text(f"develop {args.revision}\n", encoding="ascii")
     export_catalogs(assets, payload)
+    export_items(assets, payload / "ITEM-CATALOG.json")
     compile_campaigns(payload, args.campaign_dir)
     for script in sorted(scripts.rglob("*.lua")):
         subprocess.run([args.luac, "-p", script], check=True)
@@ -116,6 +120,12 @@ def read_release(path):
     validate_files(doc["payload"], managed)
     if any(doc["files"].get(name) != details for name, details in doc["payload"].items()):
         raise ValueError("Payload does not match final inventory")
+    if "legacy_base" in doc:
+        if doc["kind"] != "update" or doc["base"] is not None:
+            raise ValueError("Invalid legacy update")
+        validate_files(doc["legacy_base"], managed)
+        if not {"SOURCE-REVISION", "assets.zip"} <= doc["legacy_base"].keys():
+            raise ValueError("Legacy update must pin the installed revision and asset archive")
     if doc["kind"] == "full" and (doc["payload"] != doc["files"] or doc["base"] is not None):
         raise ValueError("Incomplete full package")
     return doc
@@ -150,7 +160,12 @@ def release(args):
     with output_directory(args.output) as output:
         payload = output / "payload"
         assets = args.assets or args.private_inputs / "assets.zip"
-        if packs:
+        if args.composed_assets:
+            if not packs:
+                raise ValueError("--composed-assets requires the source --pack inputs")
+            verify_composition(assets, packs, args.composed_assets)
+            assets = args.composed_assets
+        elif packs:
             composed = output / "expanded-assets.zip"
             compose(assets, packs, composed)
             assets = composed
@@ -170,14 +185,8 @@ def release(args):
         changed = {name: info for name, info in files.items() if not base or base["files"].get(name) != info}
         for name in files.keys() - changed.keys() - {"assets.zip"}:
             (payload / name).unlink()
-        if "assets.zip" in changed:
-            if packs:
-                assets.rename(payload / "assets.zip")
-            else:
-                copy(assets, payload / "assets.zip")
-        elif packs:
-            assets.unlink()
-        verify_payload(output, changed)
+        finish_payload(output, changed, assets, args.defer_assets,
+                       owns_assets=bool(packs and not args.composed_assets))
         dump(output / MANIFEST, {
             "schema": 1, "target": TARGET, "kind": "update" if base else "full",
             "channel": args.channel, "version": args.version, "revision": args.revision,
@@ -185,3 +194,68 @@ def release(args):
             "expansions": expansions,
             "files": files, "payload": changed,
         })
+
+
+def verify_composition(base, packs, composed):
+    with ZipFile(base) as original, ZipFile(composed) as result:
+        old = {item.filename: item for item in original.infolist()}
+        new = {item.filename: item for item in result.infolist()}
+        catalog = original.read("data/data.txt")
+        names = {name.replace("\\", "/").lower() for name in old}
+        added = set()
+        objects, maps = [], []
+        for _, pack in packs:
+            for name, details in pack["files"].items():
+                if name in names or name in added:
+                    raise ValueError(f"Pack collision: {name}")
+                added.add(name)
+                with result.open(name) as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != details["sha256"]:
+                        raise ValueError(f"Composed asset checksum mismatch: {name}")
+            objects.extend(pack["entries"].get("objects", []))
+            maps.extend(pack["entries"].get("backgrounds", []))
+        catalog = append_records(catalog, "object", objects, names | added)
+        catalog = append_records(catalog, "background", maps, names | added)
+        if (len(new) != len(result.infolist()) or set(new) != set(old) | added
+                or result.read("data/data.txt") != catalog):
+            raise ValueError("Composed catalog or member inventory mismatch")
+        for name, info in old.items():
+            other = new[name]
+            if name != "data/data.txt" and (info.CRC, info.file_size) != (other.CRC, other.file_size):
+                raise ValueError(f"Composed archive changed a base resource: {name}")
+
+
+def finish_payload(output, changed, assets, defer, owns_assets=False):
+    if "assets.zip" in changed and not defer:
+        target = output / "payload/assets.zip"
+        if owns_assets:
+            assets.rename(target)
+        else:
+            copy(assets, target)
+    if owns_assets and assets.exists():
+        assets.unlink()
+    retained = {name: info for name, info in changed.items() if not defer or name != "assets.zip"}
+    verify_payload(output, retained)
+
+
+def legacy_delta(args):
+    """Stage an update against an exact pre-release installation inventory."""
+    full = read_release(args.full)
+    if full["kind"] != "full" or full["channel"] != "dev":
+        raise ValueError("Legacy migration requires a full DEV package")
+    verify_payload(args.full, full["payload"])
+    if args.port.name != "lf2-all-in-ultimate-dev":
+        raise ValueError("Legacy migration is scoped to the DEV port")
+    original = {}
+    for name in full["files"]:
+        item = file_path(args.port, managed(name))
+        if item.is_file():
+            original[name] = fingerprint(item)
+    if not {"SOURCE-REVISION", "assets.zip"} <= original.keys():
+        raise ValueError("Expected an existing DEV installation")
+    changed = {name: info for name, info in full["files"].items() if original.get(name) != info}
+    with output_directory(args.output) as output:
+        for name in changed.keys() - {"assets.zip"}:
+            copy(args.full / "payload" / name, output / "payload" / name)
+        finish_payload(output, changed, args.full / "payload/assets.zip", args.defer_assets)
+        dump(output / MANIFEST, {**full, "kind": "update", "payload": changed, "legacy_base": original})

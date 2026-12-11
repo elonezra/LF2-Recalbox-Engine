@@ -93,13 +93,17 @@ def apply(package, port, transaction, manifest, validator):
         if validate_version <= version(previous["version"]):
             raise ValueError("Release is not newer than the installed version")
     if manifest["kind"] == "update":
-        if not previous or digest(installed) != manifest["base"]:
+        if previous and digest(installed) == manifest["base"]:
+            baseline = previous["files"]
+        elif not previous and "legacy_base" in manifest:
+            baseline = manifest["legacy_base"]
+        else:
             raise ValueError("Exact base release manifest is required")
-        for name, details in previous["files"].items():
+        for name, details in baseline.items():
             if fingerprint(file_path(port, managed(name))) != details:
                 raise ValueError(f"Installed base was modified: {name}")
         expected = {name: info for name, info in manifest["files"].items()
-                    if previous["files"].get(name) != info}
+                    if baseline.get(name) != info}
         if expected != manifest["payload"]:
             raise ValueError("Update does not contain the complete delta")
     assets = file_path(port, "assets.zip")

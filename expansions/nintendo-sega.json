@@ -1,0 +1,436 @@
+{
+  "id": "ns-fighters",
+  "objects": [
+    {
+      "id": 440,
+      "path": "ns_pack/data/eggman.dat",
+      "type": 0
+    },
+    {
+      "id": 441,
+      "path": "ns_pack/data/bowser.dat",
+      "type": 0
+    },
+    {
+      "id": 431,
+      "path": "ns_pack/data/jemel.dat",
+      "type": 0
+    },
+    {
+      "id": 430,
+      "path": "ns_pack/data/e-103.dat",
+      "type": 0
+    },
+    {
+      "id": 429,
+      "path": "ns_pack/data/birda.dat",
+      "type": 0
+    },
+    {
+      "id": 428,
+      "path": "ns_pack/data/e-101.dat",
+      "type": 0
+    },
+    {
+      "id": 427,
+      "path": "ns_pack/data/elitepirate.dat",
+      "type": 0
+    },
+    {
+      "id": 426,
+      "path": "ns_pack/data/spacepirate.dat",
+      "type": 0
+    },
+    {
+      "id": 425,
+      "path": "ns_pack/data/e-102.dat",
+      "type": 0
+    },
+    {
+      "id": 424,
+      "path": "ns_pack/data/birdo.dat",
+      "type": 0
+    },
+    {
+      "id": 421,
+      "path": "ns_pack/data/gemel.dat",
+      "type": 0
+    },
+    {
+      "id": 414,
+      "path": "ns_pack/data/yoshi.dat",
+      "type": 0
+    },
+    {
+      "id": 406,
+      "path": "ns_pack/data/pikachu.dat",
+      "type": 0
+    },
+    {
+      "id": 415,
+      "path": "ns_pack/data/dk.dat",
+      "type": 0
+    },
+    {
+      "id": 416,
+      "path": "ns_pack/data/link.dat",
+      "type": 0
+    },
+    {
+      "id": 407,
+      "path": "ns_pack/data/samus.dat",
+      "type": 0
+    },
+    {
+      "id": 412,
+      "path": "ns_pack/data/mario.dat",
+      "type": 0
+    },
+    {
+      "id": 417,
+      "path": "ns_pack/data/cream.dat",
+      "type": 0
+    },
+    {
+      "id": 408,
+      "path": "ns_pack/data/tails.dat",
+      "type": 0
+    },
+    {
+      "id": 418,
+      "path": "ns_pack/data/chaos.dat",
+      "type": 0
+    },
+    {
+      "id": 419,
+      "path": "ns_pack/data/amy.dat",
+      "type": 0
+    },
+    {
+      "id": 432,
+      "path": "ns_pack/data/beamkirby.dat",
+      "type": 0
+    },
+    {
+      "id": 433,
+      "path": "ns_pack/data/firekirby.dat",
+      "type": 0
+    },
+    {
+      "id": 434,
+      "path": "ns_pack/data/icekirby.dat",
+      "type": 0
+    },
+    {
+      "id": 435,
+      "path": "ns_pack/data/angelkirby.dat",
+      "type": 0
+    },
+    {
+      "id": 436,
+      "path": "ns_pack/data/kirby.dat",
+      "type": 0
+    },
+    {
+      "id": 437,
+      "path": "ns_pack/data/shadow.dat",
+      "type": 0
+    },
+    {
+      "id": 409,
+      "path": "ns_pack/data/knuckles.dat",
+      "type": 0
+    },
+    {
+      "id": 404,
+      "path": "ns_pack/data/sonic.dat",
+      "type": 0
+    },
+    {
+      "id": 405,
+      "path": "ns_pack/data/luigi.dat",
+      "type": 0
+    },
+    {
+      "id": 439,
+      "path": "ns_pack/data/rouge.dat",
+      "type": 0
+    },
+    {
+      "id": 443,
+      "path": "ns_pack/data/john_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 444,
+      "path": "ns_pack/data/henry_arrow1.dat",
+      "type": 1
+    },
+    {
+      "id": 452,
+      "path": "ns_pack/data/deep_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 453,
+      "path": "ns_pack/data/henry_wind.dat",
+      "type": 3
+    },
+    {
+      "id": 454,
+      "path": "ns_pack/data/freeze_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 455,
+      "path": "ns_pack/data/firen_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 457,
+      "path": "ns_pack/data/firen_flame.dat",
+      "type": 3
+    },
+    {
+      "id": 458,
+      "path": "ns_pack/data/jan_chaseh.dat",
+      "type": 3
+    },
+    {
+      "id": 459,
+      "path": "ns_pack/data/julian_ball2.dat",
+      "type": 3
+    },
+    {
+      "id": 460,
+      "path": "ns_pack/data/samus_charge1.dat",
+      "type": 3
+    },
+    {
+      "id": 463,
+      "path": "ns_pack/data/samus_charge3.dat",
+      "type": 3
+    },
+    {
+      "id": 464,
+      "path": "ns_pack/data/samus_charge2.dat",
+      "type": 3
+    },
+    {
+      "id": 465,
+      "path": "ns_pack/data/samus_missile.dat",
+      "type": 3
+    },
+    {
+      "id": 466,
+      "path": "ns_pack/data/yoshi_egg1.dat",
+      "type": 3
+    },
+    {
+      "id": 470,
+      "path": "ns_pack/data/yoshi_egg2.dat",
+      "type": 3
+    },
+    {
+      "id": 471,
+      "path": "ns_pack/data/yoshi_egg3.dat",
+      "type": 3
+    },
+    {
+      "id": 472,
+      "path": "ns_pack/data/pikachu_thunder.dat",
+      "type": 3
+    },
+    {
+      "id": 473,
+      "path": "ns_pack/data/pikachu_shock.dat",
+      "type": 3
+    },
+    {
+      "id": 474,
+      "path": "ns_pack/data/shadow_ball.dat",
+      "type": 1
+    },
+    {
+      "id": 475,
+      "path": "ns_pack/data/shadow_gal.dat",
+      "type": 3
+    },
+    {
+      "id": 476,
+      "path": "ns_pack/data/kirby_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 479,
+      "path": "ns_pack/data/beamkirby_chase.dat",
+      "type": 3
+    },
+    {
+      "id": 482,
+      "path": "ns_pack/data/beamkirby_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 483,
+      "path": "ns_pack/data/kirby_star.dat",
+      "type": 3
+    },
+    {
+      "id": 484,
+      "path": "ns_pack/data/icekirby_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 485,
+      "path": "ns_pack/data/firekirby_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 486,
+      "path": "ns_pack/data/dk_banana1.dat",
+      "type": 3
+    },
+    {
+      "id": 487,
+      "path": "ns_pack/data/dk_banana2.dat",
+      "type": 3
+    },
+    {
+      "id": 488,
+      "path": "ns_pack/data/dk_barrel.dat",
+      "type": 3
+    },
+    {
+      "id": 489,
+      "path": "ns_pack/data/amy_twist.dat",
+      "type": 3
+    },
+    {
+      "id": 490,
+      "path": "ns_pack/data/amy_present.dat",
+      "type": 4
+    },
+    {
+      "id": 491,
+      "path": "ns_pack/data/amy_exp.dat",
+      "type": 3
+    },
+    {
+      "id": 492,
+      "path": "ns_pack/data/tails_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 493,
+      "path": "ns_pack/data/cream_chase.dat",
+      "type": 3
+    },
+    {
+      "id": 494,
+      "path": "ns_pack/data/bowser_fire.dat",
+      "type": 3
+    },
+    {
+      "id": 495,
+      "path": "ns_pack/data/bowser_flame.dat",
+      "type": 3
+    },
+    {
+      "id": 496,
+      "path": "ns_pack/data/bowser_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 498,
+      "path": "ns_pack/data/knuckles_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 509,
+      "path": "ns_pack/data/knuckles_drill.dat",
+      "type": 3
+    },
+    {
+      "id": 511,
+      "path": "ns_pack/data/mario_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 512,
+      "path": "ns_pack/data/mario_hammer.dat",
+      "type": 1
+    },
+    {
+      "id": 513,
+      "path": "ns_pack/data/eggman_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 514,
+      "path": "ns_pack/data/link_arrow.dat",
+      "type": 3
+    },
+    {
+      "id": 515,
+      "path": "ns_pack/data/link_boomerang.dat",
+      "type": 1
+    },
+    {
+      "id": 516,
+      "path": "ns_pack/data/link_bomb.dat",
+      "type": 3
+    },
+    {
+      "id": 517,
+      "path": "ns_pack/data/sonic_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 518,
+      "path": "ns_pack/data/chaos_ball.dat",
+      "type": 2
+    },
+    {
+      "id": 521,
+      "path": "ns_pack/data/chaos_ball2.dat",
+      "type": 3
+    },
+    {
+      "id": 531,
+      "path": "ns_pack/data/birdo_ball.dat",
+      "type": 1
+    },
+    {
+      "id": 533,
+      "path": "ns_pack/data/luigi_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 534,
+      "path": "ns_pack/data/rouge_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 535,
+      "path": "ns_pack/data/rouge_bat.dat",
+      "type": 3
+    },
+    {
+      "id": 536,
+      "path": "ns_pack/data/e-102_missile.dat",
+      "type": 3
+    },
+    {
+      "id": 539,
+      "path": "ns_pack/data/spacepirate_ball.dat",
+      "type": 3
+    },
+    {
+      "id": 540,
+      "path": "ns_pack/data/obstacles.dat",
+      "type": 3
+    }
+  ],
+  "version": "1.0.0"
+}

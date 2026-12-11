@@ -5,8 +5,9 @@ import subprocess
 import sys
 from zipfile import BadZipFile
 
-from .build import expansion, export_catalogs, read_release, release
-from .common import MANIFEST, digest, verify_payload
+from .assets import compose
+from .build import expansion, export_catalogs, legacy_delta, read_release, release
+from .common import MANIFEST, digest, load, verify_payload
 from .install import install_package, register
 
 
@@ -19,12 +20,24 @@ def main():
     build.add_argument("--channel", choices=("dev", "production"), default="dev")
     build.add_argument("--private-inputs", required=True, type=Path)
     build.add_argument("--assets", type=Path)
+    build.add_argument("--composed-assets", type=Path)
+    build.add_argument("--defer-assets", action="store_true",
+                       help="Stage manifests and small files; place the declared assets.zip in payload before verification")
+    delta = commands.add_parser("legacy-delta")
+    delta.add_argument("--full", required=True, type=Path)
+    delta.add_argument("--port", required=True, type=Path)
+    delta.add_argument("--output", required=True, type=Path)
+    delta.add_argument("--defer-assets", action="store_true")
     build.add_argument("--binary", type=Path)
     build.add_argument("--base", type=Path, help="Previous release package for an incremental update")
     build.add_argument("--pack", action="append", type=Path, default=[])
     build.add_argument("--campaign-dir", action="append", type=Path, default=[])
     build.add_argument("--luac", default="luac")
     build.add_argument("--output", required=True, type=Path)
+    composition = commands.add_parser("compose")
+    composition.add_argument("--assets", required=True, type=Path)
+    composition.add_argument("--pack", action="append", type=Path, required=True)
+    composition.add_argument("--output", default="-", help="ZIP path or - to stream to stdout")
     pack = commands.add_parser("pack")
     pack.add_argument("source", type=Path)
     pack.add_argument("output", type=Path)
@@ -45,6 +58,18 @@ def main():
     try:
         if args.command == "build":
             release(args)
+        elif args.command == "legacy-delta":
+            legacy_delta(args)
+        elif args.command == "compose":
+            packs = []
+            for path in args.pack:
+                manifest = load(path / MANIFEST)
+                if manifest.get("kind") != "expansion":
+                    raise ValueError(f"Expected expansion package: {path}")
+                verify_payload(path, manifest["files"])
+                packs.append((path, manifest))
+            output = sys.stdout.buffer if args.output == "-" else Path(args.output)
+            compose(args.assets, packs, output)
         elif args.command == "pack":
             expansion(args)
         elif args.command == "catalogs":

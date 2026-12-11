@@ -12,6 +12,19 @@ local function chapter(id,next_id)
                {boss=true,enemies={{id=30,name="Bandit",solo=1,coop=2}}}},next=next_id}
 end
 local def={schema_version=1,id="test",chapters={chapter("one","two"),chapter("two",nil)}}
+engine = {read_resource = function(path)
+    if path == "data/data.txt" then
+        return "<object>\nid: 30 type: 0 file: data/bandit.txt\n<object_end>"
+    end
+    return "<bmp_begin>\nname: Bandit\160Variant\nhead: sprite/bandit.bmp\n<bmp_end>"
+end}
+local authored_fighters = require("base/game/catalog").load()
+assert(authored_fighters[1].name == "Bandit\160Variant")
+assert(authored_fighters[1].catalog_name == "Bandit")
+assert(campaign.validate(def, maps, authored_fighters))
+def.chapters[1].waves[1].enemies[1].name = "Hunter"
+assert(not campaign.validate(def, maps, authored_fighters))
+def.chapters[1].waves[1].enemies[1].name = "Bandit"
 local validated=assert(campaign.validate(def,maps,fighters))
 local session=assert(campaign.create(validated,{1,1}))
 assert(session.phase=="intro")

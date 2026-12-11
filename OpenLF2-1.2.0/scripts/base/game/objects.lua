@@ -64,6 +64,18 @@ function objects.record(state, id)
     return record
 end
 
+-- A legacy state can refer to a fixed stock ID. Prefer the same definition
+-- from an expansion namespace when the fighter belongs to that expansion.
+function objects.variant_id(record, id)
+    local namespace = record.path and record.path:match("^([%w_]+_pack/)")
+    if not namespace then return id end
+    local entries = catalog.objects()
+    local stock = entries.by_id[id]
+    if not stock then return id end
+    local variant = entries.by_path[namespace .. stock.path]
+    return variant and variant.kind == stock.kind and variant.id or id
+end
+
 function objects.free_slot(state)
     for index = 50, 399 do
         if not state.items[index] then return index end

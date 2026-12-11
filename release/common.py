@@ -33,7 +33,7 @@ def version(value):
 
 def safe_name(name):
     if (not isinstance(name, str) or name != str(PurePosixPath(name))
-            or any(not re.fullmatch(r"[A-Za-z0-9_.()+ -]+", p) or p in (".", "..")
+            or any(not re.fullmatch(r"[A-Za-z0-9_.()+!& -]+", p) or p in (".", "..")
                    or p.endswith((".", " ")) for p in name.split("/"))):
         raise ValueError(f"Invalid package path: {name}")
     return name
@@ -54,7 +54,7 @@ def managed(name):
         "LICENSE", "launch.py", "hotkey.py", "gamelist.xml", "SOURCE-REVISION", "assets.zip",
         "media/ultimate.png", "defaults/config.json", "defaults/LF2_v2.0a.exe",
         "Little Fighter All In Ultimate DEV.lf2ud", "Little Fighter All In Ultimate.lf2u",
-        "runtime/openlf2.aarch64", "MAP-CATALOG.json", "FIGHTER-CATALOG.json",
+        "runtime/openlf2.aarch64", "MAP-CATALOG.json", "FIGHTER-CATALOG.json", "ITEM-CATALOG.json",
     } and not name.startswith(("runtime/scripts/", "runtime/libs.aarch64/", "runtime/licenses/")):
         raise ValueError(f"Unmanaged installation path: {name}")
     return name

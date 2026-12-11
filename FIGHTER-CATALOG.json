@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
-  "count": 395,
-  "metadata_read_count": 395,
+  "assets_sha256": "aa9136b93d8a8b82f4cb7399a2500954b36976dc5781b7efc444b9bfe6587310",
+  "count": 437,
+  "metadata_read_count": 437,
   "note": "Enabled catalog entries only. Declared transitions are not verified moves. Portrait-baked star ratings are not extracted.",
   "fighters": [
     {
@@ -16503,6 +16503,1486 @@
         {
           "field": "Ua",
           "target": 70
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 396,
+      "record_index": 1049,
+      "id": 440,
+      "path": "ns_pack/data/eggman.dat",
+      "gameplay_verified": false,
+      "name": "Dr.Eggman_NS",
+      "portrait": "ns_pack/sprite/sys/eggman_f.bmp",
+      "frame_count": 166,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 245
+        },
+        {
+          "field": "Ua",
+          "target": 265
+        },
+        {
+          "field": "Uj",
+          "target": 255
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 397,
+      "record_index": 1050,
+      "id": 441,
+      "path": "ns_pack/data/bowser.dat",
+      "gameplay_verified": false,
+      "name": "Bowser_NS",
+      "portrait": "ns_pack/sprite/sys/bowser_f.bmp",
+      "frame_count": 171,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 102
+        },
+        {
+          "field": "Dj",
+          "target": 240
+        },
+        {
+          "field": "Fa",
+          "target": 260
+        },
+        {
+          "field": "Fj",
+          "target": 275
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 398,
+      "record_index": 1051,
+      "id": 431,
+      "path": "ns_pack/data/jemel.dat",
+      "gameplay_verified": false,
+      "name": "Jemel_NS",
+      "portrait": "ns_pack/sprite/sys/jemel_f.bmp",
+      "frame_count": 155,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Fa",
+          "target": 250
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 399,
+      "record_index": 1052,
+      "id": 430,
+      "path": "ns_pack/data/e-103.dat",
+      "gameplay_verified": false,
+      "name": "E-103_NS",
+      "portrait": "ns_pack/sprite/sys/e-103_f.bmp",
+      "frame_count": 157,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 70
+        },
+        {
+          "field": "Fj",
+          "target": 240
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 400,
+      "record_index": 1053,
+      "id": 429,
+      "path": "ns_pack/data/birda.dat",
+      "gameplay_verified": false,
+      "name": "Birda_NS",
+      "portrait": "ns_pack/sprite/sys/birda_f.bmp",
+      "frame_count": 159,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Ua",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 260
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 401,
+      "record_index": 1054,
+      "id": 428,
+      "path": "ns_pack/data/e-101.dat",
+      "gameplay_verified": false,
+      "name": "E-101_NS",
+      "portrait": "ns_pack/sprite/sys/e-101_f.bmp",
+      "frame_count": 163,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 240
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 402,
+      "record_index": 1055,
+      "id": 427,
+      "path": "ns_pack/data/elitepirate.dat",
+      "gameplay_verified": false,
+      "name": "ElitePirate_NS",
+      "portrait": "ns_pack/sprite/sys/elitepirate_f.bmp",
+      "frame_count": 160,
+      "declared_transitions": [
+        {
+          "field": "Dj",
+          "target": 265
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 260
+        },
+        {
+          "field": "Uj",
+          "target": 265
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 403,
+      "record_index": 1056,
+      "id": 426,
+      "path": "ns_pack/data/spacepirate.dat",
+      "gameplay_verified": false,
+      "name": "SpacePirate_NS",
+      "portrait": "ns_pack/sprite/sys/spacepirate_f.bmp",
+      "frame_count": 151,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Ua",
+          "target": 250
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 404,
+      "record_index": 1057,
+      "id": 425,
+      "path": "ns_pack/data/e-102.dat",
+      "gameplay_verified": false,
+      "name": "E-102_NS",
+      "portrait": "ns_pack/sprite/sys/e-102_f.bmp",
+      "frame_count": 157,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 70
+        },
+        {
+          "field": "Fj",
+          "target": 240
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 405,
+      "record_index": 1058,
+      "id": 424,
+      "path": "ns_pack/data/birdo.dat",
+      "gameplay_verified": false,
+      "name": "Birdo_NS",
+      "portrait": "ns_pack/sprite/sys/birdo_f.bmp",
+      "frame_count": 150,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 240
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 406,
+      "record_index": 1059,
+      "id": 421,
+      "path": "ns_pack/data/gemel.dat",
+      "gameplay_verified": false,
+      "name": "Gemel_NS",
+      "portrait": "ns_pack/sprite/sys/gemel_f.bmp",
+      "frame_count": 162,
+      "declared_transitions": [
+        {
+          "field": "Dj",
+          "target": 240
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 407,
+      "record_index": 1060,
+      "id": 414,
+      "path": "ns_pack/data/yoshi.dat",
+      "gameplay_verified": false,
+      "name": "Yoshi_NS",
+      "portrait": "ns_pack/sprite/sys/yoshi_f.bmp",
+      "frame_count": 210,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Da",
+          "target": 275
+        },
+        {
+          "field": "Dj",
+          "target": 305
+        },
+        {
+          "field": "Dj",
+          "target": 310
+        },
+        {
+          "field": "Fa",
+          "target": 297
+        },
+        {
+          "field": "Fj",
+          "target": 280
+        },
+        {
+          "field": "Fj",
+          "target": 290
+        },
+        {
+          "field": "Ua",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 265
+        },
+        {
+          "field": "ja",
+          "target": 300
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 408,
+      "record_index": 1061,
+      "id": 406,
+      "path": "ns_pack/data/pikachu.dat",
+      "gameplay_verified": false,
+      "name": "Pikachu_NS",
+      "portrait": "ns_pack/sprite/sys/pikachu_f.bmp",
+      "frame_count": 176,
+      "declared_transitions": [
+        {
+          "field": "Dj",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Uj",
+          "target": 240
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 409,
+      "record_index": 1062,
+      "id": 415,
+      "path": "ns_pack/data/dk.dat",
+      "gameplay_verified": false,
+      "name": "DonkeyKong_NS",
+      "portrait": "ns_pack/sprite/sys/dk_f.bmp",
+      "frame_count": 155,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 255
+        },
+        {
+          "field": "Dj",
+          "target": 245
+        },
+        {
+          "field": "Fa",
+          "target": 70
+        },
+        {
+          "field": "Fj",
+          "target": 240
+        },
+        {
+          "field": "ja",
+          "target": 250
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 410,
+      "record_index": 1063,
+      "id": 416,
+      "path": "ns_pack/data/link.dat",
+      "gameplay_verified": false,
+      "name": "Link_NS",
+      "portrait": "ns_pack/sprite/sys/link_f.bmp",
+      "frame_count": 178,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 265
+        },
+        {
+          "field": "Dj",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 235
+        },
+        {
+          "field": "Fj",
+          "target": 240
+        },
+        {
+          "field": "Ua",
+          "target": 240
+        },
+        {
+          "field": "ja",
+          "target": 118
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 411,
+      "record_index": 1064,
+      "id": 407,
+      "path": "ns_pack/data/samus.dat",
+      "gameplay_verified": false,
+      "name": "Samus_NS",
+      "portrait": "ns_pack/sprite/sys/samus_f.bmp",
+      "frame_count": 221,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Dj",
+          "target": 270
+        },
+        {
+          "field": "Dj",
+          "target": 285
+        },
+        {
+          "field": "Fa",
+          "target": 262
+        },
+        {
+          "field": "Fj",
+          "target": 235
+        },
+        {
+          "field": "Fj",
+          "target": 302
+        },
+        {
+          "field": "Ua",
+          "target": 308
+        },
+        {
+          "field": "Uj",
+          "target": 316
+        },
+        {
+          "field": "ja",
+          "target": 269
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 412,
+      "record_index": 1065,
+      "id": 412,
+      "path": "ns_pack/data/mario.dat",
+      "gameplay_verified": false,
+      "name": "Mario_NS",
+      "portrait": "ns_pack/sprite/sys/mario_f.bmp",
+      "frame_count": 217,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Dj",
+          "target": 265
+        },
+        {
+          "field": "Fa",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 290
+        },
+        {
+          "field": "Ua",
+          "target": 260
+        },
+        {
+          "field": "Uj",
+          "target": 305
+        },
+        {
+          "field": "ja",
+          "target": 310
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 413,
+      "record_index": 1066,
+      "id": 417,
+      "path": "ns_pack/data/cream.dat",
+      "gameplay_verified": false,
+      "name": "Cream_NS",
+      "portrait": "ns_pack/sprite/sys/cream_f.bmp",
+      "frame_count": 231,
+      "declared_transitions": [
+        {
+          "field": "Dj",
+          "target": 275
+        },
+        {
+          "field": "Fa",
+          "target": 290
+        },
+        {
+          "field": "Ua",
+          "target": 240
+        },
+        {
+          "field": "Uj",
+          "target": 295
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 414,
+      "record_index": 1067,
+      "id": 408,
+      "path": "ns_pack/data/tails.dat",
+      "gameplay_verified": false,
+      "name": "Tails_NS",
+      "portrait": "ns_pack/sprite/sys/tails_f.bmp",
+      "frame_count": 202,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 270
+        },
+        {
+          "field": "Fj",
+          "target": 290
+        },
+        {
+          "field": "Ua",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 260
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 415,
+      "record_index": 1068,
+      "id": 418,
+      "path": "ns_pack/data/chaos.dat",
+      "gameplay_verified": false,
+      "name": "Chaos_NS",
+      "portrait": "ns_pack/sprite/sys/chaos_f.bmp",
+      "frame_count": 210,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Dj",
+          "target": 250
+        },
+        {
+          "field": "Fa",
+          "target": 280
+        },
+        {
+          "field": "Ua",
+          "target": 270
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 416,
+      "record_index": 1069,
+      "id": 419,
+      "path": "ns_pack/data/amy.dat",
+      "gameplay_verified": false,
+      "name": "Amy_NS",
+      "portrait": "ns_pack/sprite/sys/amy_f.bmp",
+      "frame_count": 187,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 275
+        },
+        {
+          "field": "Da",
+          "target": 276
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 255
+        },
+        {
+          "field": "Ua",
+          "target": 85
+        },
+        {
+          "field": "Uj",
+          "target": 265
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 417,
+      "record_index": 1070,
+      "id": 432,
+      "path": "ns_pack/data/beamkirby.dat",
+      "gameplay_verified": false,
+      "name": "BeamKirby_NS",
+      "portrait": "ns_pack/sprite/sys/beamkirby_f.bmp",
+      "frame_count": 186,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Uj",
+          "target": 290
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 418,
+      "record_index": 1071,
+      "id": 433,
+      "path": "ns_pack/data/firekirby.dat",
+      "gameplay_verified": false,
+      "name": "FireKirby_NS",
+      "portrait": "ns_pack/sprite/sys/firekirby_f.bmp",
+      "frame_count": 171,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 290
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 419,
+      "record_index": 1072,
+      "id": 434,
+      "path": "ns_pack/data/icekirby.dat",
+      "gameplay_verified": false,
+      "name": "IceKirby_NS",
+      "portrait": "ns_pack/sprite/sys/icekirby_f.bmp",
+      "frame_count": 169,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 290
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 420,
+      "record_index": 1073,
+      "id": 435,
+      "path": "ns_pack/data/angelkirby.dat",
+      "gameplay_verified": false,
+      "name": "AngelKirby_NS",
+      "portrait": "ns_pack/sprite/sys/angelkirby_f.bmp",
+      "frame_count": 175,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 280
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Uj",
+          "target": 290
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 421,
+      "record_index": 1074,
+      "id": 436,
+      "path": "ns_pack/data/kirby.dat",
+      "gameplay_verified": false,
+      "name": "Kirby_NS",
+      "portrait": "ns_pack/sprite/sys/kirby_f.bmp",
+      "frame_count": 222,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Dj",
+          "target": 280
+        },
+        {
+          "field": "Fa",
+          "target": 320
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Ua",
+          "target": 240
+        },
+        {
+          "field": "Uj",
+          "target": 290
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 422,
+      "record_index": 1075,
+      "id": 437,
+      "path": "ns_pack/data/shadow.dat",
+      "gameplay_verified": false,
+      "name": "Shadow_NS",
+      "portrait": "ns_pack/sprite/sys/shadow_f.bmp",
+      "frame_count": 213,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 300
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 250
+        },
+        {
+          "field": "Ua",
+          "target": 290
+        },
+        {
+          "field": "Ua",
+          "target": 310
+        },
+        {
+          "field": "Uj",
+          "target": 270
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 423,
+      "record_index": 1076,
+      "id": 409,
+      "path": "ns_pack/data/knuckles.dat",
+      "gameplay_verified": false,
+      "name": "Knuckles_NS",
+      "portrait": "ns_pack/sprite/sys/knuckles_f.bmp",
+      "frame_count": 211,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Dj",
+          "target": 290
+        },
+        {
+          "field": "Fa",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 248
+        },
+        {
+          "field": "Fj",
+          "target": 295
+        },
+        {
+          "field": "Uj",
+          "target": 265
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 424,
+      "record_index": 1077,
+      "id": 404,
+      "path": "ns_pack/data/sonic.dat",
+      "gameplay_verified": false,
+      "name": "Sonic_NS",
+      "portrait": "ns_pack/sprite/sys/sonic_f.bmp",
+      "frame_count": 259,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Fa",
+          "target": 262
+        },
+        {
+          "field": "Fj",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Uj",
+          "target": 280
+        },
+        {
+          "field": "ja",
+          "target": 310
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 425,
+      "record_index": 1078,
+      "id": 405,
+      "path": "ns_pack/data/luigi.dat",
+      "gameplay_verified": false,
+      "name": "Luigi_NS",
+      "portrait": "ns_pack/sprite/sys/luigi_f.bmp",
+      "frame_count": 209,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Dj",
+          "target": 265
+        },
+        {
+          "field": "Fa",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 290
+        },
+        {
+          "field": "Ua",
+          "target": 260
+        },
+        {
+          "field": "Uj",
+          "target": 305
+        },
+        {
+          "field": "ja",
+          "target": 310
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 426,
+      "record_index": 1079,
+      "id": 439,
+      "path": "ns_pack/data/rouge.dat",
+      "gameplay_verified": false,
+      "name": "Rouge_NS",
+      "portrait": "ns_pack/sprite/sys/rouge_f.bmp",
+      "frame_count": 193,
+      "declared_transitions": [
+        {
+          "field": "Fa",
+          "target": 255
+        },
+        {
+          "field": "Fj",
+          "target": 275
+        },
+        {
+          "field": "Ua",
+          "target": 240
+        },
+        {
+          "field": "Ua",
+          "target": 245
+        },
+        {
+          "field": "Uj",
+          "target": 260
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 427,
+      "record_index": 1135,
+      "id": 573,
+      "path": "mega_pack/data/louisex.dat",
+      "gameplay_verified": false,
+      "name": "louisex_Mega",
+      "portrait": "mega_pack/sprite/sys/louisex_f.bmp",
+      "frame_count": 228,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 240
+        },
+        {
+          "field": "Fa",
+          "target": 260
+        },
+        {
+          "field": "Fj",
+          "target": 265
+        },
+        {
+          "field": "Ua",
+          "target": 270
+        },
+        {
+          "field": "Uj",
+          "target": 360
+        },
+        {
+          "field": "ja",
+          "target": 330
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 428,
+      "record_index": 1136,
+      "id": 565,
+      "path": "mega_pack/data/bat.dat",
+      "gameplay_verified": false,
+      "name": "bat_Mega",
+      "portrait": "mega_pack/sprite/sys/bat_f.bmp",
+      "frame_count": 211,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 300
+        },
+        {
+          "field": "Dj",
+          "target": 290
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Ua",
+          "target": 310
+        },
+        {
+          "field": "Uj",
+          "target": 260
+        },
+        {
+          "field": "ja",
+          "target": 280
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 429,
+      "record_index": 1137,
+      "id": 563,
+      "path": "mega_pack/data/jan.dat",
+      "gameplay_verified": false,
+      "name": "jan_Mega",
+      "portrait": "mega_pack/sprite/sys/jan_f.bmp",
+      "frame_count": 230,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 280
+        },
+        {
+          "field": "Dj",
+          "target": 330
+        },
+        {
+          "field": "Fa",
+          "target": 300
+        },
+        {
+          "field": "Fj",
+          "target": 350
+        },
+        {
+          "field": "Ua",
+          "target": 260
+        },
+        {
+          "field": "Uj",
+          "target": 240
+        },
+        {
+          "field": "ja",
+          "target": 310
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 430,
+      "record_index": 1138,
+      "id": 562,
+      "path": "mega_pack/data/monk.dat",
+      "gameplay_verified": false,
+      "name": "monk_Mega",
+      "portrait": "mega_pack/sprite/sys/monk_f.bmp",
+      "frame_count": 194,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Dj",
+          "target": 280
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fa",
+          "target": 243
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Ua",
+          "target": 250
+        },
+        {
+          "field": "Uj",
+          "target": 360
+        },
+        {
+          "field": "ja",
+          "target": 280
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 431,
+      "record_index": 1139,
+      "id": 559,
+      "path": "mega_pack/data/jack.dat",
+      "gameplay_verified": false,
+      "name": "jack_Mega",
+      "portrait": "mega_pack/sprite/sys/jack_f.bmp",
+      "frame_count": 233,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 340
+        },
+        {
+          "field": "Dj",
+          "target": 350
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fa",
+          "target": 242
+        },
+        {
+          "field": "Fj",
+          "target": 330
+        },
+        {
+          "field": "Ua",
+          "target": 300
+        },
+        {
+          "field": "Uj",
+          "target": 310
+        },
+        {
+          "field": "ja",
+          "target": 360
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 432,
+      "record_index": 1140,
+      "id": 555,
+      "path": "mega_pack/data/bandit.dat",
+      "gameplay_verified": false,
+      "name": "bandit_Mega",
+      "portrait": "mega_pack/sprite/sys/bandit_f.bmp",
+      "frame_count": 202,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 270
+        },
+        {
+          "field": "Dj",
+          "target": 300
+        },
+        {
+          "field": "Fa",
+          "target": 251
+        },
+        {
+          "field": "Fj",
+          "target": 235
+        },
+        {
+          "field": "Ua",
+          "target": 246
+        },
+        {
+          "field": "Uj",
+          "target": 239
+        },
+        {
+          "field": "Uj",
+          "target": 290
+        },
+        {
+          "field": "ja",
+          "target": 260
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 433,
+      "record_index": 1141,
+      "id": 544,
+      "path": "mega_pack/data/henry.dat",
+      "gameplay_verified": false,
+      "name": "henry_Mega",
+      "portrait": "mega_pack/sprite/sys/henry_f.bmp",
+      "frame_count": 223,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 290
+        },
+        {
+          "field": "Dj",
+          "target": 307
+        },
+        {
+          "field": "Fa",
+          "target": 235
+        },
+        {
+          "field": "Fa",
+          "target": 245
+        },
+        {
+          "field": "Fj",
+          "target": 270
+        },
+        {
+          "field": "Ua",
+          "target": 280
+        },
+        {
+          "field": "Uj",
+          "target": 250
+        },
+        {
+          "field": "ja",
+          "target": 313
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 434,
+      "record_index": 1142,
+      "id": 545,
+      "path": "mega_pack/data/rudolf.dat",
+      "gameplay_verified": false,
+      "name": "rudolf_Mega",
+      "portrait": "mega_pack/sprite/sys/rudolf_f.bmp",
+      "frame_count": 244,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 316
+        },
+        {
+          "field": "Dj",
+          "target": 260
+        },
+        {
+          "field": "Fa",
+          "target": 285
+        },
+        {
+          "field": "Fj",
+          "target": 299
+        },
+        {
+          "field": "Ua",
+          "target": 273
+        },
+        {
+          "field": "Uj",
+          "target": 250
+        },
+        {
+          "field": "ja",
+          "target": 235
+        },
+        {
+          "field": "ja",
+          "target": 295
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 435,
+      "record_index": 1143,
+      "id": 546,
+      "path": "mega_pack/data/louis.dat",
+      "gameplay_verified": false,
+      "name": "louis_Mega",
+      "portrait": "mega_pack/sprite/sys/louis_f.bmp",
+      "frame_count": 257,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 345
+        },
+        {
+          "field": "Da",
+          "target": 355
+        },
+        {
+          "field": "Dj",
+          "target": 340
+        },
+        {
+          "field": "Fa",
+          "target": 235
+        },
+        {
+          "field": "Fj",
+          "target": 247
+        },
+        {
+          "field": "Ua",
+          "target": 330
+        },
+        {
+          "field": "Uj",
+          "target": 275
+        },
+        {
+          "field": "ja",
+          "target": 300
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 436,
+      "record_index": 1144,
+      "id": 552,
+      "path": "mega_pack/data/woody.dat",
+      "gameplay_verified": false,
+      "name": "woody_Mega",
+      "portrait": "mega_pack/sprite/sys/woody_f.bmp",
+      "frame_count": 248,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 260
+        },
+        {
+          "field": "Dj",
+          "target": 290
+        },
+        {
+          "field": "Fa",
+          "target": 235
+        },
+        {
+          "field": "Fj",
+          "target": 250
+        },
+        {
+          "field": "Fj",
+          "target": 252
+        },
+        {
+          "field": "Ua",
+          "target": 70
+        },
+        {
+          "field": "Uj",
+          "target": 275
+        },
+        {
+          "field": "ja",
+          "target": 304
+        }
+      ],
+      "power_raw": null,
+      "status": "metadata_read"
+    },
+    {
+      "picker_index": 437,
+      "record_index": 1145,
+      "id": 553,
+      "path": "mega_pack/data/davis.dat",
+      "gameplay_verified": false,
+      "name": "davis_Mega",
+      "portrait": "mega_pack/sprite/sys/davis_f.bmp",
+      "frame_count": 269,
+      "declared_transitions": [
+        {
+          "field": "Da",
+          "target": 270
+        },
+        {
+          "field": "Da",
+          "target": 274
+        },
+        {
+          "field": "Dj",
+          "target": 290
+        },
+        {
+          "field": "Fa",
+          "target": 240
+        },
+        {
+          "field": "Fj",
+          "target": 330
+        },
+        {
+          "field": "Ua",
+          "target": 300
+        },
+        {
+          "field": "Uj",
+          "target": 340
+        },
+        {
+          "field": "ja",
+          "target": 320
         }
       ],
       "power_raw": null,
