@@ -102,8 +102,10 @@ def validate(campaign, maps, roster):
         chosen["resolved_path"] = row["path"]
         for key in ("intro","outro"):
             for line in chapter[key]:
-                actor(line["speaker"])
-                if not isinstance(line["text"],str) or not 1 <= len(line["text"].encode("utf-8")) <= 1024:
+                speaker = line["speaker"]
+                if speaker != {"role": "narrator"}:
+                    actor(speaker)
+                if not isinstance(line["text"],str) or not 1 <= len(line["text"].encode("utf-8")) <= 240:
                     raise ValueError("Invalid dialogue length")
         if not 1 <= len(chapter["waves"]) <= 40:
             raise ValueError("Invalid wave count")

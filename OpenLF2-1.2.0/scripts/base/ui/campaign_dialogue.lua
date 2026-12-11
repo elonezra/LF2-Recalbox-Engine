@@ -22,7 +22,7 @@ function dialogue.create(lines)
     local state = {lines={},index=1,held=true,done=false}
     for _, line in ipairs(lines) do
         state.lines[#state.lines+1] = {
-            name=line.name,portrait=line.portrait,text=line.text,characters=glyphs(line.text)}
+            name=line.name,portrait=line.portrait,text=line.text,narrator=line.narrator,characters=glyphs(line.text)}
     end
     start_line(state)
     return state
@@ -64,15 +64,17 @@ function dialogue.draw(state, ctx)
     local y = 376 + math.floor(20*(1-progress))
     local alpha = math.floor(235*progress)
     ctx.fill(12,y,770,148,8,20,43,alpha)
-    ctx.fill(12,y,770,2,110,167,224,math.floor(255*progress))
-    ctx.fill(12,y+146,770,2,110,167,224,math.floor(255*progress))
+    local r,g,b=110,167,224
+    if line.narrator then r,g,b=224,185,104 end
+    ctx.fill(12,y,770,2,r,g,b,math.floor(255*progress))
+    ctx.fill(12,y+146,770,2,r,g,b,math.floor(255*progress))
     if line.portrait then
         ctx.clip(24,y+10,108,118)
         ctx.image(line.portrait,24+math.floor(12*(1-progress)),y+10,true)
         ctx.clip()
     end
     local x = line.portrait and 145 or 28
-    font.draw(ctx,(line.name or "Narrator"):sub(1,65),x,y+10)
+    font.draw(ctx,(line.name or "Narrator"):sub(1,65),x,y+10,nil,line.narrator and 0xffdf93 or nil)
     -- English bitmap rendering for now. A separate Unicode/bidi renderer is needed for Hebrew.
     local text = reveal(line,state.visible):gsub("[^ -~]","?")
     local lines = wrap(text,math.floor((764-x)/8))

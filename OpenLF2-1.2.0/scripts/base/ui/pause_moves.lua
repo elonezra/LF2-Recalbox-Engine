@@ -236,7 +236,7 @@ end
 
 -- Compact read-only combat hints, reusing the pause overlay's real move parser
 -- and button renderer. Keep the cache independent of pause browsing.
-local live_interval=20*30
+local live_interval=10*30
 local function controller_human(value,slot)
     local settings=controls.current()
     local set=settings and settings.sets[slot+1]
@@ -277,7 +277,7 @@ function overlay.live_update(screen)
                 state.players[slot]=player
             elseif value.hp>0 then
                 player.ticks=player.ticks+1
-                if player.ticks>=live_interval then
+                if #player.moves>0 and player.ticks>=live_interval then
                     player.ticks=0
                     player.selected=player.selected%#player.moves+1
                 end
@@ -295,7 +295,7 @@ function overlay.live_draw(screen,ctx)
     local height=36
     local y=constants.screen.height-height
     local width=constants.screen.width
-    rect(ctx,0,y,width,height,{7,17,35},225)
+    rect(ctx,0,y,width,height,{7,17,35},112)
     for i,slot in ipairs(state.order) do
         local player=state.players[slot]
         local value=current.items[slot]
@@ -303,8 +303,8 @@ function overlay.live_draw(screen,ctx)
         local right=math.floor(i*width/count)
         local w=right-x
         local accent=colors[slot+1]
-        rect(ctx,x,y,w,2,accent)
-        if i>1 then rect(ctx,x,y,1,height,{62,78,102},240) end
+        rect(ctx,x,y,w,2,accent,145)
+        if i>1 then rect(ctx,x,y,1,height,{62,78,102},105) end
         local move=player.moves[player.selected]
         if value and value.record==player.record and move then
             local cost=move.mp_cost
@@ -319,7 +319,7 @@ function overlay.live_draw(screen,ctx)
             combo(ctx,slot,move,x+5,y+16,right-4)
             -- One thin countdown line, no extra labels or sprites over the arena.
             local remaining=math.floor((w-2)*(live_interval-player.ticks)/live_interval)
-            if remaining>0 then rect(ctx,x+1,y+height-2,remaining,2,accent,210) end
+            if remaining>0 then rect(ctx,x+1,y+height-2,remaining,2,accent,150) end
         end
     end
     return true

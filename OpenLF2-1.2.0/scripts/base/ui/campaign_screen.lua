@@ -86,7 +86,9 @@ local function init_dialogue(state)
         local id=actor.id
         local role=campaign.player_role(actor.role)
         if role then id=state.session.fighters[role] or (role==2 and state.session.fighters[1] or nil) end
-        if id then
+        if actor.role=="narrator" then
+            lines[#lines+1]={name="Narrator",text=line.text,narrator=true}
+        elseif id then
             local fighter=state.active.fighters[id].fighter
             lines[#lines+1]={name=fighter.name,portrait=portrait(fighter),text=line.text}
         end

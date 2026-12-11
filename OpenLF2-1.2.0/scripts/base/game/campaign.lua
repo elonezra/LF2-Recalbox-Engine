@@ -77,7 +77,9 @@ function campaign.validate(definition, maps, fighters)
     local function dialogue(lines)
         if type(lines) ~= "table" or #lines > 100 then return false end
         for _, line in ipairs(lines) do
-            if not actor(line.speaker) or type(line.text) ~= "string"
+            local speaker=line.speaker
+            local narrator=type(speaker)=="table" and speaker.role=="narrator" and speaker.id==nil and speaker.name==nil
+            if not (narrator or actor(speaker)) or type(line.text) ~= "string"
                 or #line.text == 0 or #line.text > 240 then return false end
         end
         return true
