@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The academy remembers a technique but not the hands that taught it. Every record of one shinobi ends in a carefully erased space."
+        },
+        {
+          "speaker": {
             "id": 5,
             "name": "Rudolf"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Someone removed more than a name. Find the record they missed."
         }
       ],
       "waves": [
@@ -179,12 +185,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Someone removed more than a name. Find the record they missed."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Watch how Rock Lee fights. His movements may remember what he cannot."
               },
               {
                 "op": "wait",
@@ -207,7 +213,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The record survived. Somebody missed a piece of the truth."
         }
       ],
       "next": "02"
@@ -228,6 +234,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "In the forest, a hunter follows a trail that official records insist does not exist. Someone fears the forgotten shinobi returning."
+        },
+        {
+          "speaker": {
             "id": 5,
             "name": "Rudolf"
           },
@@ -237,7 +249,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "If I was never here, why is someone trying so hard to stop me?"
         }
       ],
       "waves": [
@@ -379,12 +391,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "If I was never here, why is someone trying so hard to stop me?"
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Follow the message, but don't walk into another trap."
               },
               {
                 "op": "wait",
@@ -407,7 +419,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The desert is our next lead. We won't give the hunter another chance."
         }
       ],
       "next": "03"
@@ -428,6 +440,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "A familiar emblem has survived the years even though the people who wore it have forgotten its meaning."
+        },
+        {
+          "speaker": {
             "id": 2711,
             "name": "Gray_Fox"
           },
@@ -437,7 +455,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Gray Fox recognizes the emblem. Hear what he remembers."
         }
       ],
       "waves": [
@@ -579,12 +597,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Gray Fox recognizes the emblem. Hear what he remembers."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Protect the witness. We cannot replace his memory."
               },
               {
                 "op": "wait",
@@ -607,7 +625,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "A letter to myself. I'm not sure I want to open it, but I will."
         }
       ],
       "next": "04"
@@ -628,6 +646,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The letter is written in a familiar hand. It describes a forbidden technique, a choice, and the price of learning why that choice was made."
+        },
+        {
+          "speaker": {
             "id": 2711,
             "name": "Gray_Fox"
           },
@@ -637,7 +661,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "If I chose this, I deserve to understand what I was protecting."
         }
       ],
       "waves": [
@@ -779,12 +803,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "If I chose this, I deserve to understand what I was protecting."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "We can learn the truth without undoing the ritual."
               },
               {
                 "op": "wait",
@@ -807,7 +831,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The cave may explain the choice. We need to see it ourselves."
         }
       ],
       "next": "05"
@@ -828,6 +852,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The records of erased lives are not trophies. They are a warning about how much one person can lose to keep others safe."
+        },
+        {
+          "speaker": {
             "id": 5,
             "name": "Rudolf"
           },
@@ -837,7 +867,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "My signature is there. I want to know what I promised."
         }
       ],
       "waves": [
@@ -979,12 +1009,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "My signature is there. I want to know what I promised."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "A sacrifice isn't permission for them to use you again."
               },
               {
                 "op": "wait",
@@ -1007,7 +1037,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "My signature does not make this easier. Find the final witness."
         }
       ],
       "next": "06"
@@ -1028,6 +1058,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The keeper offers the easiest answer: take back the past and accept everything that comes with it. The offer is almost too tempting."
+        },
+        {
+          "speaker": {
             "id": 2711,
             "name": "Gray_Fox"
           },
@@ -1037,7 +1073,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "My name is not worth releasing what I sealed away."
         }
       ],
       "waves": [
@@ -1179,12 +1215,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "My name is not worth releasing what I sealed away."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "You don't need old memories to know who stands beside you."
               },
               {
                 "op": "wait",
@@ -1207,7 +1243,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "There is no easy answer. I'll make the choice at the valley."
         }
       ],
       "next": "07"
@@ -1228,6 +1264,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At the valley, old allies cannot recall the person they once knew. They have come anyway, because the person standing here now matters."
+        },
+        {
+          "speaker": {
             "id": 5,
             "name": "Rudolf"
           },
@@ -1237,7 +1279,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "I can choose who I become without undoing the choice I made before."
         }
       ],
       "waves": [
@@ -1379,12 +1421,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "I can choose who I become without undoing the choice I made before."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "We can make new memories. That's enough."
               },
               {
                 "op": "wait",
@@ -1409,7 +1451,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "We made our choice."
+          "text": "I lost a name, not the right to choose my future."
         }
       ],
       "next": null

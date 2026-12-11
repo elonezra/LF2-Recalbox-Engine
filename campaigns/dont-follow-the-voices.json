@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The first child vanished before supper. By nightfall, familiar voices were calling from the trees, even when their owners were safely at home."
+        },
+        {
+          "speaker": {
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Follow the tracks, not the voices. Nobody goes alone."
         }
       ],
       "waves": [
@@ -177,12 +183,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Follow the tracks, not the voices. Nobody goes alone."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "If you hear me calling from the trees, look beside you first."
               },
               {
                 "op": "wait",
@@ -205,7 +211,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "Footprints don't whisper our names. Follow those."
         }
       ],
       "next": "02"
@@ -226,6 +232,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The moon slips behind a cloud and the path no longer leads where it should. A cry from the dark sounds rehearsed, not frightened."
+        },
+        {
+          "speaker": {
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
@@ -235,7 +247,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Whatever is calling us wants us off the trail."
         }
       ],
       "waves": [
@@ -374,12 +386,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Whatever is calling us wants us off the trail."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep your eyes on the footprints. The voice can wait."
               },
               {
                 "op": "wait",
@@ -402,7 +414,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "Trust the trail, not the crying."
         }
       ],
       "next": "03"
@@ -423,6 +435,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "An abandoned camp marks the point where the forest stopped behaving like a forest. Something has been guarding the trail ahead."
+        },
+        {
+          "speaker": {
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
@@ -432,7 +450,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "If it is guarding a place, that's where we need to look."
         }
       ],
       "waves": [
@@ -572,12 +590,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "If it is guarding a place, that's where we need to look."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Don't let it draw us away from the path."
               },
               {
                 "op": "wait",
@@ -600,7 +618,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "The beast was guarding something. Find that shelter."
         }
       ],
       "next": "04"
@@ -621,6 +639,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The children have marked their way with small, stubborn signs. For the first time tonight, the evidence belongs to someone living."
+        },
+        {
+          "speaker": {
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
@@ -630,7 +654,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Find them and make sure they get home."
         }
       ],
       "waves": [
@@ -769,12 +793,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Find them and make sure they get home."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Forget the threats. Their shelter is what matters."
               },
               {
                 "op": "wait",
@@ -797,7 +821,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "Get the children clear. We will deal with the altar."
         }
       ],
       "next": "05"
@@ -818,6 +842,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Every stolen voice seems to meet at the altar. The thing beneath it has kept the forest afraid for longer than anyone remembers."
+        },
+        {
+          "speaker": {
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
@@ -827,7 +857,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Break the curse. Let the voices go home."
         }
       ],
       "waves": [
@@ -967,12 +997,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Break the curse. Let the voices go home."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "I'll watch our way back. We cannot lose the children now."
               },
               {
                 "op": "wait",
@@ -995,7 +1025,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "They're out of the forest. Make sure the keeper cannot follow."
         }
       ],
       "next": "06"
@@ -1016,6 +1046,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The horizon begins to pale. For the keeper, this is the last chance to make a familiar voice sound like an order."
+        },
+        {
+          "speaker": {
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
@@ -1025,7 +1061,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "It can borrow our voices, but not our choices."
         }
       ],
       "waves": [
@@ -1164,12 +1200,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "It can borrow our voices, but not our choices."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "When the sun rises, let it be quiet for once."
               },
               {
                 "op": "wait",
@@ -1194,7 +1230,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "It's over."
+          "text": "Listen. That laughter is real. We can go home."
         }
       ],
       "next": null

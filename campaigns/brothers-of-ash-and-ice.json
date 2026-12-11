@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Snow falls on the charred border. The villagers blame fire, but the trail of ash looks almost too perfect."
+        },
+        {
+          "speaker": {
             "id": 89,
             "name": "Frozen"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "We need evidence, not another funeral."
         }
       ],
       "waves": [
@@ -179,12 +185,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "We need evidence, not another funeral."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Let Freeze see the banner before anyone draws a weapon."
               },
               {
                 "op": "wait",
@@ -207,7 +213,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "That symbol is our first real lead. Follow it, not the accusations."
         }
       ],
       "next": "02"
@@ -229,6 +235,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The mountain school has become a fortress. Young fighters clutch orders carrying the name of a master they trust."
+        },
+        {
+          "speaker": {
             "id": 1129,
             "name": "Froster"
           },
@@ -238,7 +250,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Someone is turning students into soldiers. We need the original orders."
         }
       ],
       "waves": [
@@ -380,12 +392,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Someone is turning students into soldiers. We need the original orders."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Watch the defenders. They think we are the invading army."
               },
               {
                 "op": "wait",
@@ -408,7 +420,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "We need to show both armies the forgery before another battle starts."
         }
       ],
       "next": "03"
@@ -429,6 +441,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "For one afternoon, both sides agreed to lower their weapons. Someone made sure the peace delegation never arrived safely."
+        },
+        {
+          "speaker": {
             "id": 8,
             "name": "Freeze"
           },
@@ -438,7 +456,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Find the ambusher. Neither army deserves another lie."
         }
       ],
       "waves": [
@@ -580,12 +598,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Find the ambusher. Neither army deserves another lie."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep the road open so nobody can trap us here."
               },
               {
                 "op": "wait",
@@ -608,7 +626,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "Reach Firen before another forged message does."
         }
       ],
       "next": "04"
@@ -629,6 +647,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The caves glow with the heat of a ruined home. Firen has spent too long listening to people who tell him whom to hate."
+        },
+        {
+          "speaker": {
             "id": 1006,
             "name": "Phoenix"
           },
@@ -638,7 +662,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Show him the orders. He deserves to know who used his grief."
         }
       ],
       "waves": [
@@ -780,12 +804,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Show him the orders. He deserves to know who used his grief."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Let him finish speaking before we answer."
               },
               {
                 "op": "wait",
@@ -808,7 +832,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "They are finally listening. Let's find who set this in motion."
         }
       ],
       "next": "05"
@@ -829,6 +853,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At the volcano, fire and ice answer each other like rival drums. Something in the crater has been waiting for that rhythm."
+        },
+        {
+          "speaker": {
             "id": 7,
             "name": "Firen"
           },
@@ -838,7 +868,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Firzen wants a war. We refuse to give him one."
         }
       ],
       "waves": [
@@ -980,12 +1010,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Firzen wants a war. We refuse to give him one."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Stay clear when the two powers collide."
               },
               {
                 "op": "wait",
@@ -1008,7 +1038,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "If hatred awakened him, peace may be our strongest weapon."
         }
       ],
       "next": "06"
@@ -1029,6 +1059,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The war began with a lie and survived on wounded pride. At the place where the brothers meet again, peace finally has a chance."
+        },
+        {
+          "speaker": {
             "id": 8,
             "name": "Freeze"
           },
@@ -1038,7 +1074,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Winning means leaving as brothers, not conquerors."
         }
       ],
       "waves": [
@@ -1185,12 +1221,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Winning means leaving as brothers, not conquerors."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "We stand with both of them. No more sides."
               },
               {
                 "op": "wait",
@@ -1215,7 +1251,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "We made our choice."
+          "text": "Let the rebuilt village be the proof that they chose peace."
         }
       ],
       "next": null

@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "A century passes in the silence of cryosleep. Then a distress call arrives from a planet the ship insists is dead."
+        },
+        {
+          "speaker": {
             "id": 9617,
             "name": "Nano"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Find the sender before the ship silences that signal."
         }
       ],
       "waves": [
@@ -179,12 +185,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Find the sender before the ship silences that signal."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Security thinks we're intruders. Watch its next move."
               },
               {
                 "op": "wait",
@@ -207,7 +213,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The shuttle hall is our next chance to reach the signal."
         }
       ],
       "next": "02"
@@ -228,6 +234,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The shuttle hall should have been the way home. Instead, its defenders repeat an order nobody remembers giving."
+        },
+        {
+          "speaker": {
             "id": 9617,
             "name": "Nano"
           },
@@ -237,7 +249,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Someone programmed them to fear us. We need to know why."
         }
       ],
       "waves": [
@@ -379,12 +391,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Someone programmed them to fear us. We need to know why."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep the shuttle intact. We still need a way down."
               },
               {
                 "op": "wait",
@@ -407,7 +419,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The archive may tell us whose voice gave that order."
         }
       ],
       "next": "03"
@@ -428,6 +440,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The archive preserves voices, faces and lives in fragments. The crew discovers that memory is not the same as proof of identity."
+        },
+        {
+          "speaker": {
             "id": 6246,
             "name": "Dr.Beorn"
           },
@@ -437,7 +455,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "We remember being human. That's a reason to talk, not to erase us."
         }
       ],
       "waves": [
@@ -579,12 +597,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "We remember being human. That's a reason to talk, not to erase us."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Save the records. Whatever happens, the truth must survive."
               },
               {
                 "op": "wait",
@@ -607,7 +625,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The surface is calling us. Let's answer in person."
         }
       ],
       "next": "04"
@@ -628,6 +646,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Earth is wounded, not empty. Among the ruins, a functioning defense system protects people the ship claimed were gone."
+        },
+        {
+          "speaker": {
             "id": 9617,
             "name": "Nano"
           },
@@ -637,7 +661,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "We came to find survivors, not to claim their world."
         }
       ],
       "waves": [
@@ -779,12 +803,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "We came to find survivors, not to claim their world."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Approach carefully. They have every reason to be frightened."
               },
               {
                 "op": "wait",
@@ -807,7 +831,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The settlement is real. Reach the beacon before it is silenced."
         }
       ],
       "next": "05"
@@ -828,6 +852,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At Point 70599, a beacon still reaches toward the stars. Its final guardian obeys a command that no longer makes sense."
+        },
+        {
+          "speaker": {
             "id": 9617,
             "name": "Nano"
           },
@@ -837,7 +867,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Nobody has to be deleted for someone else to live."
         }
       ],
       "waves": [
@@ -979,12 +1009,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Nobody has to be deleted for someone else to live."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep the beacon standing. Let both sides finally hear each other."
               },
               {
                 "op": "wait",
@@ -1009,7 +1039,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "We made our choice."
+          "text": "We can share a future even if we disagree about the past."
         }
       ],
       "next": null

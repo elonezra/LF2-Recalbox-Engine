@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The alarm clock has declared yesterday to be today. The student's first challenge is not a subject, but the concept of arriving on time."
+        },
+        {
+          "speaker": {
             "id": 5448,
             "name": "Stickman"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "I have a pencil, a student ID, and no idea what day it is."
         }
       ],
       "waves": [
@@ -181,12 +187,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "I have a pencil, a student ID, and no idea what day it is."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "I want partial credit for getting dressed."
               },
               {
                 "op": "wait",
@@ -212,7 +218,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "We survived breakfast. Apparently the difficult subject is the front gate."
         }
       ],
       "next": "02"
@@ -233,6 +239,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The gatekeeper has converted lateness into a combat discipline. Apparently the administration approved the syllabus."
+        },
+        {
+          "speaker": {
             "id": 5448,
             "name": "Stickman"
           },
@@ -242,7 +254,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "Can I appeal a late arrival before I actually arrive?"
         }
       ],
       "waves": [
@@ -386,12 +398,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "Can I appeal a late arrival before I actually arrive?"
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "Let's get past him before he assigns homework."
               },
               {
                 "op": "wait",
@@ -417,7 +429,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Three late marks? I have not even sat down yet."
         }
       ],
       "next": "03"
@@ -438,6 +450,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Somehow a medical exam has appeared on a timetable for people who never studied medicine. The only textbook available is House's opinion."
+        },
+        {
+          "speaker": {
             "id": 1500,
             "name": "Bananana"
           },
@@ -447,7 +465,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "I'd like to change my answer to: please let me leave."
         }
       ],
       "waves": [
@@ -591,12 +609,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "I'd like to change my answer to: please let me leave."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If he asks for a diagnosis, say exam-related stress."
               },
               {
                 "op": "wait",
@@ -622,7 +640,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Next subject, please. I never want to hear the word diagnosis again."
         }
       ],
       "next": "04"
@@ -643,6 +661,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The group assignment is due in sixty seconds. The only reliable member of the group may be a rabbit."
+        },
+        {
+          "speaker": {
             "id": 4955,
             "name": "CrazyBunny"
           },
@@ -652,7 +676,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "I'm putting our names on the cover before someone else gets the grade."
         }
       ],
       "waves": [
@@ -796,12 +820,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "I'm putting our names on the cover before someone else gets the grade."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If the rabbit gets a scholarship, I'm dropping this course."
               },
               {
                 "op": "wait",
@@ -827,7 +851,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Fine. The rabbit gets the credit. I get the coffee."
         }
       ],
       "next": "05"
@@ -848,6 +872,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The practical exam has no questions, only an examiner who considers momentum a valid assessment method."
+        },
+        {
+          "speaker": {
             "id": 1500,
             "name": "Bananana"
           },
@@ -857,7 +887,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "Fine. I'll show my work. Please do not grade the landing."
         }
       ],
       "waves": [
@@ -1001,12 +1031,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "Fine. I'll show my work. Please do not grade the landing."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "Remember to cite your sources. Preferably before you throw them."
               },
               {
                 "op": "wait",
@@ -1032,7 +1062,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "If the principal asks for more work, show him the bill for repairs."
         }
       ],
       "next": "06"
@@ -1053,6 +1083,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "All the exams are complete. Unfortunately, the administration has one last subject: attendance, with no opportunity for extra credit."
+        },
+        {
+          "speaker": {
             "id": 5448,
             "name": "Stickman"
           },
@@ -1062,7 +1098,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "After everything we did, please tell me the attendance sheet is a joke."
         }
       ],
       "waves": [
@@ -1206,12 +1242,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "After everything we did, please tell me the attendance sheet is a joke."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If he says summer school, run before he finishes the sentence."
               },
               {
                 "op": "wait",
@@ -1237,7 +1273,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Never again."
+          "text": "I'm taking a gap year. Starting immediately."
         }
       ],
       "next": null

@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The hotel bell rings by itself. The guest book is open to a page dated tomorrow, and there is no clerk to explain it."
+        },
+        {
+          "speaker": {
             "id": 6022,
             "name": "Nobody"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Find a way out before this place learns anything else about us."
         }
       ],
       "waves": [
@@ -176,12 +182,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Find a way out before this place learns anything else about us."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Don't sign anything. Especially if it already has your name."
               },
               {
                 "op": "wait",
@@ -204,7 +210,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "The elevator is gone. Whatever comes next, stay together."
         }
       ],
       "next": "02"
@@ -225,6 +231,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The elevator opens into a classroom that cannot fit inside the hotel. Each desk carries a name its visitor has tried to forget."
+        },
+        {
+          "speaker": {
             "id": 6022,
             "name": "Nobody"
           },
@@ -234,7 +246,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "It's showing us memories, not rooms. Stop trusting the doors."
         }
       ],
       "waves": [
@@ -373,12 +385,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "It's showing us memories, not rooms. Stop trusting the doors."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Stay where I can see you. I don't want another empty desk."
               },
               {
                 "op": "wait",
@@ -401,7 +413,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "The blackboard is showing us the next door. I wish it would stop being helpful."
         }
       ],
       "next": "03"
@@ -422,6 +434,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The road repeats its own bends, like a memory that refuses to end. The hotel is no longer hiding its true shape."
+        },
+        {
+          "speaker": {
             "id": 6022,
             "name": "Nobody"
           },
@@ -431,7 +449,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "If we keep running in circles, it wins. We face what's following us."
         }
       ],
       "waves": [
@@ -570,12 +588,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "If we keep running in circles, it wins. We face what's following us."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Count the turns. Something changes when we look away."
               },
               {
                 "op": "wait",
@@ -598,7 +616,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "We can't trust the building. We can still trust each other."
         }
       ],
       "next": "04"
@@ -619,6 +637,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The tower turns old regrets into walls. There is no keyhole on the door because the lock is something the guests brought with them."
+        },
+        {
+          "speaker": {
             "id": 8042,
             "name": "Someone"
           },
@@ -628,7 +652,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "We're not giving it another secret to use against us."
         }
       ],
       "waves": [
@@ -767,12 +791,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "We're not giving it another secret to use against us."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Whatever it shows you, remember where you are now."
               },
               {
                 "op": "wait",
@@ -795,7 +819,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "One more room. This time we know what the door wants."
         }
       ],
       "next": "05"
@@ -816,6 +840,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Room 666 has no view, no clock, and no lock on the outside. Its host collects things people refuse to remember."
+        },
+        {
+          "speaker": {
             "id": 6022,
             "name": "Nobody"
           },
@@ -825,7 +855,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "I'll remember the truth, but I will not live inside it."
         }
       ],
       "waves": [
@@ -964,12 +994,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "I'll remember the truth, but I will not live inside it."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Let's leave the past here without leaving each other behind."
               },
               {
                 "op": "wait",
@@ -994,7 +1024,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "It's over."
+          "text": "No more signatures. We leave with what we remember."
         }
       ],
       "next": null

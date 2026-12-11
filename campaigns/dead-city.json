@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At midnight the emergency dispatch fell silent. By morning the city had learned to fear every ringing telephone."
+        },
+        {
+          "speaker": {
             "id": 1444,
             "name": "Gregory_House"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "We need a route out and a doctor who knows what happened."
         }
       ],
       "waves": [
@@ -178,12 +184,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "We need a route out and a doctor who knows what happened."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep quiet. Those alarms are drawing them straight to us."
               },
               {
                 "op": "wait",
@@ -206,7 +212,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "Take the medicine. The station is our way out."
         }
       ],
       "next": "02"
@@ -227,6 +233,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The last train waits with its doors open. Nothing on the timetable explains why nobody is boarding."
+        },
+        {
+          "speaker": {
             "id": 1113,
             "name": "Sam_Fisher"
           },
@@ -236,7 +248,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "If the tracks are blocked, we make our own way underground."
         }
       ],
       "waves": [
@@ -375,12 +387,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "If the tracks are blocked, we make our own way underground."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Check behind us. I do not want to be trapped."
               },
               {
                 "op": "wait",
@@ -403,7 +415,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "The tunnel is our only chance. Stay close."
         }
       ],
       "next": "03"
@@ -424,6 +436,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Beneath the city, water carries evidence that no official report ever mentioned. The infection has a direction, and it leads to the lab."
+        },
+        {
+          "speaker": {
             "id": 1113,
             "name": "Sam_Fisher"
           },
@@ -433,7 +451,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Follow the discharge pipe. We need the source, not just an escape."
         }
       ],
       "waves": [
@@ -574,12 +592,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Follow the discharge pipe. We need the source, not just an escape."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Stay out of the water where we can."
               },
               {
                 "op": "wait",
@@ -602,7 +620,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "That pipe is the closest thing we have to a confession."
         }
       ],
       "next": "04"
@@ -623,6 +641,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Behind the laboratory doors, the disaster has a name, a signature, and someone who thought the risk was worth taking."
+        },
+        {
+          "speaker": {
             "id": 1444,
             "name": "Gregory_House"
           },
@@ -632,7 +656,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "Tell us exactly what you made. We need the cure before your apology."
         }
       ],
       "waves": [
@@ -771,12 +795,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "Tell us exactly what you made. We need the cure before your apology."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep the exit clear. We may have to leave in a hurry."
               },
               {
                 "op": "wait",
@@ -799,7 +823,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep moving."
+          "text": "One carrier left. Get the antidote to the evacuation zone."
         }
       ],
       "next": "05"
@@ -820,6 +844,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The evacuation zone is almost within reach. One remaining carrier stands between the city and the chance to begin again."
+        },
+        {
+          "speaker": {
             "id": 1113,
             "name": "Sam_Fisher"
           },
@@ -829,7 +859,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Something is wrong here. Stay alert."
+          "text": "We can end this without abandoning the people it hurt."
         }
       ],
       "waves": [
@@ -970,12 +1000,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Stay close. We are getting out of here."
+                "text": "We can end this without abandoning the people it hurt."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Give House the time he needs. We'll hold the line."
               },
               {
                 "op": "wait",
@@ -1000,7 +1030,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "It's over."
+          "text": "Let the city remember the people who survived, not just the outbreak."
         }
       ],
       "next": null
