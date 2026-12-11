@@ -37,7 +37,7 @@
             "id": 1717,
             "name": "Queen_Erza"
           },
-          "text": "Francis is dead. Erza is accused before the court investigates."
+          "text": "Francis is gone, and the court has already called me a murderer. They will not even let me speak to the witnesses."
         },
         {
           "speaker": {
@@ -208,7 +208,7 @@
             "id": 1717,
             "name": "Queen_Erza"
           },
-          "text": "The royal seal proves those orders predate the assassination."
+          "text": "Look at the date on this seal. Those arrest orders were signed before Francis supposedly died. Someone planned every step."
         },
         {
           "speaker": {
@@ -244,7 +244,7 @@
             "id": 6031,
             "name": "Leonidas"
           },
-          "text": "Three armies contest the only bridge into the capital."
+          "text": "My men have been ordered to hold the bridge. Across it, two other armies claim the same right. None has enough food."
         },
         {
           "speaker": {
@@ -415,7 +415,7 @@
             "id": 6031,
             "name": "Leonidas"
           },
-          "text": "The bridge is open. The armory holds the truth."
+          "text": "The bridge is ours, but I won't ask these men to die for another rumor. Find the armory's records."
         },
         {
           "speaker": {
@@ -451,7 +451,7 @@
             "id": 1717,
             "name": "Queen_Erza"
           },
-          "text": "Weapons are distributed under a forged royal decree."
+          "text": "These weapons bear my family's seal, but I never issued that decree. Amon knows whose hand signed it."
         },
         {
           "speaker": {
@@ -622,7 +622,7 @@
             "id": 1717,
             "name": "Queen_Erza"
           },
-          "text": "His confession leads to the abandoned throne."
+          "text": "Amon saw Francis alive after the funeral. I need to see that throne room with my own eyes."
         },
         {
           "speaker": {
@@ -658,7 +658,7 @@
             "id": 6,
             "name": "Louis"
           },
-          "text": "An armored champion guards the empty chamber."
+          "text": "I stood guard here for years. Now another champion blocks the chamber, and the king's armor is missing."
         },
         {
           "speaker": {
@@ -829,7 +829,7 @@
             "id": 6,
             "name": "Louis"
           },
-          "text": "The real king is waiting in the fortress."
+          "text": "The royal chambers were emptied before the funeral. Francis is waiting in the fortress. He knew we would come."
         },
         {
           "speaker": {
@@ -865,7 +865,7 @@
             "id": 1717,
             "name": "Queen_Erza"
           },
-          "text": "Francis staged his death to justify absolute rule."
+          "text": "My husband used our grief as a weapon. He turned loyal soldiers against their neighbors so they would beg him to return."
         },
         {
           "speaker": {
@@ -1038,7 +1038,7 @@
             "id": 1717,
             "name": "Queen_Erza"
           },
-          "text": "Erza rejects the crown until the people choose their ruler. The war ends without a coronation."
+          "text": "I will not take his crown by force. Let the people decide who leads them. They have earned that right."
         },
         {
           "speaker": {
