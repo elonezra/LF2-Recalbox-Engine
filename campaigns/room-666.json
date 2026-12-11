@@ -37,7 +37,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "The reception bell rings although nobody is at the desk."
+          "text": "I answered the bell three times. Each time I heard my own voice asking for a room. Please don't answer it again."
         },
         {
           "speaker": {
@@ -204,7 +204,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "A door marked Classroom opens where the elevator stood."
+          "text": "That wasn't the elevator a moment ago. It says Classroom now. I remember that handwriting."
         },
         {
           "speaker": {
@@ -240,7 +240,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "Every desk bears the name of someone you forgot."
+          "text": "I know the name scratched into that desk. I haven't said it aloud in years. How did this place find it?"
         },
         {
           "speaker": {
@@ -407,7 +407,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "The blackboard shows a road beneath a red moon."
+          "text": "There's a road drawn on the blackboard. It wasn't there before the fight. I think that's our next door."
         },
         {
           "speaker": {
@@ -443,7 +443,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "The road loops back whenever you look away."
+          "text": "I counted the same broken streetlight six times. Every time we pass it, I hear someone else behind us."
         },
         {
           "speaker": {
@@ -610,7 +610,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "The hotel has stopped pretending to be a building."
+          "text": "I don't think we're inside a building anymore. Whatever is holding us here knows which way we're trying to run."
         },
         {
           "speaker": {
@@ -646,7 +646,7 @@
             "id": 8042,
             "name": "Someone"
           },
-          "text": "The tower turns the past into a prison."
+          "text": "Look up. The stairs are leading into the floor. I thought I could forget the things I did, but this place keeps bringing them back."
         },
         {
           "speaker": {
@@ -813,7 +813,7 @@
             "id": 8042,
             "name": "Someone"
           },
-          "text": "The chamber below is the source of the voices."
+          "text": "The voices are coming from beneath the tower. I can't promise there's an exit, but I can promise we won't find one here."
         },
         {
           "speaker": {
@@ -849,7 +849,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "The hotel is built from memories its guests refuse to face."
+          "text": "It wants the memories we refuse to speak about. I don't think we have to surrender them. We just have to stop running from them."
         },
         {
           "speaker": {
@@ -1018,7 +1018,7 @@
             "id": 6022,
             "name": "Nobody"
           },
-          "text": "The lobby returns. Nobody signs the guest book one last time. The door opens onto morning."
+          "text": "The lobby is back. I have written my name in the book. This time the date is today. The door is open."
         },
         {
           "speaker": {
