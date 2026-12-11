@@ -44,7 +44,7 @@ def validate(campaign, maps, roster):
             raise ValueError("Duplicate fighter ID")
         actors[f["id"]] = f
     def actor(ref, allow_role=True):
-        if allow_role and ref.get("role") in ("player_1","player_2"):
+        if allow_role and ref.get("role") in ("player_1","player_2","player_3","player_4"):
             return
         found = actors.get(ref.get("id"), {})
         if found.get("status") != "metadata_read" or (
@@ -65,8 +65,10 @@ def validate(campaign, maps, roster):
             if not isinstance(a, dict) or not isinstance(a.get("key"), str) or not 1 <= len(a["key"]) <= 32 or a["key"] in keys:
                 raise ValueError("Invalid cinematic actor key")
             actor(a["speaker"])
-            if "coop_only" in a and (type(a["coop_only"]) is not bool or a["speaker"].get("role") != "player_2"):
+            if "coop_only" in a and (type(a["coop_only"]) is not bool or a["speaker"].get("role") not in ("player_2","player_3","player_4")):
                 raise ValueError("Invalid co-op actor")
+            if a["speaker"].get("role") in ("player_3","player_4") and a.get("coop_only") is not True:
+                raise ValueError("P3/P4 cinematic actors must be optional")
             if not integer(a.get("x"), 0, 30000) or not integer(a.get("z"), 0, 1000) or a.get("facing") not in ("left", "right"):
                 raise ValueError("Invalid actor placement")
             keys.add(a["key"])
