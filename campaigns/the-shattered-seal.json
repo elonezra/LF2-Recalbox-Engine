@@ -62,6 +62,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "An ancient seal beneath the fortress has broken. In the silent village, frost marks a trail through the damage, almost as though somebody wanted it to be found."
+        },
+        {
+          "speaker": {
             "id": 2,
             "name": "John"
           },
@@ -71,7 +77,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Who did this?"
+          "text": "Who broke it? And why would they leave a trail that points straight at Freeze?"
         },
         {
           "speaker": {
@@ -282,6 +288,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The mountain is quiet, but the hunters are close. Freeze has a blade that could expose the lie, if he lives long enough to show it."
+        },
+        {
+          "speaker": {
             "id": 8,
             "name": "Freeze"
           },
@@ -291,7 +303,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Then someone wants us fighting each other."
+          "text": "Then the ice was a forged signature. Whoever did this wants us fighting each other."
         }
       ],
       "waves": [
@@ -426,6 +438,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The fire caves hide the second fragment and a warrior whose trust has been broken. The trap is not made of magic alone, but of suspicion."
+        },
+        {
+          "speaker": {
             "id": 7,
             "name": "Firen"
           },
@@ -443,7 +461,7 @@
             "id": 7,
             "name": "Firen"
           },
-          "text": "Then we fight his army. Not each other."
+          "text": "Then let him see what happens when fire and ice refuse to be enemies."
         }
       ],
       "waves": [
@@ -582,6 +600,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At the Great Wall, the old defenses are falling. The heroes must reach the fortress before Julian turns their search into his victory."
+        },
+        {
+          "speaker": {
             "id": 6,
             "name": "Louis"
           },
@@ -591,7 +615,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Keep the others safe. We will end this."
+          "text": "Keep the others safe. We will end this. We'll get through the gate before the fortress falls."
         }
       ],
       "waves": [
@@ -733,6 +757,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The fragments answer the throne room's power. Only now does the team understand that the journey may have served the enemy as much as the seal."
+        },
+        {
+          "speaker": {
             "id": 52,
             "name": "Julian"
           },
@@ -742,7 +772,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Then we will take it from you."
+          "text": "You mistook our trust for weakness. We will take back what you stole."
         }
       ],
       "waves": [
@@ -886,7 +916,7 @@
             "id": 7,
             "name": "Firen"
           },
-          "text": "Then our next fight is still waiting."
+          "text": "Then Julian was only the beginning. We'll find who placed that seal, before someone breaks it again."
         }
       ],
       "next": null

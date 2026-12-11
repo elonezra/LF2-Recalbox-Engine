@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The city's real heroes are attending a convention. The emergency hotline has therefore been forwarded to anyone who answered the telephone."
+        },
+        {
+          "speaker": {
             "id": 1500,
             "name": "Bananana"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "We should choose a leader before choosing a fight."
         }
       ],
       "waves": [
@@ -181,12 +187,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "We should choose a leader before choosing a fight."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "I voted for the banana. It has the best attendance record."
               },
               {
                 "op": "wait",
@@ -212,7 +218,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "The banana is in charge. At least someone on this team isn't talking."
         }
       ],
       "next": "02"
@@ -233,6 +239,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The team's first rescue involves a stationary train and a plan borrowed from a broken shopping trolley."
+        },
+        {
+          "speaker": {
             "id": 5448,
             "name": "Stickman"
           },
@@ -242,7 +254,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "We cannot push a train all the way to the next station."
         }
       ],
       "waves": [
@@ -386,12 +398,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "We cannot push a train all the way to the next station."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If Joker already rescued them, ask where the invoice is."
               },
               {
                 "op": "wait",
@@ -417,7 +429,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Wrong exit. Right applause. I'm counting that as a success."
         }
       ],
       "next": "03"
@@ -438,6 +450,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The team's logo has been stolen. The thief apparently assumes an upside-down drawing has some kind of resale value."
+        },
+        {
+          "speaker": {
             "id": 4955,
             "name": "CrazyBunny"
           },
@@ -447,7 +465,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "We need that logo back. Our marketing budget was one marker."
         }
       ],
       "waves": [
@@ -591,12 +609,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "We need that logo back. Our marketing budget was one marker."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If he wants a license fee, give him a licensing complaint."
               },
               {
                 "op": "wait",
@@ -622,7 +640,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Can somebody please turn the logo the right way up?"
         }
       ],
       "next": "04"
@@ -643,6 +661,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The city has discovered that heroism is a taxable activity. It has also discovered a form nobody has ever completed correctly."
+        },
+        {
+          "speaker": {
             "id": 9021,
             "name": "Superglue"
           },
@@ -652,7 +676,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "Can we save the city first and submit the paperwork later?"
         }
       ],
       "waves": [
@@ -796,12 +820,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "Can we save the city first and submit the paperwork later?"
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "Whatever happens, don't let Superglue hold the form."
               },
               {
                 "op": "wait",
@@ -827,7 +851,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Permit approved. Unfortunately, it's attached to the ceiling."
         }
       ],
       "next": "05"
@@ -848,6 +872,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "On the rooftop waits the mastermind, whose evil plan may have started as an unanswered membership application."
+        },
+        {
+          "speaker": {
             "id": 1500,
             "name": "Bananana"
           },
@@ -857,7 +887,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "Wait. You organized all of this because we missed your email?"
         }
       ],
       "waves": [
@@ -1016,12 +1046,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "Wait. You organized all of this because we missed your email?"
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "We need a secretary. Preferably before the next emergency."
               },
               {
                 "op": "wait",
@@ -1047,7 +1077,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Never again."
+          "text": "Our first meeting is postponed. Finally, a plan we can all follow."
         }
       ],
       "next": null

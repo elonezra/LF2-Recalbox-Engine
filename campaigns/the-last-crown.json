@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The capital wakes to news of the king's death. Before the court can ask a single question, the queen has already been condemned."
+        },
+        {
+          "speaker": {
             "id": 1717,
             "name": "Queen_Erza"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "A verdict written before an inquiry proves nothing. Find the witnesses."
         }
       ],
       "waves": [
@@ -180,12 +186,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "A verdict written before an inquiry proves nothing. Find the witnesses."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Keep Alexander's soldiers away from the witnesses."
               },
               {
                 "op": "wait",
@@ -208,7 +214,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "Keep the seal safe. The dates can undo the royal lie."
         }
       ],
       "next": "02"
@@ -229,6 +235,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Three banners hang above the only bridge into the capital. Below them, hungry soldiers fight for promises they have never seen fulfilled."
+        },
+        {
+          "speaker": {
             "id": 6031,
             "name": "Leonidas"
           },
@@ -238,7 +250,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "We cross the bridge, but we do not mistake starving soldiers for the enemy."
         }
       ],
       "waves": [
@@ -381,12 +393,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "We cross the bridge, but we do not mistake starving soldiers for the enemy."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "The armory is our next lead. Keep the way open."
               },
               {
                 "op": "wait",
@@ -409,7 +421,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "The armory will tell us who armed this war."
         }
       ],
       "next": "03"
@@ -430,6 +442,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The armory supplies weapons under a royal seal. The dates suggest that somebody planned the war before anyone knew a king was missing."
+        },
+        {
+          "speaker": {
             "id": 1717,
             "name": "Queen_Erza"
           },
@@ -439,7 +457,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "Amon has seen something the court cannot afford to admit."
         }
       ],
       "waves": [
@@ -582,12 +600,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "Amon has seen something the court cannot afford to admit."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Do not let the forged decree disappear in the fighting."
               },
               {
                 "op": "wait",
@@ -610,7 +628,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "A living king changes everything. Find the throne room."
         }
       ],
       "next": "04"
@@ -631,6 +649,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The throne room contains everything a royal ceremony needs except a ruler. A planted crown is easier to display than a missing body."
+        },
+        {
+          "speaker": {
             "id": 6,
             "name": "Louis"
           },
@@ -640,7 +664,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "An empty throne is not evidence of death. Find the king."
         }
       ],
       "waves": [
@@ -783,12 +807,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "An empty throne is not evidence of death. Find the king."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "That guard knows more than he's willing to say."
               },
               {
                 "op": "wait",
@@ -811,7 +835,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Let's move."
+          "text": "He's waiting for us. We won't let him dictate the ending."
         }
       ],
       "next": "05"
@@ -832,6 +856,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Francis turned his own supposed death into a weapon. He offers peace on the condition that nobody is ever free to question him again."
+        },
+        {
+          "speaker": {
             "id": 1717,
             "name": "Queen_Erza"
           },
@@ -841,7 +871,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Lead the way. We will see this through."
+          "text": "A crown does not make a lie true. Peace cannot depend on obedience."
         }
       ],
       "waves": [
@@ -984,12 +1014,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Then we finish this together."
+                "text": "A crown does not make a lie true. Peace cannot depend on obedience."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "I'm with you."
+                "text": "Stand with Erza. Let the people decide what comes next."
               },
               {
                 "op": "wait",
@@ -1014,7 +1044,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "We made our choice."
+          "text": "A crown can wait. The people have waited long enough."
         }
       ],
       "next": null

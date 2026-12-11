@@ -28,6 +28,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The holiday begins with a full itinerary and an optimistic fuel budget. Both are about to become historical documents."
+        },
+        {
+          "speaker": {
             "id": 8011,
             "name": "Zoro"
           },
@@ -37,7 +43,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "I thought vacations meant spending less time arguing."
         }
       ],
       "waves": [
@@ -181,12 +187,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "I thought vacations meant spending less time arguing."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "At this price, the petrol should come with a hotel room."
               },
               {
                 "op": "wait",
@@ -212,7 +218,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Full tank, no money. At least we can afford to drive past restaurants."
         }
       ],
       "next": "02"
@@ -233,6 +239,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Lunch is reduced to a single bowl of ramen reserved for a VIP. Somehow the waiter has made hunger a competitive sport."
+        },
+        {
+          "speaker": {
             "id": 64,
             "name": "Rock_Lee"
           },
@@ -242,7 +254,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "We're ordering food, not entering a tournament."
         }
       ],
       "waves": [
@@ -386,12 +398,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "We're ordering food, not entering a tournament."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If the noodles are cold, I'm giving the restaurant one star."
               },
               {
                 "op": "wait",
@@ -417,7 +429,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Next time I'm bringing sandwiches."
         }
       ],
       "next": "03"
@@ -438,6 +450,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At the hot springs, relaxation comes with a towel reservation system. The enforcement staff look unusually enthusiastic."
+        },
+        {
+          "speaker": {
             "id": 2799,
             "name": "Taki"
           },
@@ -447,7 +465,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "We only want two towels and five minutes of peace."
         }
       ],
       "waves": [
@@ -591,12 +609,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "We only want two towels and five minutes of peace."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "Mark cannot possibly use every towel at the same time."
               },
               {
                 "op": "wait",
@@ -622,7 +640,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "The pool is closed. Naturally. Find us a beach."
         }
       ],
       "next": "04"
@@ -643,6 +661,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The beach has exactly one available chair. In this part of the world, a deck chair is apparently worth fighting an army for."
+        },
+        {
+          "speaker": {
             "id": 64,
             "name": "Rock_Lee"
           },
@@ -652,7 +676,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "The sand is free. Why are we fighting over furniture?"
         }
       ],
       "waves": [
@@ -796,12 +820,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "The sand is free. Why are we fighting over furniture?"
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If the judge says out of bounds again, ask where the beach ends."
               },
               {
                 "op": "wait",
@@ -827,7 +851,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "A trophy and sunburn. Two souvenirs I didn't ask for."
         }
       ],
       "next": "05"
@@ -848,6 +872,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The sun is setting, and somebody has discovered a way to charge admission to the horizon. The holiday budget is no longer speaking to us."
+        },
+        {
+          "speaker": {
             "id": 8011,
             "name": "Zoro"
           },
@@ -857,7 +887,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "I refuse to pay a second time to look at the sky."
         }
       ],
       "waves": [
@@ -1001,12 +1031,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "I refuse to pay a second time to look at the sky."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "Three minutes before sunset. Make the argument quick."
               },
               {
                 "op": "wait",
@@ -1032,7 +1062,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "On to the next disaster."
+          "text": "Three seconds of sunset. Please tell me they don't charge by the second."
         }
       ],
       "next": "06"
@@ -1053,6 +1083,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The checkout desk has itemized every disaster of the trip. The manager even found a way to charge for discussing the charges."
+        },
+        {
+          "speaker": {
             "id": 2799,
             "name": "Taki"
           },
@@ -1062,7 +1098,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "This is going to be a long day."
+          "text": "I'd like a refund for the stress included in the relaxation package."
         }
       ],
       "waves": [
@@ -1206,12 +1242,12 @@
               {
                 "op": "say",
                 "actor": "hero",
-                "text": "Of course. Nothing is ever simple."
+                "text": "I'd like a refund for the stress included in the relaxation package."
               },
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Next time, you make the plan."
+                "text": "If the return visit is free, I still think we can't afford it."
               },
               {
                 "op": "wait",
@@ -1237,7 +1273,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Never again."
+          "text": "I need a vacation from this vacation."
         }
       ],
       "next": null

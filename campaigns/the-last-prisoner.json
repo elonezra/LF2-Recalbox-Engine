@@ -62,6 +62,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Prisoners have been disappearing without trials. Their fighting techniques reappear in the hands of guards who should never have known them."
+        },
+        {
+          "speaker": {
             "id": 2,
             "name": "John"
           },
@@ -71,7 +77,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "We will bring him home."
+          "text": "We will find him, John. No one should lose their freedom because somebody covets their strength."
         }
       ],
       "waves": [
@@ -298,6 +304,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Black Prison was left off the maps for a reason. Behind its doors, people who were supposed to disappear are still waiting."
+        },
+        {
+          "speaker": {
             "id": 2,
             "name": "John"
           },
@@ -307,7 +319,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Not anymore."
+          "text": "No. Listen. Somebody is still moving behind those doors."
         }
       ],
       "waves": [
@@ -495,7 +507,7 @@
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Together."
+                "text": "Together. Not as weapons, and not as prisoners."
               },
               {
                 "op": "wait",
@@ -524,7 +536,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Then we stop him."
+          "text": "Then we stop him before he turns another fighter into a weapon."
         }
       ],
       "next": "03"
@@ -543,6 +555,12 @@
       },
       "objective": "Defeat Shogun and end the experiments.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "At the altar, the trail of stolen techniques ends with Shogun. He calls his work progress; the people he has taken would call it theft."
+        },
         {
           "speaker": {
             "id": 2711,
@@ -744,7 +762,7 @@
               {
                 "op": "say",
                 "actor": "partner",
-                "text": "Together."
+                "text": "Together. Not as weapons, and not as prisoners."
               },
               {
                 "op": "wait",

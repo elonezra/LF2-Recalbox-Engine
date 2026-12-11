@@ -61,6 +61,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "Across the kingdom, milk deliveries have vanished. Heroes discover that saving the world is harder when the refrigerator is empty."
+        },
+        {
+          "speaker": {
             "id": 11,
             "name": "Davis"
           },
@@ -71,7 +77,7 @@
             "id": 9,
             "name": "Dennis"
           },
-          "text": "No milk? How are we supposed to refill our health?"
+          "text": "No milk? How am I supposed to refill my health? Positive thinking does not restore HP."
         },
         {
           "speaker": {
@@ -562,7 +568,7 @@
             "id": 11,
             "name": "Davis"
           },
-          "text": "Right again, then."
+          "text": "Right again, then. This kingdom desperately needs a left turn."
         }
       ],
       "next": "02"
@@ -583,6 +589,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The stolen truck's route leads to Stanley Prison. Apparently somebody decided the inmates needed dairy products."
+        },
+        {
+          "speaker": {
             "id": 9,
             "name": "Dennis"
           },
@@ -600,7 +612,7 @@
             "id": 10,
             "name": "Woody"
           },
-          "text": "Maybe they ran out of maps."
+          "text": "Maybe they ran out of maps. We shouldn't question the prison logistics department."
         }
       ],
       "waves": [
@@ -1103,6 +1115,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "After a journey that would bankrupt any taxi service, our heroes reach the Great Wall. The local temperature is having an argument with itself."
+        },
+        {
+          "speaker": {
             "id": 11,
             "name": "Davis"
           },
@@ -1113,7 +1131,7 @@
             "id": 9,
             "name": "Dennis"
           },
-          "text": "Because the game doesn't have a taxi button."
+          "text": "Because the game doesn't have a taxi button. Or a refund button, for that matter."
         },
         {
           "speaker": {
@@ -1702,7 +1720,7 @@
             "id": 11,
             "name": "Davis"
           },
-          "text": "Not our department."
+          "text": "Not our department. We recover dairy products, not unfortunate fusion incidents."
         },
         {
           "speaker": {
@@ -1730,6 +1748,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "The next stop is Queen's Island, a lovely holiday destination with a strict policy against people enjoying their holiday."
+        },
+        {
+          "speaker": {
             "id": 4,
             "name": "Henry"
           },
@@ -1747,7 +1771,7 @@
             "id": 11,
             "name": "Davis"
           },
-          "text": "Of course it does."
+          "text": "Of course it does. One day we will visit a beach without an army."
         }
       ],
       "waves": [
@@ -2380,6 +2404,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "At Forbidden Tower, the last carton awaits. Julian has apparently mistaken the national dairy supply for an unlimited-mana subscription."
+        },
+        {
+          "speaker": {
             "id": 11,
             "name": "Davis"
           },
@@ -2397,7 +2427,7 @@
             "id": 10,
             "name": "Woody"
           },
-          "text": "We have not learned our lesson, but this is a start."
+          "text": "We haven't learned our lesson, but reading the label is a promising start."
         }
       ],
       "waves": [
@@ -3010,7 +3040,7 @@
             "id": 10,
             "name": "Woody"
           },
-          "text": "...Right again."
+          "text": "...Right again. Someone please patch the direction of this story."
         }
       ]
     }

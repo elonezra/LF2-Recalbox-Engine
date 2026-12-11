@@ -61,6 +61,12 @@
       "intro": [
         {
           "speaker": {
+            "role": "narrator"
+          },
+          "text": "In a village accustomed to ancient curses, John discovers an empty lunchbox. He declares the incident more urgent than the last two apocalypses."
+        },
+        {
+          "speaker": {
             "id": 2,
             "name": "John"
           },
@@ -414,7 +420,7 @@
             "id": 2,
             "name": "John"
           },
-          "text": "My sandwich has a receipt? It was homemade!"
+          "text": "My sandwich has a receipt? I made it myself! Who is charging commission on my lunch?"
         }
       ],
       "next": "02"
@@ -433,6 +439,12 @@
       },
       "objective": "Find the delivery permit.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The investigation arrives at the Office, where a missing sandwich is apparently a matter of national paperwork."
+        },
         {
           "speaker": {
             "id": 2,
@@ -802,7 +814,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Do not ask. Just walk."
+          "text": "Do not ask. Just walk. If we stop, someone will invoice us for standing still."
         }
       ],
       "next": "03"
@@ -821,6 +833,12 @@
       },
       "objective": "Find the delivery driver.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The receipt points to the Shining Hotel. For once the trail leads somewhere that actually serves food. This feels suspiciously convenient."
+        },
         {
           "speaker": {
             "role": "player_1"
@@ -1081,7 +1099,7 @@
             "id": 2,
             "name": "John"
           },
-          "text": "My sandwich had better be intact."
+          "text": "My sandwich had better be intact. At this point, I'd settle for a recognizable corner."
         }
       ],
       "next": "04"
@@ -1100,6 +1118,12 @@
       },
       "objective": "Recover the cargo manifest.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "A gas station is the next link in the lunch supply chain. The team has neither a car nor any reason to trust the prices."
+        },
         {
           "speaker": {
             "id": 7,
@@ -1470,7 +1494,7 @@
             "id": 7,
             "name": "Firen"
           },
-          "text": "I was not going to heat it. Probably."
+          "text": "I was not going to heat it. Not without checking the shipping label. Probably."
         }
       ],
       "next": "05"
@@ -1489,6 +1513,12 @@
       },
       "objective": "Stop the shipment.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The lunchbox has acquired an international shipping label. The team has acquired absolutely no understanding of international shipping."
+        },
         {
           "speaker": {
             "id": 8,
@@ -1761,7 +1791,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Especially that one."
+          "text": "Especially that one. Why is there always a big red button?"
         }
       ],
       "next": "06"
@@ -1780,6 +1810,12 @@
       },
       "objective": "Discover the lunchbox experiment.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The laboratory promises infinite lunch. Its previous experiment produced seventeen chairs, which is not the same thing."
+        },
         {
           "speaker": {
             "id": 2,
@@ -2155,7 +2191,7 @@
             "id": 2,
             "name": "John"
           },
-          "text": "I am never packing lunch again."
+          "text": "I am never packing lunch again. Tomorrow I'm bringing a sealed, legally certified banana."
         }
       ],
       "next": "07"
@@ -2174,6 +2210,12 @@
       },
       "objective": "Reach the throne room.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The Forbidden Tower looms above them. Its elevator has been out of service for approximately as long as the kingdom has existed."
+        },
         {
           "speaker": {
             "id": 7,
@@ -2553,7 +2595,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "We are not splitting the evidence."
+          "text": "We are not splitting the evidence. We haven't even managed to find it in one piece."
         }
       ],
       "next": "08"
@@ -2572,6 +2614,12 @@
       },
       "objective": "Recover the lunchbox from Julian.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "Beyond the throne room doors, the culprit finally has a face. Unfortunately, that face appears to be chewing."
+        },
         {
           "speaker": {
             "id": 2,
@@ -2985,7 +3033,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "How difficult could ordering pizza possibly be?"
+          "text": "How difficult could ordering pizza possibly be? Please do not answer that."
         }
       ],
       "next": "09"
@@ -3004,6 +3052,12 @@
       },
       "objective": "Find out where the ancient pizza coupon is valid.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The sandwich is gone, but a pizza coupon offers one last hope. Its fine print is more dangerous than Julian."
+        },
         {
           "speaker": {
             "id": 36,
@@ -3433,7 +3487,7 @@
             "id": 8,
             "name": "Freeze"
           },
-          "text": "What is wrong with you?"
+          "text": "What is wrong with you? It's a map, not a pizza stone."
         }
       ],
       "next": "10"
@@ -3452,6 +3506,12 @@
       },
       "objective": "Get a ticket and find the correct platform.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The metro is supposed to save time. The team is about to discover why the word 'supposed' does so much work in that sentence."
+        },
         {
           "speaker": {
             "id": 36,
@@ -3862,7 +3922,7 @@
             "id": 7,
             "name": "Firen"
           },
-          "text": "In forty-five minutes. A new personal best."
+          "text": "In forty-five minutes. At this rate, the pizza will qualify for a pension."
         }
       ],
       "next": "11"
@@ -3881,6 +3941,12 @@
       },
       "objective": "Locate the delivery captain and recover the missing oven key.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "At last, the beach. No monsters, no laboratories, just sunshine, fresh air, and a surprisingly militant towel administration."
+        },
         {
           "speaker": {
             "id": 2,
@@ -4216,7 +4282,7 @@
             "id": 7,
             "name": "Firen"
           },
-          "text": "And ovens!"
+          "text": "And ovens! Finally, a building with sensible priorities."
         }
       ],
       "next": "12"
@@ -4235,6 +4301,12 @@
       },
       "objective": "Recover the oven key and find the branch location.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The Armory protects a military-grade oven key. Nobody has yet asked why a pizza business has a defense budget."
+        },
         {
           "speaker": {
             "id": 36,
@@ -4655,7 +4727,7 @@
             "id": 8,
             "name": "Freeze"
           },
-          "text": "You are NOT the engine."
+          "text": "You are NOT the engine. Last time you said that we lost the warranty."
         }
       ],
       "next": "13"
@@ -4674,6 +4746,12 @@
       },
       "objective": "Bring the runaway pizza oven under control.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "The original pizza branch is in space. John is beginning to suspect the coupon was not meant for ordinary customers."
+        },
         {
           "speaker": {
             "id": 2,
@@ -5010,7 +5088,7 @@
             "id": 8,
             "name": "Freeze"
           },
-          "text": "The pizza has survived. The oven is emotionally damaged."
+          "text": "The pizza has survived. The oven is emotionally damaged and has asked for a transfer."
         }
       ],
       "next": "14"
@@ -5029,6 +5107,12 @@
       },
       "objective": "Defeat the last pizza inspector and finally eat.",
       "intro": [
+        {
+          "speaker": {
+            "role": "narrator"
+          },
+          "text": "Back at the marina, the team has everything it needs to make a pizza, except the ability to be left alone for five minutes."
+        },
         {
           "speaker": {
             "id": 36,
@@ -5537,7 +5621,7 @@
           "speaker": {
             "role": "player_1"
           },
-          "text": "Next time, we order delivery."
+          "text": "Next time, we order delivery. To a place with no ancient runes, rockets, or government forms."
         },
         {
           "speaker": {
