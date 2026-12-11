@@ -13,7 +13,8 @@ function scene.validate(spec,actor_valid)
     for _,a in ipairs(spec.actors) do
         if type(a)~="table" or type(a.key)~="string" or #a.key>32 or #a.key<1
             or keys[a.key] or not actor_valid(a.speaker)
-            or (a.coop_only~=nil and (type(a.coop_only)~="boolean" or a.speaker.role~="player_2"))
+            or (a.coop_only~=nil and (type(a.coop_only)~="boolean" or (type(a.speaker.role)~="string" or not a.speaker.role:match("^player_[234]$"))))
+            or ((a.speaker.role=="player_3" or a.speaker.role=="player_4") and a.coop_only~=true)
             or not int(a.x,0,30000)
             or not int(a.z,0,1000) or (a.facing~="left" and a.facing~="right") then
             return nil,"Invalid cinematic actor"
