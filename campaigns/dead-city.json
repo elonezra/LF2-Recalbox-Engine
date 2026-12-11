@@ -37,7 +37,7 @@
             "id": 1444,
             "name": "Gregory_House"
           },
-          "text": "Emergency calls stopped at midnight. House barricaded the office."
+          "text": "I was on call when dispatch stopped answering. Now my waiting room is full of people who no longer need appointments."
         },
         {
           "speaker": {
@@ -206,7 +206,7 @@
             "id": 1444,
             "name": "Gregory_House"
           },
-          "text": "The subway is our only exit. Take medical supplies."
+          "text": "Take my medical bag. The station has a service entrance. We may have to fight our way there."
         },
         {
           "speaker": {
@@ -242,7 +242,7 @@
             "id": 1113,
             "name": "Sam_Fisher"
           },
-          "text": "Fisher finds an empty train with blood on its doors."
+          "text": "No passengers, no driver. The blood on the doors is fresh. Whatever got them is still here."
         },
         {
           "speaker": {
@@ -409,7 +409,7 @@
             "id": 1113,
             "name": "Sam_Fisher"
           },
-          "text": "The maintenance tunnel leads to the sewers."
+          "text": "I found a maintenance hatch beneath the platform. It leads to the sewer. We move before the next alarm."
         },
         {
           "speaker": {
@@ -445,7 +445,7 @@
             "id": 1113,
             "name": "Sam_Fisher"
           },
-          "text": "The water carries infection upstream."
+          "text": "Look at the stains on the concrete. They get darker toward that discharge pipe. This wasn't an accident on the surface."
         },
         {
           "speaker": {
@@ -614,7 +614,7 @@
             "id": 1113,
             "name": "Sam_Fisher"
           },
-          "text": "Follow the laboratory discharge pipe."
+          "text": "That pipe comes straight from the lab. Someone has been dumping evidence into the city's water."
         },
         {
           "speaker": {
@@ -650,7 +650,7 @@
             "id": 1444,
             "name": "Gregory_House"
           },
-          "text": "Beorn has been running trials on the infected."
+          "text": "Beorn kept the trial running after I asked him to stop. I recognized the compound in the patient records. It was mine."
         },
         {
           "speaker": {
@@ -817,7 +817,7 @@
             "id": 1444,
             "name": "Gregory_House"
           },
-          "text": "The antidote is ready. The first carrier escaped into the ruined district."
+          "text": "I have enough antidote for the evacuation team. The first carrier escaped toward the ruined district. Don't let it reach the shelters."
         },
         {
           "speaker": {
@@ -853,7 +853,7 @@
             "id": 1113,
             "name": "Sam_Fisher"
           },
-          "text": "The last carrier has reached the evacuation zone. House stays behind to deliver the cure."
+          "text": "House is staying behind to prepare the doses. I've got a radio link to the evacuation crew. We need to buy them a chance."
         },
         {
           "speaker": {
@@ -1024,7 +1024,7 @@
             "id": 1113,
             "name": "Sam_Fisher"
           },
-          "text": "The city can recover. House abandons his research and chooses to treat the living."
+          "text": "The last carrier is down. House says the first patients are responding. He won't be going back to that laboratory."
         },
         {
           "speaker": {
