@@ -57,6 +57,9 @@ local function reset(state)
             v.impulse_x,v.impulse_y,v.impulse_z=0,0,0
             v.frame,v.wait_counter,v.weapon,v.held_item=0,0,0,0
             v.hit_lag,v.fall_damage,v.hit_count=0,0,0
+            v.catching,v.caught_by,v.catch_timer=0,0,0
+            v.pair_rest=engine.new_array(C.item_slots)
+            for k in pairs(v.keys) do v.keys[k]=false;v.previous_keys[k]=false end
             v.hp,v.dark_hp=v.max_hp,v.max_hp
             v.facing=side==1 and C.facings.right or C.facings.left
             v.blink=30
@@ -75,7 +78,7 @@ function F.start(state,spec)
         "football: choose a native pickup/throw item, not an attack projectile")
     local f={width=width,near=near,far=far,mid=(near+far)/2,ball_id=id,
         score={0,0},ticks=0,limit=spec.ticks or 5400,target=spec.goals or 3,
-        ko={},roster={},winner=nil,names=spec.names or {"BLUE","RED"},goal_notice=0}
+        ko={},roster={},members={},winner=nil,names=spec.names or {"BLUE","RED"},goal_notice=0}
     local half=(far-near)*.23
     f.left={x=60,zmin=f.mid-half,zmax=f.mid+half,height=90}
     f.right={x=width-60,zmin=f.mid-half,zmax=f.mid+half,height=90}
@@ -86,6 +89,7 @@ function F.start(state,spec)
             assert(v.team==1 or v.team==2,"football: only teams 1 and 2")
             counts[v.team]=counts[v.team]+1
             f.roster[#f.roster+1]=i
+            f.members[i]=v
         end
     end
     assert(counts[1]>=1 and counts[2]>=1 and counts[1]<=5 and counts[2]<=5,"football: 1-5 per side")
@@ -101,10 +105,26 @@ function F.protect(state)
     local f=state.football
     for _,i in ipairs(f.roster) do
         local v=state.items[i]
+        if not v and f.members[i] then
+            -- Fusion or a custom self-removal cannot permanently eliminate a registered player.
+            v=f.members[i];state.items[i]=v
+            v.frame,v.wait_counter,v.weapon,v.held_item=0,0,0,0
+            pos(v,v.team==1 and f.width*.25 or f.width*.75,0,f.mid)
+            v.vx,v.vy,v.vz=0,0,0
+            v.hp,v.dark_hp=v.max_hp,v.max_hp
+            v.blink=45
+        end
         if v then
             if v.hp<=0 then
                 v.hp,v.dark_hp=1,math.max(1,v.dark_hp)
-                if not f.ko[i] then f.ko[i]=75 end
+                if not f.ko[i] then
+                    f.ko[i]=75
+                    local fs=v.record.frame(v.frame).state
+                    if fs~=C.frame_states.falling and fs~=C.frame_states.lying then
+                        v.frame=C.character_frames.falling+6;v.wait_counter=0
+                        v.vy=math.min(v.vy,-3)
+                    end
+                end
                 local b=F.ball(state)
                 if b and b.weapon<0 and b.holder==i then
                     unlink(state,b)
@@ -148,6 +168,8 @@ function F.step(state)
             if n<=1 and v.y>=-1 then
                 v.hp,v.dark_hp=v.max_hp,v.max_hp
                 v.frame,v.wait_counter,v.blink=0,0,45
+                v.vx,v.vy,v.vz=0,0,0
+                v.catching,v.caught_by,v.catch_timer=0,0,0
                 f.ko[i]=nil
             else f.ko[i]=math.max(1,n-1) end
         end

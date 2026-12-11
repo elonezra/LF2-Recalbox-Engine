@@ -649,7 +649,7 @@ function_keys = function(state)
         state.random_game = false
         -- A replay returns to the title at once; a recording stops unsaved ("Recording
         -- canceled!" before counter 101).
-        if state.replay then return "leave" end
+        if state.replay or state.football then return "leave" end
         if state.recording and not state.recording.saved then
             state.recording = nil
             if state.round_counter < 101 then recording.status = {kind = constants.recording_statuses.cancelled, count = 0} end
@@ -668,8 +668,8 @@ function_keys = function(state)
         state.cheat_lock = 2
         mark_function(state, 4)
     end
-    if pending[5] then speed.fast = not speed.fast end
-    local cheats_allowed = state.cheat_lock < 2 and (state.mode == constants.modes.versus or unlock.flags.function_keys == 1)
+    if pending[5] and not state.football then speed.fast = not speed.fast end
+    local cheats_allowed = not state.football and state.cheat_lock < 2 and (state.mode == constants.modes.versus or unlock.flags.function_keys == 1)
     for key, bit in pairs({[7] = 0x20, [8] = 0x40, [9] = 0x80}) do
         if pending[key] and cheats_allowed then mark_function(state, bit) end
     end

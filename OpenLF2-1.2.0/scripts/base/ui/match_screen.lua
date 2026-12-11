@@ -199,7 +199,7 @@ function screen.update(state, held, context)
     local result = match.step(state.match, held)
     if result == "leave" then
         -- F4 in Championship or during a replay: the game state becomes 10, the title.
-        context.action("title")
+        context.action(current.football and "pause_leave" or "title")
         return
     end
     if result == "replay_error" then

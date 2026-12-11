@@ -46,6 +46,10 @@ function S.create()
         end
     end
     add(C.item_ids.stone,"Rockball");add(C.item_ids.baseball,"Baseball");add(C.item_ids.wooden_box,"Crateball")
+    -- Explicitly permit other native pickup items, even with generic filenames.
+    for _,o in ipairs(catalog.objects().list) do
+        if o.kind==1 or o.kind==2 or o.kind==4 then add(o.id,"Item "..o.id.." "..o.path) end
+    end
     assert(#s.objects>0,"no usable ball items")
     s.fields={}
     for i,m in ipairs(s.maps) do
