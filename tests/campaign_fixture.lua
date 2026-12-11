@@ -26,6 +26,24 @@ def.chapters[1].waves[1].enemies[1].name = "Hunter"
 assert(not campaign.validate(def, maps, authored_fighters))
 def.chapters[1].waves[1].enemies[1].name = "Bandit"
 local validated=assert(campaign.validate(def,maps,fighters))
+for n=1,4 do
+    local ids={}
+    for i=1,n do ids[i]=1 end
+    local party=assert(campaign.create(validated,ids))
+    assert(#party.fighters==n)
+    assert(campaign.create(validated,ids,campaign.checkpoint(party)))
+    assert(campaign.advance_dialogue(party)=="battle")
+    assert(campaign.wave_options(party).enemies[1].count==2*n)
+end
+assert(not campaign.create(validated,{1,1,1,1,1}))
+local wave={enemies={{id=30,solo=3,coop=10},{id=30,solo=2,coop=8}},props={122,100}}
+local enemies,props=campaign.scaled_wave(wave,4)
+assert(enemies[1].count+enemies[2].count==20 and #props==4)
+assert(wave.enemies[1].coop==10 and #wave.props==2)
+local boss={boss=true,enemies={{id=30,solo=1,coop=1,hp=500}},props={100}}
+local b,p=campaign.scaled_wave(boss,4)
+assert(b[1].count==1 and b[1].hp==750 and #p==1)
+assert(campaign.player_role("player_4")==4 and not campaign.player_role("player_5"))
 local session=assert(campaign.create(validated,{1,1}))
 assert(session.phase=="intro")
 assert(campaign.advance_dialogue(session)=="battle")
