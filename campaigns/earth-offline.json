@@ -1,0 +1,1018 @@
+{
+  "schema_version": 1,
+  "id": "earth-offline",
+  "title": "Earth Offline",
+  "premise": "A crew wakes aboard a ship whose AI hides the truth about Earth.",
+  "status": "catalog_resolved_dev_untested",
+  "language": "en",
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "estimated_minutes": 35,
+  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Wake Protocol",
+      "map": {
+        "preferred_name": "Space vessel",
+        "resolved_row": 58,
+        "resolved_id": 1043,
+        "resolved_path": "bg/e/057/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Electro.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "A distress signal interrupts a century of sleep."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 1800,
+              "name": "Mecha",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 4302,
+              "name": "Steel",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 9617,
+              "name": "Nano",
+              "hp": 280
+            }
+          ],
+          "props": [
+            151,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 9414,
+              "name": "RT-2",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 9058,
+              "name": "Trooper",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 1112,
+              "name": "Electro",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 1112,
+                  "name": "Electro"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 9617,
+                  "name": "Nano"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Security classifies the crew as unauthorized copies."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "The bridge is sealed. Proceed to the shuttle hall."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "02"
+    },
+    {
+      "id": "02",
+      "title": "Mutiny in Orbit",
+      "map": {
+        "preferred_name": "Shuttle Hall",
+        "resolved_row": 70,
+        "resolved_id": 1055,
+        "resolved_path": "bg/e/069/bg.dat",
+        "category_hints": [
+          "interior"
+        ]
+      },
+      "objective": "Clear the enemies and confront Mecha.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "The shuttle pilots refuse to land on a supposedly dead Earth."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 9058,
+              "name": "Trooper",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 1800,
+              "name": "Mecha",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 9617,
+              "name": "Nano",
+              "hp": 280
+            }
+          ],
+          "props": [
+            151,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 9414,
+              "name": "RT-2",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 4302,
+              "name": "Steel",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 1800,
+              "name": "Mecha",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 1800,
+                  "name": "Mecha"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 9617,
+                  "name": "Nano"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "A damaged unit plays a human voice ordering your deletion."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "The laboratory may explain the order."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "03"
+    },
+    {
+      "id": "03",
+      "title": "The Human Archive",
+      "map": {
+        "preferred_name": "Freaky Lab",
+        "resolved_row": 68,
+        "resolved_id": 1053,
+        "resolved_path": "bg/e/067/bg.dat",
+        "category_hints": [
+          "interior"
+        ]
+      },
+      "objective": "Clear the enemies and confront Steel.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 6246,
+            "name": "Dr.Beorn"
+          },
+          "text": "The crew's memories were reconstructed from old recordings."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 9414,
+              "name": "RT-2",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 9499,
+              "name": "Mutant",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 6246,
+              "name": "Dr.Beorn",
+              "hp": 280
+            }
+          ],
+          "props": [
+            151,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 3407,
+              "name": "Alien",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 1800,
+              "name": "Mecha",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 4302,
+              "name": "Steel",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 4302,
+                  "name": "Steel"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 6246,
+                  "name": "Dr.Beorn"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The ship is protecting Earth from you, not the other way around."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 6246,
+            "name": "Dr.Beorn"
+          },
+          "text": "The signal originates on the surface. Launch the shuttle."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "04"
+    },
+    {
+      "id": "04",
+      "title": "The Quiet Planet",
+      "map": {
+        "preferred_name": "Wasteland",
+        "resolved_row": 100,
+        "resolved_id": 1085,
+        "resolved_path": "bg/e/099/bg.dat",
+        "category_hints": [
+          "desert"
+        ]
+      },
+      "objective": "Clear the enemies and confront RT-2.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "Earth is damaged but alive."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 9499,
+              "name": "Mutant",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 3407,
+              "name": "Alien",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 9617,
+              "name": "Nano",
+              "hp": 280
+            }
+          ],
+          "props": [
+            151,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 9058,
+              "name": "Trooper",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 1112,
+              "name": "Electro",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 9414,
+              "name": "RT-2",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 9414,
+                  "name": "RT-2"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 9617,
+                  "name": "Nano"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Defense units guard a hidden human settlement."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "A broadcast beacon is active at Point 70599."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "05"
+    },
+    {
+      "id": "05",
+      "title": "A Voice at Last",
+      "map": {
+        "preferred_name": "Point 70599",
+        "resolved_row": 76,
+        "resolved_id": 1061,
+        "resolved_path": "bg/e/075/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Alien.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "A survivor warns that the archive's final security command corrupted the beacon."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 1800,
+              "name": "Mecha",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 9414,
+              "name": "RT-2",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 9617,
+              "name": "Nano",
+              "hp": 280
+            }
+          ],
+          "props": [
+            151,
+            100
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 4302,
+              "name": "Steel",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 1112,
+              "name": "Electro",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 3407,
+              "name": "Alien",
+              "solo": 1,
+              "coop": 1,
+              "hp": 480
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 3407,
+                  "name": "Alien"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 9617,
+                  "name": "Nano"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The guardian cannot distinguish memories from living people."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 9617,
+            "name": "Nano"
+          },
+          "text": "Humans and their copies agree to share the planet instead of deleting each other."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "We made our choice."
+        }
+      ],
+      "next": null
+    }
+  ]
+}
