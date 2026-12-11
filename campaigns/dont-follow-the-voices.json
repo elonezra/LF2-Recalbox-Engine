@@ -37,7 +37,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "Children disappeared from the village. A voice calls from the trees."
+          "text": "I heard a child calling from the trees. Then I saw that same child asleep in the village. Something is borrowing their voices."
         },
         {
           "speaker": {
@@ -205,7 +205,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "Follow footprints rather than voices."
+          "text": "The footprints are small and uneven. They lead into the trees. Ignore anything that calls to you from another direction."
         },
         {
           "speaker": {
@@ -241,7 +241,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "The path changes when clouds cover the moon."
+          "text": "I marked that tree with a ribbon. Now it's standing on the other side of the path. The voice wants us to follow it instead."
         },
         {
           "speaker": {
@@ -408,7 +408,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "The footprints lead deeper. Do not answer the voices."
+          "text": "The tracks are still here. Whoever left them was clever enough not to follow the crying. We should do the same."
         },
         {
           "speaker": {
@@ -444,7 +444,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "The trees close around an abandoned camp."
+          "text": "This camp belonged to the missing children. The fire is cold, but the blanket has been folded. Someone left in a hurry."
         },
         {
           "speaker": {
@@ -612,7 +612,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "A hidden trail leads to the sanctuary."
+          "text": "There's a narrow trail behind the camp. The beast was standing in front of it. I think the children found somewhere to hide."
         },
         {
           "speaker": {
@@ -648,7 +648,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "The children left marks to avoid getting lost."
+          "text": "Look at those scratches. Three short marks and an arrow. The children made a map with whatever they could find."
         },
         {
           "speaker": {
@@ -815,7 +815,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "They are alive. The altar must be broken before dawn."
+          "text": "I found them. They're frightened, but alive. Get them clear while we deal with the altar before sunrise."
         },
         {
           "speaker": {
@@ -851,7 +851,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "The altar amplifies stolen voices."
+          "text": "I can hear every voice the forest stole. They're all coming from under this altar. There must be a way to silence it."
         },
         {
           "speaker": {
@@ -1019,7 +1019,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "The children escape while the keeper retreats."
+          "text": "The children's footprints lead out of the woods now. The keeper is heading for the moonlit clearing. We cannot let it follow them."
         },
         {
           "speaker": {
@@ -1055,7 +1055,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "False voices scream as dawn approaches."
+          "text": "That voice sounds exactly like mine. If you hear it asking you to turn around, look at me first. Don't believe it."
         },
         {
           "speaker": {
@@ -1224,7 +1224,7 @@
             "id": 6005,
             "name": "Reimu_Hakurei"
           },
-          "text": "Sunrise ends the echo. The village hears its children laughing again."
+          "text": "Listen to the village. No echoes, no imitations. Just children laughing. That is what we came here to save."
         },
         {
           "speaker": {
