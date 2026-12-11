@@ -75,7 +75,7 @@ function F.start(state,spec)
         "football: choose a native pickup/throw item, not an attack projectile")
     local f={width=width,near=near,far=far,mid=(near+far)/2,ball_id=id,
         score={0,0},ticks=0,limit=spec.ticks or 5400,target=spec.goals or 3,
-        ko={},roster={},winner=nil}
+        ko={},roster={},winner=nil,names=spec.names or {"BLUE","RED"},goal_notice=0}
     local half=(far-near)*.23
     f.left={x=60,zmin=f.mid-half,zmax=f.mid+half,height=90}
     f.right={x=width-60,zmin=f.mid-half,zmax=f.mid+half,height=90}
@@ -158,7 +158,9 @@ function F.step(state)
     local side=F.crossing(f.previous,now,f.left,1) and 2 or
         (F.crossing(f.previous,now,f.right,2) and 1 or nil)
     f.ticks=f.ticks+1
+    f.goal_notice=math.max(0,f.goal_notice-1)
     if side then
+        f.goal_notice=60
         f.score[side]=f.score[side]+1
         reset(state)
     else

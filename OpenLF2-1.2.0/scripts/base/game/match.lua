@@ -1115,6 +1115,7 @@ function match.step(state, held)
     combat.apply_impulses(state)
     if state.football then football.protect(state) end
     each_item(state, advance_item)
+    if state.football then football.protect(state) end
     if state.weapon_command == 1 then fill_weapons(state) end
     each_item(state, heal_item)
     state.heal_all, state.weapon_command = false, 0

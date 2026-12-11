@@ -112,6 +112,7 @@ function screen.create()
     local sample=smoke(state.maps,state.fighters)
     if sample then add(sample) end
     if #state.entries==0 then state.entries[1]={title="No campaigns installed",problem="Generate campaign data first"} end
+    state.entries[#state.entries+1]={id="football",title="Little Fighter Football (EXP)",football=true}
     page(state,"list")
     return state
 end
@@ -170,6 +171,7 @@ function screen.update(state,held,ctx)
         if back then ctx.action("title");return end
         local chosen=choice(state,state.entries,input)
         if chosen then
+            if chosen.football then ctx.action("football");return end
             if not chosen.validated then screen.fail(state,chosen.problem or "Unavailable")
             else
                 state.active=chosen.validated

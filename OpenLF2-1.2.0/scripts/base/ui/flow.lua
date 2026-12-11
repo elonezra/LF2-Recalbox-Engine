@@ -20,6 +20,7 @@ local touch_gamepad = require("base/ui/touch_gamepad")
 local quit_dialog = require("base/ui/quit_dialog")
 local flow = {}
 local function screen_module(name)
+    if name == "football" then return require("base/ui/football_setup") end
     if name == "campaigns" then return require("base/ui/campaign_screen") end
     if name == "characters" then return require("base/ui/character_select") end
     if name == "backgrounds" then return require("base/ui/background_preview") end
@@ -187,6 +188,25 @@ local function route(state, input, context)
         state.campaigns = require("base/ui/campaign_screen").create()
         state.active = "campaigns"
         state.wait_release = true
+    elseif requested == "football" and state.active == "campaigns" and not state.session then
+        local ok,setup=pcall(require("base/ui/football_setup").create)
+        if ok then state.football=setup;state.active="football"
+        else require("base/ui/campaign_screen").fail(state.campaigns,"Cannot load football setup") end
+        state.wait_release=true
+    elseif requested == "football_start" and state.active == "football" then
+        local ok,screen=pcall(function()
+            local settings=require("base/ui/football_setup").match_options(state.football)
+            return require("base/ui/match_screen").create(settings)
+        end)
+        if ok then
+            state.match=screen;state.active="match";speed.fast=false
+        else state.football.problem="Cannot start: check team size, field and ball assets" end
+        state.wait_release=true
+    elseif requested == "football_result" and state.active=="match" and state.match.match.football then
+        local ft=state.match.match.football
+        require("base/ui/football_setup").result(state.football,ft.winner,ft.score)
+        state.match=nil;state.active="football";state.wait_release=true;speed.fast=false
+        music.play("bgm/main.wma")
     elseif requested == "campaign_battle" and state.active == "campaigns" then
         local campaign_screen = require("base/ui/campaign_screen")
         local ok, options = pcall(campaign_screen.match_options, state.campaigns)
@@ -225,7 +245,7 @@ local function route(state, input, context)
         local custom = current.stage_run and current.stage_run.custom
         if custom then
             settings = require("base/ui/campaign_screen").match_options(state.campaigns)
-        else
+        elseif not current.football then
             if current.stage_run then settings.stage_level = current.stage_run.id end
             settings = with_recording(state,settings)
         end
@@ -250,6 +270,8 @@ local function route(state, input, context)
         if current.stage_run and current.stage_run.custom and state.campaigns then
             require("base/ui/campaign_screen").battle_result(state.campaigns,"campaign_abandon")
             state.active = "campaigns"
+        elseif current.football then
+            state.active="football";state.football.phase="setup"
         else
             state.active = "title"
         end

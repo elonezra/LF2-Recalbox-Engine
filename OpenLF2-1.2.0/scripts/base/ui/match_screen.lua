@@ -239,6 +239,8 @@ function screen.update(state, held, context)
             state.view.stage=stage_display
             return
         end
+    elseif result == "finished" and current.football then
+        context.action("football_result");return
     elseif result == "finished" then
         context.action("round_over")
         return
@@ -650,6 +652,18 @@ function screen.draw(state, context, window_bounds)
     end
     context.clip(passable_bounds and passable_bounds.left or 0, 128,
         passable_bounds and passable_bounds.right - passable_bounds.left or constants.screen.width, constants.screen.height - 128)
+    if current.football then
+        local f=current.football
+        -- Field markings use world x/z, before sprites; no change to ordinary stages.
+        for _,g in ipairs({f.left,f.right}) do
+            local x=math.floor(g.x-view.camera)
+            context.fill(x-2,math.floor(g.zmin),4,math.floor(g.zmax-g.zmin),230,230,205)
+            context.fill(x-3,math.floor(g.zmin-g.height),6,g.height,225,225,225)
+            context.fill(x-3,math.floor(g.zmax-g.height),6,g.height,225,225,225)
+            context.fill(x-3,math.floor(g.zmin-g.height),6,math.floor(g.zmax-g.zmin),225,225,225)
+        end
+        context.fill(math.floor(f.width/2-view.camera),math.floor(f.near),2,math.floor(f.far-f.near),200,220,200)
+    end
     local lighting = options.current()
     for _, entry in ipairs(view.items) do
         draw_item(context, current.stage, view, entry, passable_bounds, lighting)
@@ -678,6 +692,17 @@ function screen.draw(state, context, window_bounds)
         end
     end
     draw_status(context, current)
+    if current.football then
+        local f=current.football
+        context.fill(155,104,484,47,12,24,43,240)
+        font.gdi(context,(f.names[1] or "BLUE"):sub(1,20),265,109,0x81b9ff,nil,"center")
+        font.gdi(context,(f.names[2] or "RED"):sub(1,20),530,109,0xff9292,nil,"center")
+        font.gdi(context,f.score[1].." : "..f.score[2],397,109,0xffffff,nil,"center")
+        font.gdi(context,clock(math.max(0,f.limit-f.ticks)).."  |  FIRST TO "..f.target,397,130,0xffdf80,nil,"center")
+        if f.goal_notice and f.goal_notice>0 then
+            font.gdi(context,"GOAL!",397,172,0xffdf80,0x162033,"center")
+        end
+    end
     if state.victory_hold then
         local hold=state.victory_hold
         if not hold.settling then
