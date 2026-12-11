@@ -11,8 +11,8 @@ from datetime import datetime, timezone
 from hotkey import watch
 
 HERE = Path(__file__).resolve().parent
-SHARE = Path('/recalbox/share')
-STATE = SHARE / 'saves/ports/lf2-all-in-ultimate'
+SHARE = HERE.parents[2]
+STATE = SHARE / 'saves/ports' / HERE.name
 LOADER = '/lib/ld-linux-aarch64.so.1'
 INSTALLER_HASHES = {
     '540c485547e234b0d09595f54d067aafd7176092c308aca61868f3cbc03030e1',

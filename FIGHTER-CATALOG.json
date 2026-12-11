@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "assets_sha256": "7058bc0e64e30df73025e63ebfdaadaafaf14b7ded632251d6fadb1a8e12d588",
+  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
   "count": 395,
   "metadata_read_count": 395,
   "note": "Enabled catalog entries only. Declared transitions are not verified moves. Portrait-baked star ratings are not extracted.",
