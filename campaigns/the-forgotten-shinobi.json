@@ -37,7 +37,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "Academy records contain no mention of your mission or name."
+          "text": "I checked the academy rolls. Your name isn't crossed out; the space is blank. Someone removed the entry without disturbing the ink."
         },
         {
           "speaker": {
@@ -207,7 +207,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "Rudolf finds a hidden training record."
+          "text": "I found an old training record behind the cabinet. The emblem matches yours. Keep it hidden until we learn who erased it."
         },
         {
           "speaker": {
@@ -243,7 +243,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "A hunter follows every step through the forest."
+          "text": "The hunter knows routes I never showed anyone. He must have been following you before the academy forgot your name."
         },
         {
           "speaker": {
@@ -413,7 +413,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "A coded message directs you to the desert."
+          "text": "There is a coded message on his equipment. It uses an old desert rendezvous sign. Somebody wants us to find a witness."
         },
         {
           "speaker": {
@@ -449,7 +449,7 @@
             "id": 2711,
             "name": "Gray_Fox"
           },
-          "text": "Gray Fox recognizes your old emblem."
+          "text": "I don't remember your face. But that emblem... I recognize the knot in the stitching. I made it for someone once."
         },
         {
           "speaker": {
@@ -619,7 +619,7 @@
             "id": 2711,
             "name": "Gray_Fox"
           },
-          "text": "The witness hands you a letter addressed to yourself."
+          "text": "I've been carrying this letter for years. It says to return it to the person wearing that emblem. I think it belongs to you."
         },
         {
           "speaker": {
@@ -655,7 +655,7 @@
             "id": 2711,
             "name": "Gray_Fox"
           },
-          "text": "The letter says you volunteered for a forbidden memory technique."
+          "text": "Read the last paragraph. You didn't have your memories taken from you. You volunteered. I wish I knew why."
         },
         {
           "speaker": {
@@ -825,7 +825,7 @@
             "id": 2711,
             "name": "Gray_Fox"
           },
-          "text": "The ritual was performed in a cave."
+          "text": "The letter names a cave beneath the old organization's hideout. There may be something there that the ritual couldn't erase."
         },
         {
           "speaker": {
@@ -861,7 +861,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "The organization records lives erased by its ritual."
+          "text": "Every page here records a sacrifice. Your name is missing, but your signature is still on the authorization."
         },
         {
           "speaker": {
@@ -1031,7 +1031,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "Your signature authorizes the sacrifice. The final witness is at the hideout."
+          "text": "You signed because the power had to be sealed. There's one witness left who can explain what you agreed to. Find them."
         },
         {
           "speaker": {
@@ -1067,7 +1067,7 @@
             "id": 2711,
             "name": "Gray_Fox"
           },
-          "text": "The keeper offers to restore your identity at a terrible cost."
+          "text": "The keeper says the ritual can be undone. But the moment your old name returns, so does the power you sealed."
         },
         {
           "speaker": {
@@ -1237,7 +1237,7 @@
             "id": 2711,
             "name": "Gray_Fox"
           },
-          "text": "The final decision awaits at the valley."
+          "text": "I can't tell you which choice to make. The valley is where the oath was first spoken. Whatever happens, I'll stand beside you."
         },
         {
           "speaker": {
@@ -1273,7 +1273,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "Your friends cannot remember your past, but choose to stand with you now."
+          "text": "I can't remember the missions we shared. I can remember everything you've done since we met again. That's enough for me."
         },
         {
           "speaker": {
@@ -1445,7 +1445,7 @@
             "id": 5,
             "name": "Rudolf"
           },
-          "text": "You keep the old seal intact. Your friends learn your name again, one new memory at a time."
+          "text": "We don't need the old records to know you now. Tell us your name when you're ready. We'll remember it this time."
         },
         {
           "speaker": {
