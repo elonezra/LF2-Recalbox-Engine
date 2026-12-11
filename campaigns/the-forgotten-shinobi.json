@@ -1,0 +1,1418 @@
+{
+  "schema_version": 1,
+  "id": "the-forgotten-shinobi",
+  "title": "The Forgotten Shinobi",
+  "premise": "A warrior erased from history must decide whether to restore the truth.",
+  "status": "catalog_resolved_dev_untested",
+  "language": "en",
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "estimated_minutes": 49,
+  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "A Name No One Knows",
+      "map": {
+        "preferred_name": "Ninja Academy",
+        "resolved_row": 89,
+        "resolved_id": 1074,
+        "resolved_path": "bg/e/088/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Rock_Lee.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "Academy records contain no mention of your mission or name."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 64,
+              "name": "Rock_Lee",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 64,
+                  "name": "Rock_Lee"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Rock Lee remembers a technique but not who taught him."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "Rudolf finds a hidden training record."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "02"
+    },
+    {
+      "id": "02",
+      "title": "The Pursuit",
+      "map": {
+        "preferred_name": "Forest of Death",
+        "resolved_row": 85,
+        "resolved_id": 1070,
+        "resolved_path": "bg/e/084/bg.dat",
+        "category_hints": [
+          "forest"
+        ]
+      },
+      "objective": "Clear the enemies and confront Shadowwolf.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "A hunter follows every step through the forest."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 4755,
+              "name": "Shadow",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 67,
+              "name": "Shadowwolf",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 67,
+                  "name": "Shadowwolf"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The hunter calls you a ghost who should never have returned."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "A coded message directs you to the desert."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "03"
+    },
+    {
+      "id": "03",
+      "title": "The Last Witness",
+      "map": {
+        "preferred_name": "Sand Country",
+        "resolved_row": 78,
+        "resolved_id": 1063,
+        "resolved_path": "bg/e/077/bg.dat",
+        "category_hints": [
+          "desert"
+        ]
+      },
+      "objective": "Clear the enemies and confront Kazama.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2711,
+            "name": "Gray_Fox"
+          },
+          "text": "Gray Fox recognizes your old emblem."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 2711,
+              "name": "Gray_Fox",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 67,
+              "name": "Shadowwolf",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 9553,
+              "name": "Kazama",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 9553,
+                  "name": "Kazama"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 2711,
+                  "name": "Gray_Fox"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Kazama was paid to destroy the remaining evidence."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2711,
+            "name": "Gray_Fox"
+          },
+          "text": "The witness hands you a letter addressed to yourself."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "04"
+    },
+    {
+      "id": "04",
+      "title": "A City of Secrets",
+      "map": {
+        "preferred_name": "City of Rain",
+        "resolved_row": 82,
+        "resolved_id": 1067,
+        "resolved_path": "bg/e/081/bg.dat",
+        "category_hints": [
+          "city"
+        ]
+      },
+      "objective": "Clear the enemies and confront Kurama.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2711,
+            "name": "Gray_Fox"
+          },
+          "text": "The letter says you volunteered for a forbidden memory technique."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 2711,
+              "name": "Gray_Fox",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 4755,
+              "name": "Shadow",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 31,
+              "name": "Hunter",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 42,
+              "name": "Kurama",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 42,
+                  "name": "Kurama"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 2711,
+                  "name": "Gray_Fox"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Kurama guards the truth because it is dangerous to reveal."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2711,
+            "name": "Gray_Fox"
+          },
+          "text": "The ritual was performed in a cave."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "05"
+    },
+    {
+      "id": "05",
+      "title": "The Oath",
+      "map": {
+        "preferred_name": "Akatsuki Cave",
+        "resolved_row": 79,
+        "resolved_id": 1064,
+        "resolved_path": "bg/e/078/bg.dat",
+        "category_hints": [
+          "interior"
+        ]
+      },
+      "objective": "Clear the enemies and confront Akatsuki.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "The organization records lives erased by its ritual."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 4755,
+              "name": "Shadow",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 67,
+              "name": "Shadowwolf",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 4600,
+                  "name": "Akatsuki"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The ritual sealed a dangerous power by erasing your name."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "Your signature authorizes the sacrifice. The final witness is at the hideout."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "06"
+    },
+    {
+      "id": "06",
+      "title": "The Broken Ritual",
+      "map": {
+        "preferred_name": "Oro's Hideout",
+        "resolved_row": 81,
+        "resolved_id": 1066,
+        "resolved_path": "bg/e/080/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Bewitcher.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2711,
+            "name": "Gray_Fox"
+          },
+          "text": "The keeper offers to restore your identity at a terrible cost."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 2711,
+              "name": "Gray_Fox",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 67,
+              "name": "Shadowwolf",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 9553,
+              "name": "Kazama",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 8185,
+              "name": "Bewitcher",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 8185,
+                  "name": "Bewitcher"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 2711,
+                  "name": "Gray_Fox"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Returning your memories will restore the danger you sealed."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": []
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2711,
+            "name": "Gray_Fox"
+          },
+          "text": "The final decision awaits at the valley."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Let's move."
+        }
+      ],
+      "next": "07"
+    },
+    {
+      "id": "07",
+      "title": "Remember the Choice",
+      "map": {
+        "preferred_name": "Valley of the End",
+        "resolved_row": 91,
+        "resolved_id": 1076,
+        "resolved_path": "bg/e/090/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Kurama.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "Your friends cannot remember your past, but choose to stand with you now."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Lead the way. We will see this through."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 4600,
+              "name": "Akatsuki",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 4755,
+              "name": "Shadow",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 5,
+              "name": "Rudolf",
+              "hp": 280
+            }
+          ],
+          "props": [
+            100,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 6045,
+              "name": "Assassin",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 67,
+              "name": "Shadowwolf",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 42,
+              "name": "Kurama",
+              "solo": 1,
+              "coop": 1,
+              "hp": 480
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 42,
+                  "name": "Kurama"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 5,
+                  "name": "Rudolf"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Kurama tests whether the forgotten power can still tempt you."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Then we finish this together."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "I'm with you."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 5,
+            "name": "Rudolf"
+          },
+          "text": "You keep the old seal intact. Your friends learn your name again, one new memory at a time."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "We made our choice."
+        }
+      ],
+      "next": null
+    }
+  ]
+}
