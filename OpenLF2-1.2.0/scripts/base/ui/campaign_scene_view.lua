@@ -19,8 +19,10 @@ function view.create(spec,options,match)
     local function resolve(ref,coop_only)
         local fighter
         if ref.role then
-            local index=ref.role=="player_2" and 1 or 0
-            if coop_only and not options.slots[index] then return nil end
+            local index=tonumber(ref.role:match("^player_([1-4])$"))
+            assert(index,"Unknown cinematic player role")
+            index=index-1
+            if (coop_only or index>=2) and not options.slots[index] then return nil end
             local slot=options.slots[index] or options.slots[0]
             fighter=slot and options.fighters[slot.fighter]
         else fighter=by_id[ref.id] end
@@ -28,7 +30,29 @@ function view.create(spec,options,match)
         return {name=fighter.name,portrait=portrait(fighter),data=object_data.load(fighter.path)}
     end
     local near,far=match.stage.zboundary[1],match.stage.zboundary[2]
-    local state=scene.create(spec,match.stage.width or 794,near,far,resolve)
+    -- Old stories only author P1/P2. Include P3/P4 without changing the
+    -- authored timeline, dialogue, or saved chapter IDs.
+    local extended={actors={},steps=spec.steps}
+    local present,keys={},{}
+    local lead
+    for _,a in ipairs(spec.actors) do
+        extended.actors[#extended.actors+1]=a
+        keys[a.key]=true
+        if a.speaker.role then present[a.speaker.role]=true end
+        if a.speaker.role=="player_1" then lead=a end
+    end
+    for n=3,4 do
+        local role="player_"..n
+        if options.slots[n-1] and not present[role] then
+            local key="extra_player_"..n
+            while keys[key] do key=key.."_" end
+            keys[key]=true
+            extended.actors[#extended.actors+1]={key=key,speaker={role=role},coop_only=true,
+                x=math.max(25,(lead and lead.x or 120)-25*(n-2)),
+                z=n==3 and 250 or 820,facing=lead and lead.facing or "right"}
+        end
+    end
+    local state=scene.create(extended,match.stage.width or 794,near,far,resolve)
     state.background=background.create_state(match.stage)
     return state
 end
