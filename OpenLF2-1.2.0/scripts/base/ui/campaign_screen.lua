@@ -84,10 +84,12 @@ local function init_dialogue(state)
     for _,line in ipairs(source) do
         local actor=line.speaker
         local id=actor.id
-        if actor.role=="player_1" then id=state.session.fighters[1]
-        elseif actor.role=="player_2" then id=state.session.fighters[2] or state.session.fighters[1] end
-        local fighter=state.active.fighters[id].fighter
-        lines[#lines+1]={name=fighter.name,portrait=portrait(fighter),text=line.text}
+        local role=campaign.player_role(actor.role)
+        if role then id=state.session.fighters[role] or (role==2 and state.session.fighters[1] or nil) end
+        if id then
+            local fighter=state.active.fighters[id].fighter
+            lines[#lines+1]={name=fighter.name,portrait=portrait(fighter),text=line.text}
+        end
     end
     local ok,data=pcall(background.load,state.maps[current.map.resolved_row].path)
     if not ok then screen.fail(state,"Cannot load chapter map");return end
@@ -125,15 +127,15 @@ function screen.match_options(state)
     end
     for index,wave in ipairs(current.waves) do
         local entries={}
-        for _,enemy in ipairs(wave.enemies) do
-            local count=#session.fighters==1 and enemy.solo or enemy.coop
-            for _=1,count do
-                entries[#entries+1]={id=enemy.id,hp=enemy.hp or (wave.boss and 500 or 180),full_mp=enemy.full_mp,
+        local enemies,props=campaign.scaled_wave(wave,#session.fighters)
+        for _,enemy in ipairs(enemies) do
+            for _=1,enemy.count do
+                entries[#entries+1]={id=enemy.id,hp=enemy.hp,full_mp=enemy.full_mp,
                     times=1,reserve=0,join=0,join_reserve=0,act=0,y=0,x=480,ratio=0,
                     kind=constants.stage_entry_kinds.boss}
             end
         end
-        for _,id in ipairs(wave.props or {}) do
+        for _,id in ipairs(props) do
             entries[#entries+1]={id=id,hp=100,times=1,reserve=0,join=0,join_reserve=0,
                 act=0,y=-300,x=220,ratio=0,kind=constants.stage_entry_kinds.boss,campaign_prop=true}
         end
@@ -186,7 +188,8 @@ function screen.update(state,held,ctx)
         elseif picked=="New campaign" then state.player_count=1;page(state,"count") end
     elseif state.page=="count" then
         if back then page(state,"start");return end
-        if input=="u" or input=="d" then state.player_count=3-state.player_count
+        if input=="u" then state.player_count=(state.player_count-2)%campaign.max_players+1
+        elseif input=="d" then state.player_count=state.player_count%campaign.max_players+1
         elseif input=="c" then
             state.picker=selection.create_campaign(state.player_count)
             page(state,"pick")
@@ -241,7 +244,9 @@ function screen.draw(state,ctx)
         if state.saved then option(ctx,"Resume checkpoint",190,state.cursor==1);option(ctx,"New campaign",234,state.cursor==2)
         else option(ctx,"New campaign",190,true) end
     elseif state.page=="count" then
-        option(ctx,"1 PLAYER",190,state.player_count==1);option(ctx,"2 PLAYERS",234,state.player_count==2)
+        for n=1,campaign.max_players do
+            option(ctx,n==1 and "1 PLAYER" or (n.." PLAYERS"),150+(n-1)*44,state.player_count==n)
+        end
     elseif state.page=="defeat" then
         text(ctx,"MISSION FAILED",397,100,"center")
         for i,label in ipairs({"Retry chapter","Restart campaign","Return to campaigns"}) do option(ctx,label,175+(i-1)*44,state.cursor==i) end
