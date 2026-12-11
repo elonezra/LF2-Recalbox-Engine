@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "id": "vacation-impossible",
+  "title": "Vacation Impossible",
+  "premise": "A relaxing holiday becomes a ridiculous chain of fights.",
+  "status": "catalog_resolved_dev_untested",
+  "language": "en",
+  "players": {
+    "min": 1,
+    "max": 2
+  },
+  "estimated_minutes": 42,
+  "assets_sha256": "0a96e89aeaa9bf6b84e858051f821d57377d1563ed1380d3ac26ad052d22e8f7",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Full Tank, Empty Wallet",
+      "map": {
+        "preferred_name": "Gas Station",
+        "resolved_row": 40,
+        "resolved_id": 1025,
+        "resolved_path": "bg/e/039/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Joker.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 8011,
+            "name": "Zoro"
+          },
+          "text": "The gas station offers twice the price for half the fuel."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 8011,
+              "name": "Zoro",
+              "hp": 280
+            }
+          ],
+          "props": [
+            122,
+            123,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 3399,
+              "name": "Joker",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 3399,
+                  "name": "Joker"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 8011,
+                  "name": "Zoro"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Arguing counts as premium service."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 8011,
+            "name": "Zoro"
+          },
+          "text": "You leave with a full tank and an empty wallet."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "02"
+    },
+    {
+      "id": "02",
+      "title": "One Bowl Too Many",
+      "map": {
+        "preferred_name": "Ichiraku Ramen",
+        "resolved_row": 87,
+        "resolved_id": 1072,
+        "resolved_path": "bg/e/086/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Crazy_Bandit.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 64,
+            "name": "Rock_Lee"
+          },
+          "text": "The last bowl of ramen is reserved for a mysterious VIP."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 1500,
+              "name": "Bananana",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 64,
+              "name": "Rock_Lee",
+              "hp": 280
+            }
+          ],
+          "props": [
+            122,
+            123,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 1559,
+                  "name": "Crazy_Bandit"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 64,
+                  "name": "Rock_Lee"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The waiter announces an all-you-can-fight menu."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 64,
+            "name": "Rock_Lee"
+          },
+          "text": "The bowl was cold. The bill was not."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "03"
+    },
+    {
+      "id": "03",
+      "title": "Towel Territory",
+      "map": {
+        "preferred_name": "Hot Springs",
+        "resolved_row": 88,
+        "resolved_id": 1073,
+        "resolved_path": "bg/e/087/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Mark.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2799,
+            "name": "Taki"
+          },
+          "text": "The hot springs have a towel reservation system enforced by martial artists."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 4955,
+              "name": "CrazyBunny",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 5448,
+              "name": "Stickman",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 2799,
+              "name": "Taki",
+              "hp": 280
+            }
+          ],
+          "props": [
+            122,
+            123,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 32,
+                  "name": "Mark"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 2799,
+                  "name": "Taki"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "Mark claims every towel belongs to him."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2799,
+            "name": "Taki"
+          },
+          "text": "The water is finally peaceful. Then the pool closes for cleaning."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "04"
+    },
+    {
+      "id": "04",
+      "title": "The Beach Is Mine",
+      "map": {
+        "preferred_name": "Beach(Litoral)",
+        "resolved_row": 35,
+        "resolved_id": 1020,
+        "resolved_path": "bg/e/034/bg.dat",
+        "category_hints": [
+          "water"
+        ]
+      },
+      "objective": "Clear the enemies and confront Joker.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 64,
+            "name": "Rock_Lee"
+          },
+          "text": "A beach contest becomes a war over one deck chair."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 1500,
+              "name": "Bananana",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 5448,
+              "name": "Stickman",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 64,
+              "name": "Rock_Lee",
+              "hp": 280
+            }
+          ],
+          "props": [
+            122,
+            123,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 33,
+              "name": "Jack",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 3399,
+              "name": "Joker",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 3399,
+                  "name": "Joker"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 64,
+                  "name": "Rock_Lee"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The judge declares the sand out of bounds."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 64,
+            "name": "Rock_Lee"
+          },
+          "text": "You win a plastic trophy and a sunburn."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "05"
+    },
+    {
+      "id": "05",
+      "title": "Romantic Sunset",
+      "map": {
+        "preferred_name": "Sunset at marina",
+        "resolved_row": 133,
+        "resolved_id": 1117,
+        "resolved_path": "bg/e/132/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Crazy_Bandit.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 8011,
+            "name": "Zoro"
+          },
+          "text": "Someone sells tickets to look at the sunset."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 8011,
+              "name": "Zoro",
+              "hp": 280
+            }
+          ],
+          "props": [
+            122,
+            123,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 4955,
+              "name": "CrazyBunny",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 1559,
+              "name": "Crazy_Bandit",
+              "solo": 1,
+              "coop": 1,
+              "hp": 340
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 1559,
+                  "name": "Crazy_Bandit"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 8011,
+                  "name": "Zoro"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "The collector insists the horizon is private property."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 8011,
+            "name": "Zoro"
+          },
+          "text": "You finally see the sunset for three whole seconds."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "On to the next disaster."
+        }
+      ],
+      "next": "06"
+    },
+    {
+      "id": "06",
+      "title": "The Checkout Bill",
+      "map": {
+        "preferred_name": "Shining Hotel",
+        "resolved_row": 107,
+        "resolved_id": 1091,
+        "resolved_path": "bg/e/106/bg.dat",
+        "category_hints": [
+          "unknown"
+        ]
+      },
+      "objective": "Clear the enemies and confront Mr.Vincent.",
+      "intro": [
+        {
+          "speaker": {
+            "id": 2799,
+            "name": "Taki"
+          },
+          "text": "The manager presents a bill for every damaged object on the trip."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "This is going to be a long day."
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": 30,
+              "name": "Bandit",
+              "solo": 2,
+              "coop": 3,
+              "hp": 130
+            },
+            {
+              "id": 2251,
+              "name": "Cheap",
+              "solo": 1,
+              "coop": 2,
+              "hp": 130
+            }
+          ],
+          "allies": [
+            {
+              "id": 2799,
+              "name": "Taki",
+              "hp": 280
+            }
+          ],
+          "props": [
+            122,
+            123,
+            121
+          ]
+        },
+        {
+          "enemies": [
+            {
+              "id": 32,
+              "name": "Mark",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            },
+            {
+              "id": 3399,
+              "name": "Joker",
+              "solo": 1,
+              "coop": 2,
+              "hp": 185
+            }
+          ],
+          "props": [
+            121,
+            122
+          ]
+        },
+        {
+          "boss": true,
+          "enemies": [
+            {
+              "id": 27,
+              "name": "Mr.Vincent",
+              "solo": 1,
+              "coop": 1,
+              "hp": 480
+            }
+          ],
+          "scene": {
+            "actors": [
+              {
+                "key": "hero",
+                "speaker": {
+                  "role": "player_1"
+                },
+                "x": 70,
+                "z": 480,
+                "facing": "right"
+              },
+              {
+                "key": "partner",
+                "speaker": {
+                  "role": "player_2"
+                },
+                "x": 35,
+                "z": 650,
+                "facing": "right",
+                "coop_only": true
+              },
+              {
+                "key": "boss",
+                "speaker": {
+                  "id": 27,
+                  "name": "Mr.Vincent"
+                },
+                "x": 650,
+                "z": 480,
+                "facing": "left"
+              },
+              {
+                "key": "guide",
+                "speaker": {
+                  "id": 2799,
+                  "name": "Taki"
+                },
+                "x": 265,
+                "z": 650,
+                "facing": "right"
+              }
+            ],
+            "steps": [
+              {
+                "op": "move",
+                "actor": "hero",
+                "x": 220,
+                "z": 480,
+                "frames": 30
+              },
+              {
+                "op": "move",
+                "actor": "partner",
+                "x": 155,
+                "z": 650,
+                "frames": 30
+              },
+              {
+                "op": "say",
+                "actor": "guide",
+                "text": "He added a service fee for the fight about the bill."
+              },
+              {
+                "op": "move",
+                "actor": "boss",
+                "x": 570,
+                "z": 480,
+                "frames": 32
+              },
+              {
+                "op": "face",
+                "actor": "boss",
+                "facing": "left"
+              },
+              {
+                "op": "say",
+                "actor": "hero",
+                "text": "Of course. Nothing is ever simple."
+              },
+              {
+                "op": "say",
+                "actor": "partner",
+                "text": "Next time, you make the plan."
+              },
+              {
+                "op": "wait",
+                "frames": 12
+              }
+            ]
+          },
+          "props": [
+            121,
+            122
+          ]
+        }
+      ],
+      "outro": [
+        {
+          "speaker": {
+            "id": 2799,
+            "name": "Taki"
+          },
+          "text": "The manager offers a free return visit. Everyone politely declines."
+        },
+        {
+          "speaker": {
+            "role": "player_1"
+          },
+          "text": "Never again."
+        }
+      ],
+      "next": null
+    }
+  ]
+}
