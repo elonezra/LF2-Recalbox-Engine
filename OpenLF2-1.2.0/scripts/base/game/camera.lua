@@ -101,6 +101,10 @@ function camera.step(state)
         end
         if count == 0 then sum, count = camera_motion_fallback_focus_x, 1 end
     end
+    if state.football then
+        local b=state.football.ball
+        if state.items[state.football.ball_slot]==b then sum,count=b.x_int,1 end
+    end
     local width = state.stage.width or screen_width
     local target = cdiv(sum, count) - screen_width / 2
     if target < 0 then target = 0 end

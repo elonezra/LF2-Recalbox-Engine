@@ -268,6 +268,7 @@ local function debris_frame(id, piece, debris)
 end
 
 function weapons.break_apart(state, index, value)
+    if state.football and state.football.ball==value then value.drop_counter=10000; return false end
     if not is_weapon(value.record.kind) or value.drop_counter >= 0 then return false end
     value.drop_counter = 0
     local id = value.record.id

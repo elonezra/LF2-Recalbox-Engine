@@ -1,0 +1,8 @@
+# Little Fighter Football — experimental foundation
+Branch only: feature/football-campaign. Do not deploy to Production or merge while the NS asset merge is running.
+
+This is an opt-in native match foundation, not a playable campaign menu yet. Call match.create with ordinary versus options plus `football={ball_id=VERIFIED_ID, goals=3,ticks=5400}`. Supply slots 0..9, humans only 0..3, computers elsewhere (mapped to 10..19); teams 1 and 2, up to five per team. Disable recordings, network, replay and demo. Native pickup/throw/weapon collision is reused; no replacement sprite. Ball ID must be verified from local assets. For a deliberate rock test use stock stone 150. Do not silently substitute baseball for soccer. Score uses swept x/y/z goal planes, supports carrying across the goal, and resets the formation. 75-tick lethal-hit recovery and ball respawn are experimental. AI targets the ball, enemy carrier or attack lane instead of stock combat. Camera follows the ball.
+
+Read-only discovery: `python3 export-item-catalog.py /path/to/assets.zip > ITEM-CATALOG.json`. Inspect all paths and sprites, identify soccer ball, menorah and hamantaschen visually; filename hints are not proof. Keep assets outside Git. Do not publish personal paths.
+
+Next: native integration QA (especially actual ball type, knockback, pickups, projectiles, fusion/removal and KO), dedicated goal/score HUD and field markings, controller team selection + presets/custom teams, campaign objective routing and story stages. Current implementation does not expose football in campaign selection or define a tournament. Tests added but not executed here. Match hook is opt-in; existing campaigns retain stock behavior. Rebase onto develop after the independent asset merge.

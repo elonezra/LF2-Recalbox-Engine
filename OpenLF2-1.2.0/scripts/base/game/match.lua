@@ -43,6 +43,7 @@ local battle = require("base/game/battle")
 local catalog = require("base/game/catalog")
 local recording = require("base/game/recording")
 local unlock = require("base/game/unlock")
+local football = require("base/game/football")
 local match = {}
 
 local function cdiv(a, b)
@@ -64,6 +65,9 @@ end
 -- options: mode, difficulty, background row (100 = random), fighters (catalog list),
 -- backgrounds (catalog list), slots[0..7] = {kind = "human"|"computer"|nil, fighter, team}.
 function match.create(options)
+    if options.football then
+        assert(options.mode==constants.modes.versus and not (options.network or options.replay or options.record or options.demo),"football: local versus prototype only")
+    end
     local state = {mode = options.mode, difficulty = options.difficulty, running = true,
         items = {}, counter_12 = 0, counter_3 = 0, shake = 0,
         camera = 0, camera_step = 0, frame_number = 0, input_phase = 0,
@@ -100,9 +104,10 @@ function match.create(options)
     end
     if options.demo then create_demo(state, options, width, near, far) end
     if options.replay then create_replay(state, options.replay) end
-    for slot = 0, 7 do
+    for slot = 0, (options.football and 9 or 7) do
         local entry = options.slots[slot]
         if entry and entry.kind then
+            if options.football and entry.kind=="human" then assert(slot<4,"football: four local humans maximum") end
             local fighter = options.fighters[entry.fighter]
             local record = item.record({id = fighter.id, kind = record_kinds.character}, object_data.load(fighter.path))
             local index = entry.kind == "human" and slot or slot + 10
@@ -161,6 +166,7 @@ function match.create(options)
     elseif options.record then
         start_recording(state, options)
     end
+    if options.football then football.start(state,options.football) end
     return state
 end
 
@@ -365,11 +371,15 @@ local function read_input(state, held)
         local value = state.items[index]
         if value then
             if value.record.kind == record_kinds.character then
+                if state.football then
+                    football.ai(state,index,value)
+                else
                 if not scan and ai.prepare then scan = ai.prepare(state) end
                 if state.stage_run and state.stage_run.custom and value.campaign_ally_name and value.hp<=0 then
                     for _,key in ipairs(item.keys) do value.keys[key],value.previous_keys[key]=false,false end
                 else
                     ai.control(state, index, state.mode, scan)
+                end
                 end
             elseif value.record.frame(value.frame).hits.Fa > 0 then
                 objects.update(state, index)
@@ -412,6 +422,7 @@ local function versus_counter(state)
 end
 
 local function round_end(state)
+    if state.football then return state.finished end
     if state.mode == mode_stage then
         stage.round_counter(state, state.stage_run)
     else
@@ -687,6 +698,7 @@ function_keys = function(state)
 end
 
 local function control_item(state, index, value)
+    if state.football and football.blocked(state,index) then return end
     if state.stage_run and state.stage_run.custom and value.campaign_full_mp and value.hp>0 then
         value.mp=points_full
     end
@@ -1080,7 +1092,7 @@ function match.step(state, held)
     weapons.carry(state)
     combat.detect(state)
     each_item(state, apply_character_hit)
-    weapons.drop_background(state)
+    if not state.football then weapons.drop_background(state) end
     each_item(state, apply_object_hit)
     grab.update_holds(state)
     grab.place_victims(state)
@@ -1088,6 +1100,7 @@ function match.step(state, held)
     weapons.carry(state)
     if not held.network then match.revive_update(state,revive_intents)
     else match.revive_cancel(state) end
+    if state.football then football.step(state) end
     camera.step(state)
     -- The original draws here, before the impulses and the frame advance.
     if state.capture then state.last_snapshot = state.capture(state) end
@@ -1100,6 +1113,7 @@ function match.step(state, held)
         if state.last_snapshot then state.last_snapshot.stage = display end
     end
     combat.apply_impulses(state)
+    if state.football then football.protect(state) end
     each_item(state, advance_item)
     if state.weapon_command == 1 then fill_weapons(state) end
     each_item(state, heal_item)
